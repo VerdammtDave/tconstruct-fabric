@@ -81,21 +81,22 @@ dependencies {
 	// JEI: the API is only needed to compile the plugin, the full mod runs in the dev client
 	compileOnly "mezz.jei:jei-26.3-common-api:31.14.0.72"
 	compileOnly "mezz.jei:jei-26.3-fabric-api:31.14.0.72"
-	runtimeOnly "mezz.jei:jei-26.3-fabric:31.14.0.72"
+	// 26.4 snapshot: no JEI for it yet, so it does not run in the dev environment
+	// runtimeOnly "mezz.jei:jei-26.3-fabric:31.14.0.72"
 	// Jade (optional), the jar is kept in libs/ because it is only published on Modrinth
 	compileOnly files("libs/Jade-mc26.3-Fabric-26.3.5.jar")
-	runtimeOnly files("libs/Jade-mc26.3-Fabric-26.3.5.jar")
+	// runtimeOnly files("libs/Jade-mc26.3-Fabric-26.3.5.jar")  // 26.3 build only
 	// Terralith (and Lithostitched, which it needs) only for dev tests of the world generation: set the environment variable TERRALITH=1
 	if (System.getenv("TERRALITH") != null) {
 		runtimeOnly files("libs-test/Terralith.jar", "libs-test/Lithostitched.jar")
 	}
 	// the separate mod Tinkers' Tool Leveling, only for the dev runs when it was built
-	if (file("../tinkers-tool-leveling-fabric/build/libs/tinkers-tool-leveling-fabric-1.0.0.jar").exists()) {
+	if (false && file("../tinkers-tool-leveling-fabric/build/libs/tinkers-tool-leveling-fabric-1.0.0.jar").exists()) {  // built for 26.3
 		runtimeOnly files("../tinkers-tool-leveling-fabric/build/libs/tinkers-tool-leveling-fabric-1.0.0.jar")
 	}
 	// Crafting Tweaks and its library Balm (optional)
 	compileOnly files("libs/craftingtweaks-fabric-26.3-26.3.0.2.jar", "libs/balm-fabric-26.3-26.3.0.3.jar")
-	runtimeOnly files("libs/craftingtweaks-fabric-26.3-26.3.0.2.jar", "libs/balm-fabric-26.3-26.3.0.3.jar")
+	// runtimeOnly files("libs/craftingtweaks-fabric-26.3-26.3.0.2.jar", "libs/balm-fabric-26.3-26.3.0.3.jar")  // 26.3 builds only
 }
 
 processResources {
