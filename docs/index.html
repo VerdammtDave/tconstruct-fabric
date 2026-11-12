@@ -64,6 +64,9 @@ aside h3 { font-size: 14px; margin: 0 0 4px; }
 aside p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
 aside code { font-family: var(--font-mono); font-size: 12.5px; background: var(--surface); border: 1px solid var(--line); padding: 1px 5px; border-radius: 2px; overflow-wrap: anywhere; }
 a { color: var(--accent); }
+.privacy { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13.5px; }
+.privacy summary { cursor: pointer; font-weight: 650; font-size: 14px; }
+.privacy p { color: var(--muted); margin: 8px 0 0; }
 .foot { margin-top: 40px; font-size: 13px; color: var(--muted); max-width: 70ch; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
@@ -165,6 +168,15 @@ a { color: var(--accent); }
       <h3 data-i="h3"></h3>
       <p data-i="p3"></p>
     </div>
+    <details class="privacy">
+      <summary data-i="privTitle"></summary>
+      <p data-i="priv1"></p>
+      <p data-i="priv2"></p>
+      <p data-i="priv3"></p>
+      <p><a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a> &middot;
+         <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a>
+         <span id="imprint-wrap" hidden> &middot; <a id="imprint" href="#" target="_blank" rel="noopener" data-i="imprint"></a></span></p>
+    </details>
     <p class="foot" data-i="foot"></p>
   </aside>
 
@@ -175,6 +187,10 @@ a { color: var(--accent); }
 var REPO = "VerdammtDave/tconstruct-fabric";
 /* Reports by e-mail: put the access key of a form-to-mail service here (see README). Empty = e-mail sending is off. */
 var MAIL_KEY = "1f176f41-dd15-48c3-a253-4b10f87f7681";
+/* Optional: link to your legal notice (Impressum). Leave empty to hide the link. */
+var IMPRINT_URL = "";
+/* At most this many reports per browser and 24 hours (a convenience limit, it does not use IP addresses). */
+var SEND_LIMIT = 5;
 
 (function () {
   var AREAS = [
@@ -227,7 +243,13 @@ var MAIL_KEY = "1f176f41-dd15-48c3-a253-4b10f87f7681";
       noRepo: "The GitHub repository is not set up on this page yet. Use \"Copy as text\" for now.",
       copied: "Report copied. Paste it wherever you want to send it.", copyFail: "Could not copy. Select the text in the form and copy it by hand.",
       opened: "The GitHub issue page was opened in a new tab. Check the text and press \"Submit new issue\" there.",
-      cut: "(log shortened, please paste the full log in the issue)"
+      cut: "(log shortened, please paste the full log in the issue)",
+      limit: "You have reached the limit of 5 reports per day. Please try again tomorrow.",
+      imprint: "Legal notice",
+      privTitle: "Privacy",
+      priv1: "This page sets no cookies and uses no analytics or tracking. The page itself does not read or store IP addresses.",
+      priv2: "When you send a report, the text you entered is transmitted to the developer by e-mail through the service Web3Forms. Name and contact are optional. Please do not enter more personal data than needed and remove private paths from logs. A report opened as a GitHub issue is public.",
+      priv3: "Like every website, this page is delivered by its host (GitHub Pages), which processes your IP address technically for that. Web3Forms does the same when you send a report. Your browser only remembers your language choice (after you click DE/EN) and when you last sent a report, to allow at most 5 reports per day."
     },
     de: {
       title: "Fehler in Tinkers' Construct (Fabric) melden",
@@ -251,7 +273,13 @@ var MAIL_KEY = "1f176f41-dd15-48c3-a253-4b10f87f7681";
       noRepo: "Das GitHub-Repository ist auf dieser Seite noch nicht eingerichtet. Nutze vorerst \"Als Text kopieren\".",
       copied: "Bericht kopiert. Füge ihn dort ein, wo du ihn senden möchtest.", copyFail: "Kopieren nicht möglich. Markiere den Text im Formular und kopiere ihn von Hand.",
       opened: "Die GitHub-Seite wurde in einem neuen Tab geöffnet. Prüfe den Text und klicke dort auf \"Submit new issue\".",
-      cut: "(Log gekürzt, bitte das ganze Log im Issue einfügen)"
+      cut: "(Log gekürzt, bitte das ganze Log im Issue einfügen)",
+      limit: "Du hast das Limit von 5 Berichten pro Tag erreicht. Bitte versuche es morgen wieder.",
+      imprint: "Impressum",
+      privTitle: "Datenschutz",
+      priv1: "Diese Seite setzt keine Cookies und nutzt keine Statistik oder Tracking. Die Seite selbst liest oder speichert keine IP-Adressen.",
+      priv2: "Wenn du einen Bericht sendest, wird der eingegebene Text über den Dienst Web3Forms per E-Mail an den Entwickler übertragen. Name und Kontakt sind freiwillig. Bitte gib nicht mehr persönliche Daten an als nötig und entferne private Pfade aus Logs. Ein Bericht, der als GitHub-Issue geöffnet wird, ist öffentlich.",
+      priv3: "Wie bei jeder Website verarbeitet der Anbieter, der die Seite ausliefert (GitHub Pages), dafür technisch deine IP-Adresse. Web3Forms tut das beim Senden eines Berichts ebenfalls. Dein Browser merkt sich nur deine Sprachwahl (nachdem du DE/EN angeklickt hast) und wann du zuletzt einen Bericht gesendet hast, damit höchstens 5 Berichte pro Tag möglich sind."
     }
   };
 
@@ -277,7 +305,7 @@ var MAIL_KEY = "1f176f41-dd15-48c3-a253-4b10f87f7681";
     });
   }
   function applyLang(l) {
-    lang = l; store('tcbug-lang', l);
+    lang = l;
     document.documentElement.lang = l;
     document.title = (l === 'de' ? 'Fehler melden' : 'Report a bug') + " · Tinkers' Construct (Fabric)";
     document.querySelectorAll('[data-i]').forEach(function (n) { n.textContent = t(n.getAttribute('data-i')); });
@@ -290,6 +318,7 @@ var MAIL_KEY = "1f176f41-dd15-48c3-a253-4b10f87f7681";
     $('issues-link').href = repoOk() ? 'https://github.com/' + REPO + '/issues' : '#';
     $('issues-link').hidden = !repoOk();
     $('gh').hidden = !repoOk();
+    if (IMPRINT_URL) { $('imprint').href = IMPRINT_URL; $('imprint-wrap').hidden = false; }
     ['title', 'area', 'desc'].forEach(function (k) { err(k, ''); });
   }
 
@@ -343,10 +372,41 @@ var MAIL_KEY = "1f176f41-dd15-48c3-a253-4b10f87f7681";
   }
 
   function openIssue() {
-    store('tcbug-name', $('f-name').value.trim());
     var w = window.open(issueUrl(), '_blank', 'noopener');
     if (!w) { location.href = issueUrl(); return; }
     banner(t('opened'), 'ok');
+  }
+
+  function recentSends() {
+    try {
+      var a = JSON.parse(store('tcbug-sent') || '[]'), now = Date.now();
+      return a.filter(function (x) { return now - x < 86400000; });
+    } catch (e) { return []; }
+  }
+  function noteSend() {
+    var a = recentSends(); a.push(Date.now());
+    store('tcbug-sent', JSON.stringify(a));
+  }
+
+  /* Plain text for the e-mail, so nothing shows markdown characters */
+  function plain(log) {
+    var L = [];
+    L.push('Title: ' + $('f-title').value.trim());
+    L.push('Area: ' + find(AREAS, $('f-area').value)[1]);
+    L.push('Severity: ' + find(SEVS, checked('sev'))[1]);
+    L.push('Mod version: ' + ($('f-mod').value === 'other' ? 'other / dev build' : $('f-mod').value));
+    L.push('Minecraft: ' + ($('f-mc').value === 'other' ? 'other' : $('f-mc').value));
+    if ($('f-loader').value.trim()) L.push('Fabric Loader: ' + $('f-loader').value.trim());
+    if ($('f-api').value.trim()) L.push('Fabric API: ' + $('f-api').value.trim());
+    L.push('Game mode: ' + find(MODES, checked('mode'))[1]);
+    L.push('Happens: ' + find(REPRO, $('f-repro').value)[1]);
+    if ($('f-mods').value.trim()) L.push('Other mods: ' + $('f-mods').value.trim());
+    if ($('f-name').value.trim()) L.push('Reporter: ' + $('f-name').value.trim());
+    L.push('', 'WHAT HAPPENED', $('f-desc').value.trim());
+    if ($('f-exp').value.trim()) L.push('', 'EXPECTED', $('f-exp').value.trim());
+    if ($('f-steps').value.trim()) L.push('', 'STEPS TO REPRODUCE', $('f-steps').value.trim());
+    if (log) L.push('', 'LOG / CRASH REPORT', log);
+    return L.join('\n');
   }
 
   function subject() { return '[TC Fabric] ' + find(AREAS, $('f-area').value)[1] + ': ' + $('f-title').value.trim(); }
@@ -356,7 +416,7 @@ var MAIL_KEY = "1f176f41-dd15-48c3-a253-4b10f87f7681";
     if (!validate()) return;
     if (!MAIL_KEY) { if (repoOk()) openIssue(); else banner(t('noTarget'), 'err'); return; }
     if ($('f-bot').checked) return;
-    store('tcbug-name', $('f-name').value.trim());
+    if (recentSends().length >= SEND_LIMIT) { banner(t('limit'), 'err'); return; }
     var btn = $('send'); btn.disabled = true;
     var fail = function () { banner(t('sendFail'), 'err'); };
     fetch('https://api.web3forms.com/submit', {
@@ -366,12 +426,13 @@ var MAIL_KEY = "1f176f41-dd15-48c3-a253-4b10f87f7681";
         access_key: MAIL_KEY,
         subject: subject(),
         from_name: $('f-name').value.trim() || 'Bug report form',
-        message: '**' + $('f-title').value.trim() + '**\n\n' + body($('f-log').value.trim())
+        message: plain($('f-log').value.trim())
       })
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.success) {
         ['f-title', 'f-desc', 'f-exp', 'f-steps', 'f-log', 'f-mods'].forEach(function (i) { $(i).value = ''; });
         $('f-area').value = '';
+        noteSend();
         banner(t('sent'), 'ok');
       } else fail();
     }).catch(fail).then(function () { btn.disabled = false; });
@@ -387,7 +448,6 @@ var MAIL_KEY = "1f176f41-dd15-48c3-a253-4b10f87f7681";
   $('copy').addEventListener('click', function () {
     banner('');
     if (!validate()) return;
-    store('tcbug-name', $('f-name').value.trim());
     var text = '**' + $('f-title').value.trim() + '**\n\n' + body($('f-log').value.trim());
     var fallback = function () {
       var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -399,10 +459,9 @@ var MAIL_KEY = "1f176f41-dd15-48c3-a253-4b10f87f7681";
     else fallback();
   });
 
-  $('lang-de').addEventListener('click', function () { applyLang('de'); });
-  $('lang-en').addEventListener('click', function () { applyLang('en'); });
+  $('lang-de').addEventListener('click', function () { store('tcbug-lang', 'de'); applyLang('de'); });
+  $('lang-en').addEventListener('click', function () { store('tcbug-lang', 'en'); applyLang('en'); });
 
-  var n = store('tcbug-name'); if (n) $('f-name').value = n;
   var start = store('tcbug-lang') || ((navigator.language || 'en').slice(0, 2).toLowerCase() === 'de' ? 'de' : 'en');
   applyLang(start);
 })();
