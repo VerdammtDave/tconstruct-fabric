@@ -7,7 +7,9 @@ import java.util.Map;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import slimeknights.neo.bus.api.SubscribeEvent;
 import slimeknights.neo.neoforge.registries.RegisterEvent;
 import slimeknights.tconstruct.TConstruct;
@@ -66,14 +68,14 @@ public enum Sounds {
     return sound;
   }
 
-  public static final SoundType EARTH_CRYSTAL = makeCrystalSound(0.75f);
-  public static final Map<BudSize,SoundType> EARTH_CRYSTAL_CLUSTER = makeClusterSounds(0.75f);
-  public static final SoundType SKY_CRYSTAL = makeCrystalSound(1.2f);
-  public static final Map<BudSize,SoundType> SKY_CRYSTAL_CLUSTER = makeClusterSounds(1.2f);
-  public static final SoundType ICHOR_CRYSTAL = makeCrystalSound(0.35f);
-  public static final Map<BudSize,SoundType> ICHOR_CRYSTAL_CLUSTER = makeClusterSounds(0.35f);
-  public static final SoundType ENDER_CRYSTAL = makeCrystalSound(1.45f);
-  public static final Map<BudSize,SoundType> ENDER_CRYSTAL_CLUSTER = makeClusterSounds(1.45f);
+  public static final ResourceKey<BlockSoundSet> EARTH_CRYSTAL = crystalSound("earth_crystal");
+  public static final Map<BudSize,ResourceKey<BlockSoundSet>> EARTH_CRYSTAL_CLUSTER = clusterSounds("earth_crystal");
+  public static final ResourceKey<BlockSoundSet> SKY_CRYSTAL = crystalSound("sky_crystal");
+  public static final Map<BudSize,ResourceKey<BlockSoundSet>> SKY_CRYSTAL_CLUSTER = clusterSounds("sky_crystal");
+  public static final ResourceKey<BlockSoundSet> ICHOR_CRYSTAL = crystalSound("ichor_crystal");
+  public static final Map<BudSize,ResourceKey<BlockSoundSet>> ICHOR_CRYSTAL_CLUSTER = clusterSounds("ichor_crystal");
+  public static final ResourceKey<BlockSoundSet> ENDER_CRYSTAL = crystalSound("ender_crystal");
+  public static final Map<BudSize,ResourceKey<BlockSoundSet>> ENDER_CRYSTAL_CLUSTER = clusterSounds("ender_crystal");
 
   /** Creates a new event */
   private static SoundEvent createEvent(String name) {
@@ -97,20 +99,18 @@ public enum Sounds {
     }
   }
 
-  /** Makes sound type for crystals */
-  @SuppressWarnings("deprecation")  // sound events really aren't complex enough to need suppliers
-  private static SoundType makeCrystalSound(float pitch) {
-    return new SoundType(1.0f, pitch, SoundEvents.AMETHYST_BLOCK_BREAK, SoundEvents.AMETHYST_BLOCK_STEP, SoundEvents.AMETHYST_BLOCK_PLACE, SoundEvents.AMETHYST_BLOCK_HIT, SoundEvents.AMETHYST_BLOCK_FALL);
+  /** Key of a block sound set, the sets themselves are data files in data/tconstruct/block_sound_set (26.4 made block sounds data driven) */
+  private static ResourceKey<BlockSoundSet> crystalSound(String name) {
+    return ResourceKey.create(Registries.BLOCK_SOUND_SET, TConstruct.getResource(name));
   }
 
-  /** Makes sound type for clusters */
-  @SuppressWarnings("deprecation")
-  private static Map<BudSize,SoundType> makeClusterSounds(float pitch) {
-    Map<BudSize,SoundType> map = new EnumMap<>(BudSize.class);
-    map.put(BudSize.CLUSTER, new SoundType(1.0f, pitch, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundEvents.AMETHYST_CLUSTER_STEP, SoundEvents.AMETHYST_CLUSTER_PLACE, SoundEvents.AMETHYST_CLUSTER_HIT, SoundEvents.AMETHYST_CLUSTER_FALL));
-    map.put(BudSize.SMALL,   new SoundType(1.0f, pitch, SoundEvents.SMALL_AMETHYST_BUD_BREAK, SoundEvents.AMETHYST_CLUSTER_STEP, SoundEvents.SMALL_AMETHYST_BUD_PLACE, SoundEvents.AMETHYST_CLUSTER_HIT, SoundEvents.AMETHYST_CLUSTER_FALL));
-    map.put(BudSize.MEDIUM,  new SoundType(1.0f, pitch, SoundEvents.MEDIUM_AMETHYST_BUD_BREAK, SoundEvents.AMETHYST_CLUSTER_STEP, SoundEvents.MEDIUM_AMETHYST_BUD_PLACE, SoundEvents.AMETHYST_CLUSTER_HIT, SoundEvents.AMETHYST_CLUSTER_FALL));
-    map.put(BudSize.LARGE,   new SoundType(1.0f, pitch, SoundEvents.LARGE_AMETHYST_BUD_BREAK, SoundEvents.AMETHYST_CLUSTER_STEP, SoundEvents.LARGE_AMETHYST_BUD_PLACE, SoundEvents.AMETHYST_CLUSTER_HIT, SoundEvents.AMETHYST_CLUSTER_FALL));
+  /** Keys of the sound sets for the clusters and buds of one crystal type */
+  private static Map<BudSize,ResourceKey<BlockSoundSet>> clusterSounds(String name) {
+    Map<BudSize,ResourceKey<BlockSoundSet>> map = new EnumMap<>(BudSize.class);
+    map.put(BudSize.CLUSTER, crystalSound(name + "_cluster"));
+    map.put(BudSize.SMALL,   crystalSound(name + "_small_bud"));
+    map.put(BudSize.MEDIUM,  crystalSound(name + "_medium_bud"));
+    map.put(BudSize.LARGE,   crystalSound(name + "_large_bud"));
     return map;
   }
 }

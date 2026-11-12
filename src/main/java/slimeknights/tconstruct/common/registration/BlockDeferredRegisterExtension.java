@@ -102,8 +102,8 @@ public class BlockDeferredRegisterExtension extends BlockDeferredRegister {
    * @param props        Item props
    * @return The geode block
    */
-  public GeodeItemObject registerGeode(String name, net.minecraft.world.level.material.MapColor color, net.minecraft.world.level.block.SoundType blockSound, net.minecraft.sounds.SoundEvent chimeSound,
-                                       java.util.Map<GeodeItemObject.BudSize,net.minecraft.world.level.block.SoundType> clusterSounds, int baseLight, Item.Properties props) {
+  public GeodeItemObject registerGeode(String name, net.minecraft.world.level.material.MapColor color, net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> blockSound, net.minecraft.sounds.SoundEvent chimeSound,
+                                       java.util.Map<GeodeItemObject.BudSize,net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet>> clusterSounds, int baseLight, Item.Properties props) {
     ResourceKey<Item> shardKey = ResourceKey.create(Registries.ITEM, resource(name));
     DeferredHolder<Item, Item> shard = itemRegister.register(name, () -> ItemDeferredRegister.withCurrentItemKey(shardKey, () -> new Item(ItemDeferredRegister.setIdFromCurrentKey(props))));
     return new GeodeItemObject(shard, this, color, blockSound, chimeSound, clusterSounds, baseLight, props);

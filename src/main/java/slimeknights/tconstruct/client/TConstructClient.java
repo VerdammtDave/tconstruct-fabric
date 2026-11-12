@@ -7,8 +7,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
 import slimeknights.neo.neoforge.network.handling.IPayloadContext;
 import slimeknights.neo.neoforge.network.registration.PayloadRegistrar;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+
+
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
@@ -197,19 +197,19 @@ public class TConstructClient implements ClientModInitializer {
 
   private static void registerSmelteryRenderers() {
     var props = net.minecraft.world.level.block.state.properties.BlockStateProperties.class;
-    BlockEntityRendererRegistry.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.tank.get(), slimeknights.tconstruct.smeltery.client.render.TankBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.lantern.get(), slimeknights.tconstruct.smeltery.client.render.TankBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.alloyer.get(), slimeknights.tconstruct.smeltery.client.render.TankBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.faucet.get(), slimeknights.tconstruct.smeltery.client.render.FaucetBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.channel.get(), slimeknights.tconstruct.smeltery.client.render.ChannelBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.gauge.get(), slimeknights.tconstruct.smeltery.client.render.GaugeBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.table.get(), slimeknights.tconstruct.smeltery.client.render.CastingBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.basin.get(), slimeknights.tconstruct.smeltery.client.render.CastingBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.proxyTank.get(), slimeknights.tconstruct.smeltery.client.render.ProxyTankBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register((net.minecraft.world.level.block.entity.BlockEntityType) slimeknights.tconstruct.smeltery.TinkerSmeltery.smeltery.get(), (BlockEntityRendererProvider) slimeknights.tconstruct.smeltery.client.render.HeatingStructureBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register((net.minecraft.world.level.block.entity.BlockEntityType) slimeknights.tconstruct.smeltery.TinkerSmeltery.foundry.get(), (BlockEntityRendererProvider) slimeknights.tconstruct.smeltery.client.render.HeatingStructureBlockEntityRenderer::new);
-    BlockEntityRendererRegistry.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.melter.get(), context -> new slimeknights.tconstruct.smeltery.client.render.TankInventoryBlockEntityRenderer<>(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, context));
-    BlockEntityRendererRegistry.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.castingTank.get(), context -> new slimeknights.tconstruct.smeltery.client.render.TankInventoryBlockEntityRenderer<>(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, context));
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(slimeknights.tconstruct.smeltery.TinkerSmeltery.tank.get(), slimeknights.tconstruct.smeltery.client.render.TankBlockEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(slimeknights.tconstruct.smeltery.TinkerSmeltery.lantern.get(), slimeknights.tconstruct.smeltery.client.render.TankBlockEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(slimeknights.tconstruct.smeltery.TinkerSmeltery.alloyer.get(), slimeknights.tconstruct.smeltery.client.render.TankBlockEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(slimeknights.tconstruct.smeltery.TinkerSmeltery.faucet.get(), slimeknights.tconstruct.smeltery.client.render.FaucetBlockEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(slimeknights.tconstruct.smeltery.TinkerSmeltery.channel.get(), slimeknights.tconstruct.smeltery.client.render.ChannelBlockEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(slimeknights.tconstruct.smeltery.TinkerSmeltery.gauge.get(), slimeknights.tconstruct.smeltery.client.render.GaugeBlockEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(slimeknights.tconstruct.smeltery.TinkerSmeltery.table.get(), slimeknights.tconstruct.smeltery.client.render.CastingBlockEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(slimeknights.tconstruct.smeltery.TinkerSmeltery.basin.get(), slimeknights.tconstruct.smeltery.client.render.CastingBlockEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(slimeknights.tconstruct.smeltery.TinkerSmeltery.proxyTank.get(), slimeknights.tconstruct.smeltery.client.render.ProxyTankBlockEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity((net.minecraft.world.level.block.entity.BlockEntityType) slimeknights.tconstruct.smeltery.TinkerSmeltery.smeltery.get(), (BlockEntityRendererProvider) slimeknights.tconstruct.smeltery.client.render.HeatingStructureBlockEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity((net.minecraft.world.level.block.entity.BlockEntityType) slimeknights.tconstruct.smeltery.TinkerSmeltery.foundry.get(), (BlockEntityRendererProvider) slimeknights.tconstruct.smeltery.client.render.HeatingStructureBlockEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(slimeknights.tconstruct.smeltery.TinkerSmeltery.melter.get(), context -> new slimeknights.tconstruct.smeltery.client.render.TankInventoryBlockEntityRenderer<>(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, context));
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(slimeknights.tconstruct.smeltery.TinkerSmeltery.castingTank.get(), context -> new slimeknights.tconstruct.smeltery.client.render.TankInventoryBlockEntityRenderer<>(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, context));
   }
 
   private static void registerScreens() {
@@ -224,17 +224,17 @@ public class TConstructClient implements ClientModInitializer {
   private static void registerRenderers() {
     registerSmelteryRenderers();
     BlockEntityRendererProvider tableRenderer = InventoryBlockEntityRenderer::new;
-    BlockEntityRendererRegistry.register(TinkerTables.craftingStationTile.get(), tableRenderer);
-    BlockEntityRendererRegistry.register(TinkerTables.tinkerStationTile.get(), tableRenderer);
-    BlockEntityRendererRegistry.register(TinkerTables.modifierWorktableTile.get(), tableRenderer);
-    BlockEntityRendererRegistry.register(TinkerTables.partBuilderTile.get(), tableRenderer);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(TinkerTables.craftingStationTile.get(), tableRenderer);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(TinkerTables.tinkerStationTile.get(), tableRenderer);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(TinkerTables.modifierWorktableTile.get(), tableRenderer);
+    slimeknights.tconstruct.client.ClientRenderers.blockEntity(TinkerTables.partBuilderTile.get(), tableRenderer);
 
-    EntityRendererRegistry.register(TinkerTools.indestructibleItem.get(), ItemEntityRenderer::new);
-    EntityRendererRegistry.register(TinkerTools.fishingHook.get(), CombatFishingHookRenderer::new);
-    EntityRendererRegistry.register(TinkerTools.materialArrow.get(), ThrownToolRenderer::new);
-    EntityRendererRegistry.register(TinkerModifiers.fluidSpitEntity.get(), slimeknights.tconstruct.tools.client.FluidEffectProjectileRenderer::new);
-    EntityRendererRegistry.register(TinkerTools.thrownShuriken.get(), ThrownShurikenRenderer::new);
-    EntityRendererRegistry.register(TinkerTools.thrownTool.get(), ThrownToolRenderer::new);
-    EntityRendererRegistry.register(TinkerModifiers.fireball.get(), context -> new ThrownItemRenderer<>(context, 0.75f, true));
+    slimeknights.tconstruct.client.ClientRenderers.entity(TinkerTools.indestructibleItem.get(), ItemEntityRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.entity(TinkerTools.fishingHook.get(), CombatFishingHookRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.entity(TinkerTools.materialArrow.get(), ThrownToolRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.entity(TinkerModifiers.fluidSpitEntity.get(), slimeknights.tconstruct.tools.client.FluidEffectProjectileRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.entity(TinkerTools.thrownShuriken.get(), ThrownShurikenRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.entity(TinkerTools.thrownTool.get(), ThrownToolRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.entity(TinkerModifiers.fireball.get(), context -> new ThrownItemRenderer<>(context, 0.75f, true));
   }
 }

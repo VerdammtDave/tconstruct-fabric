@@ -9,7 +9,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
@@ -36,7 +38,7 @@ public class PlaceBlockDispenserBehavior extends OptionalDispenseItemBehavior {
           block.setPlacedBy(level, target, state, null, stack);
         }
         level.gameEvent(null, GameEvent.BLOCK_PLACE, target);
-        SoundType sound = state.getSoundType();
+        ResourceKey<BlockSoundSet> sound = state.getSoundType();
         level.playSound(null, target, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
       }
       stack.shrink(1);

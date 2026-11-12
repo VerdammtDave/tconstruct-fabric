@@ -29,7 +29,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -99,14 +101,14 @@ public final class TinkerGadgets extends TinkerModule {
 
 
   /* Blocks */
-  public static final ItemObject<PunjiBlock> punji = BLOCKS.register("punji", () -> new PunjiBlock(builder(MapColor.PLANT, SoundType.GRASS).strength(3.0F).speedFactor(0.4F).noOcclusion().pushReaction(PushReaction.POPPED)), TOOLTIP_BLOCK_ITEM);
+  public static final ItemObject<PunjiBlock> punji = BLOCKS.register("punji", () -> new PunjiBlock(builder(MapColor.PLANT, BlockSoundSets.GRASS).strength(3.0F).speedFactor(0.4F).noOcclusion().pushReaction(PushReaction.POPPED)), TOOLTIP_BLOCK_ITEM);
 
   /* Items */
   public static final ItemObject<PiggyBackPackItem> piggyBackpack = ITEMS.register("piggy_backpack", () -> new PiggyBackPackItem(itemProps().stacksTo(16).equippable(EquipmentSlot.CHEST)));
   public static final EnumObject<FrameType, FancyItemFrameItem> itemFrame = ITEMS.registerEnum(FrameType.values(), "item_frame", type -> new FancyItemFrameItem(itemProps(), (world, pos, dir) -> new FancyItemFrameEntity(world, pos, dir, type)));
   public static final EnumObject<StandType, FancyArmorStandItem> armorStand = ITEMS.registerEnum(StandType.values(), "armor_stand", type -> new FancyArmorStandItem(itemProps().stacksTo(16), type));
-  public static final EnumObject<FrameType, Block> itemFrameModel = BLOCKS.registerEnumNoItem(FrameType.values(), "item_frame_model", type -> new Block(builder(SoundType.GLASS).noOcclusion()));
-  public static final EnumObject<FrameType, Block> itemFrameMapModel = BLOCKS.registerEnumNoItem(FrameType.values(), "item_frame_map_model", type -> new Block(builder(SoundType.GLASS).noOcclusion()));
+  public static final EnumObject<FrameType, Block> itemFrameModel = BLOCKS.registerEnumNoItem(FrameType.values(), "item_frame_model", type -> new Block(builder(BlockSoundSets.GLASS).noOcclusion()));
+  public static final EnumObject<FrameType, Block> itemFrameMapModel = BLOCKS.registerEnumNoItem(FrameType.values(), "item_frame_map_model", type -> new Block(builder(BlockSoundSets.GLASS).noOcclusion()));
 
   // throwballs and shurikens
   public static final ItemObject<GlowBallItem> glowBall = ITEMS.register("glow_ball", () -> new GlowBallItem(itemProps().stacksTo(16)));
@@ -125,7 +127,7 @@ public final class TinkerGadgets extends TinkerModule {
   }
 
   private static BlockBehaviour.Properties cakeProps() {
-    return builder(SoundType.WOOL).forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.POPPED);
+    return builder(BlockSoundSets.WOOL).forceSolidOn().strength(0.5F).sound(BlockSoundSets.WOOL).pushReaction(PushReaction.POPPED);
   }
 
   // foods

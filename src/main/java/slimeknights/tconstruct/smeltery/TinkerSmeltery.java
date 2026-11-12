@@ -20,7 +20,9 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockBehaviour.StatePredicate;
@@ -157,8 +159,8 @@ public final class TinkerSmeltery extends TinkerModule {
 
   /* Bricks */
   /* Crafting related items */
-  public static final ItemObject<Block> grout = BLOCKS.register("grout", builder(MapColor.COLOR_LIGHT_GRAY, SoundType.SAND).instrument(NoteBlockInstrument.SNARE).strength(3.0f).friction(0.8F), TOOLTIP_BLOCK_ITEM);
-  public static final ItemObject<Block> netherGrout = BLOCKS.register("nether_grout", builder(MapColor.COLOR_BROWN, SoundType.SOUL_SOIL).instrument(NoteBlockInstrument.SNARE).strength(3.0f).friction(0.8F), TOOLTIP_BLOCK_ITEM);
+  public static final ItemObject<Block> grout = BLOCKS.register("grout", builder(MapColor.COLOR_LIGHT_GRAY, BlockSoundSets.SAND).instrument(NoteBlockInstrument.SNARE).strength(3.0f).friction(0.8F), TOOLTIP_BLOCK_ITEM);
+  public static final ItemObject<Block> netherGrout = BLOCKS.register("nether_grout", builder(MapColor.COLOR_BROWN, BlockSoundSets.SOUL_SOIL).instrument(NoteBlockInstrument.SNARE).strength(3.0f).friction(0.8F), TOOLTIP_BLOCK_ITEM);
 
   // seared blocks
   public static final BuildingBlockObject searedStone, searedPaver;
@@ -196,13 +198,13 @@ public final class TinkerSmeltery extends TinkerModule {
   public static final ItemObject<ClearGlassPaneBlock> searedGlassPane, scorchedGlassPane;
   public static final ItemObject<SearedTintedGlassBlock> searedTintedGlass, scorchedTintedGlass;
   static {
-    searedGlass = BLOCKS.register("seared_glass", () -> new SearedGlassBlock(searedNonSolidProps(SoundType.GLASS)), TOOLTIP_BLOCK_ITEM);
-    searedGlassPane = BLOCKS.register("seared_glass_pane", () -> new ClearGlassPaneBlock(searedNonSolidProps(SoundType.GLASS)), TOOLTIP_BLOCK_ITEM);
-    searedTintedGlass = BLOCKS.register("seared_tinted_glass", () -> new SearedTintedGlassBlock(searedNonSolidProps(SoundType.GLASS)), TOOLTIP_BLOCK_ITEM);
+    searedGlass = BLOCKS.register("seared_glass", () -> new SearedGlassBlock(searedNonSolidProps(BlockSoundSets.GLASS)), TOOLTIP_BLOCK_ITEM);
+    searedGlassPane = BLOCKS.register("seared_glass_pane", () -> new ClearGlassPaneBlock(searedNonSolidProps(BlockSoundSets.GLASS)), TOOLTIP_BLOCK_ITEM);
+    searedTintedGlass = BLOCKS.register("seared_tinted_glass", () -> new SearedTintedGlassBlock(searedNonSolidProps(BlockSoundSets.GLASS)), TOOLTIP_BLOCK_ITEM);
 
-    scorchedGlass = BLOCKS.register("scorched_glass", () -> new SearedGlassBlock(scorchedNonSolidProps(SoundType.GLASS)), TOOLTIP_BLOCK_ITEM);
-    scorchedTintedGlass = BLOCKS.register("scorched_tinted_glass", () -> new SearedTintedGlassBlock(scorchedNonSolidProps(SoundType.GLASS)), TOOLTIP_BLOCK_ITEM);
-    scorchedGlassPane = BLOCKS.register("scorched_glass_pane", () -> new ClearGlassPaneBlock(scorchedNonSolidProps(SoundType.GLASS)), TOOLTIP_BLOCK_ITEM);
+    scorchedGlass = BLOCKS.register("scorched_glass", () -> new SearedGlassBlock(scorchedNonSolidProps(BlockSoundSets.GLASS)), TOOLTIP_BLOCK_ITEM);
+    scorchedTintedGlass = BLOCKS.register("scorched_tinted_glass", () -> new SearedTintedGlassBlock(scorchedNonSolidProps(BlockSoundSets.GLASS)), TOOLTIP_BLOCK_ITEM);
+    scorchedGlassPane = BLOCKS.register("scorched_glass_pane", () -> new ClearGlassPaneBlock(scorchedNonSolidProps(BlockSoundSets.GLASS)), TOOLTIP_BLOCK_ITEM);
   }
   // soul glass
   public static final ItemObject<SearedSoulGlassBlock> searedSoulGlass, scorchedSoulGlass;
@@ -236,18 +238,18 @@ public final class TinkerSmeltery extends TinkerModule {
   public static final ItemObject<CastingTableBlock> searedTable, scorchedTable;
   public static final ItemObject<ProxyTankBlock> scorchedProxyTank;
   static {
-    searedLadder = BLOCKS.register("seared_ladder", () -> new SearedLadderBlock(searedNonSolidProps(SoundType.METAL)), TOOLTIP_BLOCK_ITEM);
-    searedFaucet = BLOCKS.register("seared_faucet", () -> new FaucetBlock(searedNonSolidProps(SoundType.METAL)), TOOLTIP_BLOCK_ITEM);
-    searedChannel = BLOCKS.register("seared_channel", () -> new ChannelBlock(searedNonSolidProps(SoundType.METAL)), TOOLTIP_BLOCK_ITEM);
-    searedBasin = BLOCKS.register("seared_basin", () -> new CastingBasinBlock(searedNonSolidProps(SoundType.METAL), false), TOOLTIP_BLOCK_ITEM);
-    searedTable = BLOCKS.register("seared_table", () -> new CastingTableBlock(searedNonSolidProps(SoundType.METAL), false), TOOLTIP_BLOCK_ITEM);
+    searedLadder = BLOCKS.register("seared_ladder", () -> new SearedLadderBlock(searedNonSolidProps(BlockSoundSets.METAL)), TOOLTIP_BLOCK_ITEM);
+    searedFaucet = BLOCKS.register("seared_faucet", () -> new FaucetBlock(searedNonSolidProps(BlockSoundSets.METAL)), TOOLTIP_BLOCK_ITEM);
+    searedChannel = BLOCKS.register("seared_channel", () -> new ChannelBlock(searedNonSolidProps(BlockSoundSets.METAL)), TOOLTIP_BLOCK_ITEM);
+    searedBasin = BLOCKS.register("seared_basin", () -> new CastingBasinBlock(searedNonSolidProps(BlockSoundSets.METAL), false), TOOLTIP_BLOCK_ITEM);
+    searedTable = BLOCKS.register("seared_table", () -> new CastingTableBlock(searedNonSolidProps(BlockSoundSets.METAL), false), TOOLTIP_BLOCK_ITEM);
 
-    scorchedLadder = BLOCKS.register("scorched_ladder", () -> new SearedLadderBlock(scorchedNonSolidProps(SoundType.BASALT)), TOOLTIP_BLOCK_ITEM);
-    scorchedFaucet = BLOCKS.register("scorched_faucet", () -> new FaucetBlock(scorchedNonSolidProps(SoundType.BASALT)), TOOLTIP_BLOCK_ITEM);
-    scorchedChannel = BLOCKS.register("scorched_channel", () -> new ChannelBlock(scorchedNonSolidProps(SoundType.BASALT)), TOOLTIP_BLOCK_ITEM);
-    scorchedBasin = BLOCKS.register("scorched_basin", () -> new CastingBasinBlock(scorchedNonSolidProps(SoundType.BASALT), true), TOOLTIP_BLOCK_ITEM);
-    scorchedTable = BLOCKS.register("scorched_table", () -> new CastingTableBlock(scorchedNonSolidProps(SoundType.BASALT), true), TOOLTIP_BLOCK_ITEM);
-    scorchedProxyTank = BLOCKS.register("scorched_proxy_tank", () -> new ProxyTankBlock(scorchedNonSolidProps(SoundType.BASALT)), TOOLTIP_BLOCK_ITEM);
+    scorchedLadder = BLOCKS.register("scorched_ladder", () -> new SearedLadderBlock(scorchedNonSolidProps(BlockSoundSets.BASALT)), TOOLTIP_BLOCK_ITEM);
+    scorchedFaucet = BLOCKS.register("scorched_faucet", () -> new FaucetBlock(scorchedNonSolidProps(BlockSoundSets.BASALT)), TOOLTIP_BLOCK_ITEM);
+    scorchedChannel = BLOCKS.register("scorched_channel", () -> new ChannelBlock(scorchedNonSolidProps(BlockSoundSets.BASALT)), TOOLTIP_BLOCK_ITEM);
+    scorchedBasin = BLOCKS.register("scorched_basin", () -> new CastingBasinBlock(scorchedNonSolidProps(BlockSoundSets.BASALT), true), TOOLTIP_BLOCK_ITEM);
+    scorchedTable = BLOCKS.register("scorched_table", () -> new CastingTableBlock(scorchedNonSolidProps(BlockSoundSets.BASALT), true), TOOLTIP_BLOCK_ITEM);
+    scorchedProxyTank = BLOCKS.register("scorched_proxy_tank", () -> new ProxyTankBlock(scorchedNonSolidProps(BlockSoundSets.BASALT)), TOOLTIP_BLOCK_ITEM);
   }
 
   // tank
@@ -292,8 +294,8 @@ public final class TinkerSmeltery extends TinkerModule {
   public static final ItemObject<HeaterBlock> searedHeater;
   public static final ItemObject<AlloyerBlock> scorchedAlloyer;
   static {
-    Supplier<Properties> seared = () -> builder(MapColor.COLOR_GRAY, SoundType.METAL).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(8.0F, 28F).lightLevel(s -> s.getValue(ControllerBlock.ACTIVE) ? 13 : 0);
-    Supplier<Properties> scorched = () -> builder(MapColor.TERRACOTTA_BROWN, SoundType.BASALT).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(9.0F, 35f).lightLevel(s -> s.getValue(ControllerBlock.ACTIVE) ? 13 : 0);
+    Supplier<Properties> seared = () -> builder(MapColor.COLOR_GRAY, BlockSoundSets.METAL).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(8.0F, 28F).lightLevel(s -> s.getValue(ControllerBlock.ACTIVE) ? 13 : 0);
+    Supplier<Properties> scorched = () -> builder(MapColor.TERRACOTTA_BROWN, BlockSoundSets.BASALT).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(9.0F, 35f).lightLevel(s -> s.getValue(ControllerBlock.ACTIVE) ? 13 : 0);
     smelteryController = BLOCKS.register("smeltery_controller", () -> new SmelteryControllerBlock(seared.get()),  TOOLTIP_BLOCK_ITEM);
     foundryController = BLOCKS.register("foundry_controller", () -> new FoundryControllerBlock(scorched.get()),  TOOLTIP_BLOCK_ITEM);
     // tiny
@@ -659,27 +661,27 @@ public final class TinkerSmeltery extends TinkerModule {
 
 
   private static Properties searedSoulGlassProps() {
-    return searedNonSolidProps(SoundType.GLASS).noCollision().speedFactor(0.1f).isViewBlocking((state, getter, pos, box) -> true);
+    return searedNonSolidProps(BlockSoundSets.GLASS).noCollision().speedFactor(0.1f).isViewBlocking((state, getter, pos, box) -> true);
   }
 
   private static Properties scorchedSoulGlassProps() {
-    return scorchedNonSolidProps(SoundType.GLASS).noCollision().speedFactor(0.1f).isViewBlocking((state, getter, pos, box) -> true);
+    return scorchedNonSolidProps(BlockSoundSets.GLASS).noCollision().speedFactor(0.1f).isViewBlocking((state, getter, pos, box) -> true);
   }
 
   private static Properties searedTankProps() {
-    return searedNonSolidProps(SoundType.METAL).lightLevel(SearedTankBlock.LIGHT_GETTER);
+    return searedNonSolidProps(BlockSoundSets.METAL).lightLevel(SearedTankBlock.LIGHT_GETTER);
   }
 
   private static Properties scorchedTankProps() {
-    return scorchedNonSolidProps(SoundType.BASALT).lightLevel(SearedTankBlock.LIGHT_GETTER);
+    return scorchedNonSolidProps(BlockSoundSets.BASALT).lightLevel(SearedTankBlock.LIGHT_GETTER);
   }
 
   private static Properties searedLanternProps() {
-    return searedNonSolidProps(SoundType.LANTERN).lightLevel(SearedTankBlock.LIGHT_GETTER);
+    return searedNonSolidProps(BlockSoundSets.LANTERN).lightLevel(SearedTankBlock.LIGHT_GETTER);
   }
 
   private static Properties scorchedLanternProps() {
-    return scorchedNonSolidProps(SoundType.LANTERN).lightLevel(SearedTankBlock.LIGHT_GETTER);
+    return scorchedNonSolidProps(BlockSoundSets.LANTERN).lightLevel(SearedTankBlock.LIGHT_GETTER);
   }
 
   private static Properties gaugeProps() {
@@ -688,31 +690,31 @@ public final class TinkerSmeltery extends TinkerModule {
   // properties
 
   /** Properties for smeltery or foundry blocks. */
-  private static Properties structureProps(MapColor color, SoundType sound) {
+  private static Properties structureProps(MapColor color, ResourceKey<BlockSoundSet> sound) {
     return blockProps(builder(color, sound)).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().isValidSpawn(SearedBlock.VALID_SPAWN);
   }
   /** Properties for transparent smeltery or foundry blocks, such as glass. */
-  private static Properties structureNonSolid(MapColor color, SoundType sound) {
+  private static Properties structureNonSolid(MapColor color, ResourceKey<BlockSoundSet> sound) {
     return structureProps(color, sound).isValidSpawn((state, getter, pos, entity) -> false).isRedstoneConductor(NEVER).isSuffocating(NEVER).isViewBlocking((state, getter, pos, box) -> false).noOcclusion().forceSolidOn();
   }
 
   /** Properties for an opaque seared block, such as bricks. */
   private static Properties searedSolidProps(int factor) {
-    return structureProps(MapColor.COLOR_GRAY, SoundType.METAL).strength(3.0F * factor, 9.0F * factor);
+    return structureProps(MapColor.COLOR_GRAY, BlockSoundSets.METAL).strength(3.0F * factor, 9.0F * factor);
   }
 
   /** Properties for a transparent seared block, such as glass. */
-  private static Properties searedNonSolidProps(SoundType sound) {
+  private static Properties searedNonSolidProps(ResourceKey<BlockSoundSet> sound) {
     return structureNonSolid(MapColor.COLOR_GRAY, sound).strength(3.0F, 9.0F);
   }
 
   /** Properties for an opaque seared block, such as bricks. */
   private static Properties scorchedSolidProps(int factor) {
-    return structureProps(MapColor.TERRACOTTA_BROWN, SoundType.BASALT).strength(2.5F * factor, 8.0F * factor);
+    return structureProps(MapColor.TERRACOTTA_BROWN, BlockSoundSets.BASALT).strength(2.5F * factor, 8.0F * factor);
   }
 
   /** Properties for a transparent seared block, such as glass. */
-  private static Properties scorchedNonSolidProps(SoundType sound) {
+  private static Properties scorchedNonSolidProps(ResourceKey<BlockSoundSet> sound) {
     return structureNonSolid(MapColor.TERRACOTTA_BROWN, sound).strength(2.5F, 8.0F);
   }
 }

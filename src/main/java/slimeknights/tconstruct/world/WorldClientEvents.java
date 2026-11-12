@@ -2,7 +2,7 @@ package slimeknights.tconstruct.world;
 
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Items;
@@ -38,9 +38,9 @@ public final class WorldClientEvents {
   public static void init() {
     slimeknights.tconstruct.world.client.HeadClient.init();
     slimeknights.tconstruct.world.client.HeadClient.initSlimeskull();
-    EntityRendererRegistry.register(TinkerWorld.skySlimeEntity.get(), (net.minecraft.client.renderer.entity.EntityRendererProvider) TinkerSlimeRenderer.SKY_SLIME_FACTORY);
-    EntityRendererRegistry.register(TinkerWorld.enderSlimeEntity.get(), (net.minecraft.client.renderer.entity.EntityRendererProvider) TinkerSlimeRenderer.ENDER_SLIME_FACTORY);
-    EntityRendererRegistry.register(TinkerWorld.terracubeEntity.get(), TerracubeRenderer::new);
+    slimeknights.tconstruct.client.ClientRenderers.entity(TinkerWorld.skySlimeEntity.get(), (net.minecraft.client.renderer.entity.EntityRendererProvider) TinkerSlimeRenderer.SKY_SLIME_FACTORY);
+    slimeknights.tconstruct.client.ClientRenderers.entity(TinkerWorld.enderSlimeEntity.get(), (net.minecraft.client.renderer.entity.EntityRendererProvider) TinkerSlimeRenderer.ENDER_SLIME_FACTORY);
+    slimeknights.tconstruct.client.ClientRenderers.entity(TinkerWorld.terracubeEntity.get(), TerracubeRenderer::new);
 
     ParticleProviderRegistry.getInstance().register(TinkerWorld.skySlimeParticle.get(), new SlimeParticle.Factory(SlimeType.SKY));
     ParticleProviderRegistry.getInstance().register(TinkerWorld.enderSlimeParticle.get(), new SlimeParticle.Factory(SlimeType.ENDER));

@@ -356,13 +356,13 @@ public class JsonHelper {
   /** Codec for raw JSON elements, useful for JSON reload listeners that still parse with custom loadables. */
   public static final Codec<JsonElement> JSON_ELEMENT_CODEC = Codec.PASSTHROUGH.xmap(dynamic -> dynamic.convert(JsonOps.INSTANCE).getValue(), element -> new Dynamic<>(JsonOps.INSTANCE, element));
   /** Registry-aware JSON ops for codecs such as ingredients that may contain tags or registry holders. */
-  public static final RegistryOps<JsonElement> REGISTRY_OPS = RegistryOps.create(JsonOps.INSTANCE, new RegistryOps.RegistryInfoLookup() {
+  public static final RegistryOps<JsonElement> REGISTRY_OPS = RegistryOps.create(JsonOps.INSTANCE, new net.minecraft.core.HolderGetter.Provider() {
     @Override
     @SuppressWarnings("unchecked")
-    public <T> java.util.Optional<net.minecraft.core.HolderGetter<T>> lookup(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<? extends T>> key) {
+    public <T> java.util.Optional<? extends net.minecraft.core.HolderGetter<T>> lookup(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<? extends T>> key) {
       RegistryOps<?> decoding = DECODE_OPS.get();
       if (decoding != null) {
-        java.util.Optional<net.minecraft.core.HolderGetter<T>> getter = decoding.getter(key);
+        java.util.Optional<? extends net.minecraft.core.HolderGetter<T>> getter = decoding.getter(key);
         if (getter.isPresent()) {
           return getter;
         }

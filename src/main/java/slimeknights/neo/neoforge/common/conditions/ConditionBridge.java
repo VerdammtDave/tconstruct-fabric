@@ -50,7 +50,7 @@ public final class ConditionBridge {
     }
   }
 
-  public static IContext contextOf(RegistryOps.RegistryInfoLookup lookup) {
+  public static IContext contextOf(net.minecraft.core.HolderGetter.Provider lookup) {
     return new IContext(lookup);
   }
 
@@ -61,12 +61,12 @@ public final class ConditionBridge {
     }
 
     @Override
-    public boolean test(RegistryOps.RegistryInfoLookup lookup) {
+    public boolean test(net.minecraft.core.HolderGetter.Provider lookup) {
       return inner.test(contextOf(lookup));
     }
   }
 
-  private record IContext(RegistryOps.RegistryInfoLookup lookup) implements ICondition.IContext {
+  private record IContext(net.minecraft.core.HolderGetter.Provider lookup) implements ICondition.IContext {
     @Override
     public <T> Collection<Holder<T>> getTag(TagKey<T> key) {
       HolderGetter<T> getter = lookup.<T>lookup(key.registry()).orElse(null);
