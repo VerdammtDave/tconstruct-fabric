@@ -33,6 +33,8 @@ public class Mantle {
     initialized = true;
     NeoBuiltinConditions.register();
     MantleRecipes.init(MOD_BUS);
+    // loads the data in data/*/mantle/fluid_transfer (filling and emptying bottles and similar containers)
+    slimeknights.mantle.fluid.transfer.FluidContainerTransferManager.INSTANCE.init();
   }
 
   /** Gets a resource location for Mantle. */

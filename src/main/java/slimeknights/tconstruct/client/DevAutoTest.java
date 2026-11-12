@@ -170,6 +170,27 @@ final class DevAutoTest {
           }
         }
         TConstruct.LOG.info("AUTOTEST: craft check ok {} failed {}", craftOk, craftFailed.size());
+        // fluid container ingredient: a venom bucket (1000) and a venom bottle (250) must match their own amount, not the other one
+        try {
+          var ops = server.registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+          for (int amount : new int[] {1000, 250}) {
+            var json = com.google.gson.JsonParser.parseString("{\"fluid\":{\"amount\":" + amount + ",\"fluid\":\"tconstruct:venom\"}}");
+            var ingredient = slimeknights.mantle.recipe.ingredient.FluidContainerIngredient.TYPE.codec().codec().parse(ops, json).getOrThrow();
+            for (String item : new String[] {"tconstruct:venom_bucket", "tconstruct:venom_bottle", "minecraft:bucket"}) {
+              var stack = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(item)));
+              TConstruct.LOG.info("AUTOTEST: fluid container ingredient venom {} matches {} -> {}", amount, item, ingredient.test(stack));
+              var dbg = slimeknights.neo.neoforge.capabilities.FluidCapabilities.findItem(stack);
+              TConstruct.LOG.info("AUTOTEST:   handler {} tank {}", dbg == null ? "none" : dbg.getClass().getSimpleName(), dbg == null ? "-" : dbg.getFluidInTank(0));
+              if (dbg != null) {
+                var copy = slimeknights.neo.neoforge.capabilities.FluidCapabilities.findItem(stack.copyWithCount(1));
+                var drained = copy.drain(1000, slimeknights.neo.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                TConstruct.LOG.info("AUTOTEST:   drained {} container after {} remainder {}", drained, copy.getContainer(), stack.getItem().getCraftingRemainder(stack));
+              }
+            }
+          }
+        } catch (RuntimeException e) {
+          TConstruct.LOG.error("AUTOTEST: fluid container check failed", e);
+        }
         for (String f : craftFailed) {
           TConstruct.LOG.info("AUTOTEST: craft check FAILED {}", f);
         }

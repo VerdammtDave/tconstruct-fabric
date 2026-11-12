@@ -80,6 +80,9 @@ public final class TinkerFluids extends TinkerModule {
     // parity: official calls ForgeMod.enableMilkFluid(). Without it minecraft:milk is not registered, so every
     // recipe gated on a registered milk fluid (skull and skeleton melting, milk casting, cheese, milk fluid effects) was dropped.
     slimeknights.neo.neoforge.common.NeoForgeMod.enableMilkFluid();
+    // fluid transfer types for potion buckets (data/tconstruct/mantle/fluid_transfer/potion_bucket_*.json)
+    slimeknights.mantle.fluid.transfer.FluidContainerTransferManager.TRANSFER_LOADERS.registerDeserializer(slimeknights.tconstruct.fluids.item.EmptyPotionTransfer.ID, slimeknights.tconstruct.fluids.item.EmptyPotionTransfer.DESERIALIZER);
+    slimeknights.mantle.fluid.transfer.FluidContainerTransferManager.TRANSFER_LOADERS.registerDeserializer(slimeknights.tconstruct.fluids.item.FillPotionBucketTransfer.ID, slimeknights.tconstruct.fluids.item.FillPotionBucketTransfer.DESERIALIZER);
   }
 
   /** Creative tab for general items, or those that lack another tab */

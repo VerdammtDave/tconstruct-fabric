@@ -62,4 +62,5 @@ public class MantleRecipes {
   public static final DeferredHolder<IngredientType<?>, IngredientType<PotionIngredient>> POTION_INGREDIENT = INGREDIENT_TYPES.register("potion", () -> PotionIngredient.TYPE);
   public static final DeferredHolder<IngredientType<?>, IngredientType<ItemNameIngredient>> ITEM_NAME_INGREDIENT = INGREDIENT_TYPES.register("item_name", () -> ItemNameIngredient.TYPE);
   public static final DeferredHolder<IngredientType<?>, IngredientType<NBTNameIngredient>> NBT_NAME_INGREDIENT = INGREDIENT_TYPES.register("nbt_name", () -> NBTNameIngredient.TYPE);
+  public static final DeferredHolder<IngredientType<?>, IngredientType<slimeknights.mantle.recipe.ingredient.FluidContainerIngredient>> FLUID_CONTAINER_INGREDIENT = INGREDIENT_TYPES.register("fluid_container", () -> slimeknights.mantle.recipe.ingredient.FluidContainerIngredient.TYPE);
 }
