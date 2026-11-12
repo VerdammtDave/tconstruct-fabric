@@ -1225,6 +1225,21 @@ final class TestPlatform {
           TConstruct.LOG.info("AUTOTEST: ender_slime_tree feature on ender soil placed {} logs {}", placed, logs);
         }));
       }
+      case "vanillaclick" -> {
+        // synthetic click check: a dirt block in hotbar slot 1, clicked in the vanilla inventory screen and in the smeltery screen
+        at(10, mc -> server(mc, (srv, p) -> {
+          p.getInventory().clearContent();
+          p.getInventory().setItem(0, new ItemStack(Items.DIRT));
+        }));
+        at(30, mc -> mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
+        at(45, mc -> TConstruct.LOG.info("AUTOTEST: vanilla inventory click at {} -> carried {}", clickSlot(mc, -1), mc.player.containerMenu.getCarried()));
+        at(55, mc -> TConstruct.LOG.info("AUTOTEST: vanilla inventory put back at {} -> carried {}", clickSlot(mc, -1), mc.player.containerMenu.getCarried()));
+        at(65, mc -> mc.gui.setScreen(null));
+        at(75, mc -> stand(mc, 5.5, -0.5, SMELTERY_CONTROLLER.offset(0, 0, 3)));
+        at(90, mc -> use(mc, SMELTERY_CONTROLLER));
+        at(110, mc -> TConstruct.LOG.info("AUTOTEST: smeltery screen hotbar click at {} -> carried {}", clickSlot(mc, -1), mc.player.containerMenu.getCarried()));
+        at(120, mc -> TConstruct.LOG.info("AUTOTEST: smeltery screen put back at {} -> carried {}", clickSlot(mc, -1), mc.player.containerMenu.getCarried()));
+      }
       case "smeltclick" -> {
         // real mouse: take a raw ore out of the smeltery slot, hold it, put it into the inventory, then put it back into the smeltery
         at(10, mc -> server(mc, (srv, p) -> {
@@ -1239,22 +1254,30 @@ final class TestPlatform {
         at(30, mc -> stand(mc, 5.5, -0.5, SMELTERY_CONTROLLER.offset(0, 0, 3)));
         at(50, mc -> use(mc, SMELTERY_CONTROLLER));
         at(70, mc -> shot(mc, "smeltclick_open"));
-        // slot 0 of the melting inventory is drawn at about (142, 58) in a 854 x 480 window, the first hotbar slot at about (282, 425)
-        // every click: move the mouse, wait, press, wait, release, wait, log
-        int clickAt = 74;
-        int[][] clicks = {{142, 58}, {282, 425}, {282, 425}, {230, 58}};
+        // clicks go straight to the screen at the slot's drawn position: take ore from melting slot 0, put it in hotbar slot 1, take it again, put it in melting slot 2
         String[] names = {"take the ore from the smeltery slot", "put it in hotbar slot 1", "take it again", "put it in melting slot 2"};
-        for (int c = 0; c < clicks.length; c++) {
-          final int px = clicks[c][0], py = clicks[c][1];
+        int[] targets = {0, -1, -1, 2};
+        for (int c = 0; c < names.length; c++) {
           final String stepName = names[c];
-          at(clickAt, mc -> movePixel(mc, px, py));
-          at(clickAt + 3, mc -> pressPixel(mc, true));
-          at(clickAt + 6, mc -> pressPixel(mc, false));
-          at(clickAt + 8, mc -> TConstruct.LOG.info("AUTOTEST: {} -> carried {} hover {} inventory {} on the ground {}", stepName, mc.player.containerMenu.getCarried(), hovered(mc),
-            mc.player.getInventory().getNonEquipmentItems().stream().filter(i -> !i.isEmpty()).toList(),
-            mc.level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, mc.player.getBoundingBox().inflate(8)).stream().map(e -> e.getItem()).toList()));
-          clickAt += 12;
+          final int target = targets[c];
+          at(74 + c * 12, mc -> {
+            String where = clickSlot(mc, target);
+            TConstruct.LOG.info("AUTOTEST: {} at {} -> carried {} inventory {}", stepName, where, mc.player.containerMenu.getCarried(),
+              mc.player.getInventory().getNonEquipmentItems().stream().filter(i -> !i.isEmpty()).toList());
+          });
         }
+        at(124, mc -> {
+          // same take, but straight through the menu without the screen: tells apart a screen problem from a menu problem
+          var slots = mc.player.containerMenu.slots;
+          var iron = slots.stream().filter(s -> !(s.container instanceof net.minecraft.world.entity.player.Inventory) && s.getItem().is(Items.RAW_IRON)).findFirst().orElse(null);
+          if (iron != null) {
+            TConstruct.LOG.info("AUTOTEST: ore slot {} class {} mayPickup {}", iron.index, iron.getClass().getSimpleName(), iron.mayPickup(mc.player));
+            mc.gameMode.handleContainerInput(mc.player.containerMenu.containerId, iron.index, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, mc.player);
+            TConstruct.LOG.info("AUTOTEST: direct menu pickup -> carried {}", mc.player.containerMenu.getCarried());
+          } else {
+            TConstruct.LOG.info("AUTOTEST: direct menu pickup: no raw iron slot on the client");
+          }
+        });
         at(130, mc -> {
           TConstruct.LOG.info("AUTOTEST: after putting it back carried {}", mc.player.containerMenu.getCarried());
           server(mc, (srv, p) -> {
@@ -1941,6 +1964,55 @@ final class TestPlatform {
 
   private static void pressPixel(Minecraft mc, boolean press) {
     mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), press ? 1 : 0);
+  }
+
+  /** Clicks a slot of the open container screen at its drawn position. target >= 0: that slot of the block inventory, -1: first hotbar slot */
+  private static String clickSlot(Minecraft mc, int target) {
+    if (!(mc.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen)) {
+      return "no container screen";
+    }
+    var slots = mc.player.containerMenu.slots;
+    net.minecraft.world.inventory.Slot slot = null;
+    if (target < 0) {
+      slot = slots.stream().filter(s -> s.container instanceof net.minecraft.world.entity.player.Inventory && s.getContainerSlot() == 0).findFirst().orElse(null);
+    } else {
+      // the melting inventory is the container of the slot that holds the raw iron, target is the slot number inside it
+      var iron = slots.stream().filter(s -> !(s.container instanceof net.minecraft.world.entity.player.Inventory) && s.getItem().is(net.minecraft.world.item.Items.RAW_IRON)).findFirst().orElse(null);
+      var copper = slots.stream().filter(s -> !(s.container instanceof net.minecraft.world.entity.player.Inventory) && s.getItem().is(net.minecraft.world.item.Items.RAW_COPPER)).findFirst().orElse(null);
+      var reference = iron != null ? iron : copper;
+      if (reference != null) {
+        int base = reference.index - (iron != null ? 0 : 1);
+        slot = base + target < slots.size() ? slots.get(base + target) : null;
+      }
+    }
+    if (slot == null) {
+      return "slot not found";
+    }
+    // find the position through the screen's own hit test, so the click lands where the screen thinks the slot is
+    double x = -1, y = -1;
+    try {
+      var m = net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class.getDeclaredMethod("getHoveredSlot", double.class, double.class);
+      m.setAccessible(true);
+      search:
+      for (int gy = 0; gy < screen.height; gy += 2) {
+        for (int gx = 0; gx < screen.width; gx += 2) {
+          if (m.invoke(screen, (double) gx, (double) gy) == slot) {
+            x = gx + 4;
+            y = gy + 4;
+            break search;
+          }
+        }
+      }
+    } catch (ReflectiveOperationException e) {
+      return e.toString();
+    }
+    if (x < 0) {
+      return "slot " + slot.index + " not under any position";
+    }
+    var event = new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(0, 0));
+    screen.mouseClicked(event, false);
+    screen.mouseReleased(event);
+    return "slot " + slot.index + " (" + (int) x + "," + (int) y + ")";
   }
 
   private static String hovered(Minecraft mc) {

@@ -1,8 +1,11 @@
 {
   "fabric:load_conditions": [
     {
-      "condition": "neoforge:registered",
-      "value": "twilightforest:fiery_tears"
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "twilightforest:fiery_tears"
+      ]
     }
   ],
   "type": "mantle:empty_item",
