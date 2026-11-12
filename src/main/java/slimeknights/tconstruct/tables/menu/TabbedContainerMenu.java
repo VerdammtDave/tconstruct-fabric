@@ -141,7 +141,7 @@ public class TabbedContainerMenu<TILE extends BlockEntity> extends TriggeringMul
 
       // if we found something, add the side inventory
       if (inventoryTE != null) {
-        int invSlots = ((AbstractChestBlockEntity) inventoryTE).getItemHandler().getSlots();
+        int invSlots = sideItemHandler(inventoryTE, accessDir).getSlots();
         int columns = Math.clamp((invSlots - 1) / 9 + 1, 3, 6);
         this.addSubContainer(new SideInventoryContainer<>(TinkerTables.craftingStationContainer.get(), containerId, inv, inventoryTE, accessDir, -6 - 18 * 6, 8, columns), false);
       }
@@ -168,7 +168,36 @@ public class TabbedContainerMenu<TILE extends BlockEntity> extends TriggeringMul
    * @return True if compatible.
    */
   private static boolean hasItemHandler(BlockEntity tileEntity, @Nullable Direction direction) {
-    return tileEntity instanceof AbstractChestBlockEntity chest && chest.getItemHandler().getSlots() > 0;
+    return sideItemHandler(tileEntity, direction).getSlots() > 0;
+  }
+
+  /**
+   * Item handler of a block next to a station, the Fabric stand-in for the NeoForge item handler capability:
+   * Tinkers' chests use their own handler, vanilla style inventories (chests, barrels, shulker boxes, hoppers, dispensers and modded blocks
+   * built on Container) are wrapped. A chest that is half of a double chest gives the whole double chest, like the NeoForge capability.
+   * @param tileEntity  Block entity next to the station
+   * @param direction   Side to access, null for the whole inventory
+   * @return  Item handler, empty if the block has no usable inventory
+   */
+  public static slimeknights.neo.neoforge.items.IItemHandler sideItemHandler(BlockEntity tileEntity, @Nullable Direction direction) {
+    if (tileEntity instanceof AbstractChestBlockEntity chest) {
+      return chest.getItemHandler();
+    }
+    if (direction == null) {
+      if (tileEntity instanceof net.minecraft.world.level.block.entity.ChestBlockEntity && tileEntity.getLevel() != null
+          && tileEntity.getBlockState().getBlock() instanceof net.minecraft.world.level.block.ChestBlock chestBlock) {
+        Container combined = net.minecraft.world.level.block.ChestBlock.getContainer(chestBlock, tileEntity.getBlockState(), tileEntity.getLevel(), tileEntity.getBlockPos(), true);
+        if (combined != null) {
+          return new slimeknights.neo.neoforge.items.wrapper.InvWrapper(combined);
+        }
+      }
+      if (tileEntity instanceof Container container) {
+        return new slimeknights.neo.neoforge.items.wrapper.InvWrapper(container);
+      }
+    } else if (tileEntity instanceof net.minecraft.world.WorldlyContainer worldly) {
+      return new slimeknights.neo.neoforge.items.wrapper.SidedInvWrapper(worldly, direction);
+    }
+    return slimeknights.mantle.inventory.EmptyItemHandler.INSTANCE;
   }
 
 

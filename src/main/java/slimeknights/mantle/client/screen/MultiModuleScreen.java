@@ -71,6 +71,7 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
       module.init();
       this.updateSubmodule(module);
     }
+    this.syncSlotWidgetPositions();
   }
 
   @Override
@@ -81,6 +82,7 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
       module.resize(width, height);
       this.updateSubmodule(module);
     }
+    this.syncSlotWidgetPositions();
   }
 
   @Override
@@ -171,8 +173,27 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
     return widgets;
   }
 
+  /**
+   * 26.4 slot widgets take their position from the slot once when they are created. Modules (side inventories) move their slots afterwards
+   * and again while scrolling, so the widgets and the bounds of their slot groups (used for mouse hits) have to follow the slots.
+   */
+  protected void syncSlotWidgetPositions() {
+    for (net.minecraft.client.gui.components.events.GuiEventListener child : this.children()) {
+      if (child instanceof net.minecraft.client.gui.components.inventory.SlotWidget widget) {
+        widget.setPosition(this.leftPos + widget.slot().x - 1, this.topPos + widget.slot().y - 1);
+      } else if (child instanceof net.minecraft.client.gui.components.inventory.SlotGroup group) {
+        for (net.minecraft.client.gui.components.inventory.SlotWidget widget : group.children()) {
+          widget.setPosition(this.leftPos + widget.slot().x - 1, this.topPos + widget.slot().y - 1);
+        }
+        // sets the same x again and recomputes the group bounds
+        group.updateX(this.leftPos);
+      }
+    }
+  }
+
   @Override
   public void extractRenderState(GuiGraphicsExtractor graphics) {
+    this.syncSlotWidgetPositions();
     this.updateModuleSlotVisibility();
     super.extractRenderState(graphics);
   }
