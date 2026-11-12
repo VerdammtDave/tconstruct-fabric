@@ -2,6 +2,8 @@
 
 .gradle/
 build/
+# source packages called build must stay tracked
+!src/**/build/
 out/
 classes/
 
