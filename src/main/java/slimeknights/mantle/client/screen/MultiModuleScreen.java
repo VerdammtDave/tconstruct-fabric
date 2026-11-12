@@ -63,6 +63,8 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
     this.topPos = (this.height - this.realHeight) / 2;
     this.cornerX = this.leftPos;
     this.cornerY = this.topPos;
+    // 26.4 builds the slot widgets inside super.init() from the position that used the plain image size, create them again for the real size
+    this.updateSlotWidgets();
 
     for (ModuleScreen<?,?> module : this.modules) {
       module.resize(width, height);
