@@ -74,7 +74,8 @@ final class DevAutoTest {
         TConstruct.LOG.info("AUTOTEST: destroy speed on stone {} (player {})", speed, player.getDestroySpeed(level.getBlockState(pos)));
         boolean broken = player.gameMode.destroyBlock(pos);
         TConstruct.LOG.info("AUTOTEST: destroyed stone {} -> now {}, tool damage {}", broken, level.getBlockState(pos).getBlock(), slimeknights.tconstruct.library.tools.nbt.ToolStack.from(player.getMainHandItem()).getDamage());
-        // attack a zombie
+        // attack a zombie (26.4 does not create monsters in a peaceful world, and the test world is saved as peaceful)
+        level.getServer().setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
         var zombie = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         zombie.setPos(player.getX() + 1.5, player.getY(), player.getZ());
         level.addFreshEntity(zombie);

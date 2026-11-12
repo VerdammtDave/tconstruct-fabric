@@ -255,6 +255,23 @@ final class TestPlatform {
         at(80, mc -> shot(mc, "gui"));
         at(85, mc -> logSmeltery(mc));
       }
+      case "fluidgui" -> {
+        // smeltery GUI with molten metal already inside, to check that fluids are drawn in the tank
+        at(10, mc -> server(mc, (srv, p) -> {
+          refuelSmeltery(p.level());
+          if (p.level().getBlockEntity(SMELTERY_CONTROLLER) instanceof slimeknights.tconstruct.smeltery.block.entity.tank.ISmelteryTankHandler h) {
+            var tank = h.getTank();
+            var exec = slimeknights.neo.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
+            tank.fill(new slimeknights.neo.neoforge.fluids.FluidStack(TinkerFluids.moltenIron.get(), 3000), exec);
+            tank.fill(new slimeknights.neo.neoforge.fluids.FluidStack(TinkerFluids.moltenGold.get(), 1800), exec);
+            tank.fill(new slimeknights.neo.neoforge.fluids.FluidStack(TinkerFluids.moltenCopper.get(), 1800), exec);
+          }
+        }));
+        at(30, mc -> stand(mc, 5.5, -0.5, SMELTERY_CONTROLLER.offset(0, 0, 3)));
+        at(50, mc -> use(mc, SMELTERY_CONTROLLER));
+        at(70, mc -> mouseAway(mc));
+        at(80, mc -> shot(mc, "gui"));
+      }
       case "smeltgui" -> {
         // smeltery with metals inside
         at(10, mc -> server(mc, (srv, p) -> refuelSmeltery(p.level())));
