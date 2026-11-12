@@ -113,6 +113,66 @@ final class DevAutoTest {
         long materialRecipes = recipes.stream().filter(r -> r.value() instanceof slimeknights.tconstruct.library.recipe.material.MaterialRecipe).count();
         long toolRecipes = recipes.stream().filter(r -> r.value() instanceof slimeknights.tconstruct.library.recipe.tinkerstation.building.ToolBuildingRecipe).count();
         TConstruct.LOG.info("AUTOTEST: recipes total {} partbuilder {} material {} toolbuilding {}", recipes.size(), partRecipes, materialRecipes, toolRecipes);
+        // craft check: every tconstruct crafting recipe gets filled with the first item of each ingredient and must match and produce a result
+        int craftOk = 0;
+        java.util.List<String> craftFailed = new java.util.ArrayList<>();
+        for (var holder : recipes) {
+          if (!holder.id().identifier().getNamespace().equals("tconstruct") || !(holder.value() instanceof net.minecraft.world.item.crafting.CraftingRecipe crafting)) {
+            continue;
+          }
+          String id = holder.id().identifier().getPath();
+          try {
+            java.util.List<java.util.Optional<net.minecraft.world.item.crafting.Ingredient>> slots;
+            int w, h;
+            if (crafting instanceof net.minecraft.world.item.crafting.ShapedRecipe shaped) {
+              slots = shaped.getIngredients();
+              w = shaped.getWidth();
+              h = shaped.getHeight();
+            } else {
+              slots = crafting.placementInfo().ingredients().stream().map(java.util.Optional::of).toList();
+              w = slots.size();
+              h = 1;
+              if (w > 9) {
+                craftFailed.add(id + " (more than 9 ingredients)");
+                continue;
+              }
+            }
+            java.util.List<ItemStack> stacks = new java.util.ArrayList<>();
+            boolean empty = false;
+            for (var slot : slots) {
+              if (slot.isEmpty()) {
+                stacks.add(ItemStack.EMPTY);
+                continue;
+              }
+              var first = slot.get().items().findFirst();
+              if (first.isEmpty()) {
+                empty = true;
+                break;
+              }
+              stacks.add(new ItemStack(first.get()));
+            }
+            if (empty) {
+              craftFailed.add(id + " (an ingredient has no items)");
+              continue;
+            }
+            var input = net.minecraft.world.item.crafting.CraftingInput.of(w, h, stacks);
+            if (!crafting.matches(input, level)) {
+              craftFailed.add(id + " (does not match its own ingredients)");
+              continue;
+            }
+            if (crafting.assemble(input).isEmpty()) {
+              craftFailed.add(id + " (empty result)");
+              continue;
+            }
+            craftOk++;
+          } catch (RuntimeException e) {
+            craftFailed.add(id + " (" + e + ")");
+          }
+        }
+        TConstruct.LOG.info("AUTOTEST: craft check ok {} failed {}", craftOk, craftFailed.size());
+        for (String f : craftFailed) {
+          TConstruct.LOG.info("AUTOTEST: craft check FAILED {}", f);
+        }
         var ironRecipe = slimeknights.tconstruct.library.recipe.material.MaterialRecipeCache.findRecipe(new ItemStack(net.minecraft.world.item.Items.IRON_INGOT));
         var ironTag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.parse("c:ingots/iron"));
         TConstruct.LOG.info("AUTOTEST: iron ingot is c:ingots/iron {} ; cache recipes {}", new ItemStack(net.minecraft.world.item.Items.IRON_INGOT).is(ironTag), slimeknights.tconstruct.library.recipe.material.MaterialRecipeCache.getAllRecipes().size());
