@@ -1452,7 +1452,7 @@ final class TestPlatform {
           mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, book);
           slimeknights.tconstruct.library.client.book.TinkerBook.getBook(slimeknights.tconstruct.shared.item.TinkerBookItem.BookType.MATERIALS_AND_YOU).openGui(net.minecraft.world.InteractionHand.MAIN_HAND, book);
         });
-        for (int i = 0; i < 13; i++) {
+        for (int i = 0; i < 15; i++) {
           final int page = 55 + i;
           at(120 + i * 20, mc -> {
             if (mc.gui.screen() instanceof slimeknights.mantle.client.screen.book.BookScreen bs) {

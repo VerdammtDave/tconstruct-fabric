@@ -131,6 +131,7 @@ public class ContentCrafting extends PageContent {
       RecipeHolder<?> holder = getRecipeHolder(minecraft, level, Identifier.parse(this.recipe));
       Recipe<?> recipe = holder != null ? holder.value() : null;
       if (recipe == null) {
+        slimeknights.mantle.Mantle.logger.warn("Book page recipe {} was not found, the page shows an empty grid", this.recipe);
         return;
       }
       if (recipe instanceof CraftingRecipe) {
