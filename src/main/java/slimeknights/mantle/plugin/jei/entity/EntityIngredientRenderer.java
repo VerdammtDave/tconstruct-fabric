@@ -94,7 +94,7 @@ public class EntityIngredientRenderer implements IIngredientRenderer<EntityIngre
     Minecraft minecraft = Minecraft.getInstance();
     float mouseX = (float)minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
     float mouseY = (float)minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
-    InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, x, y, x + size, y + size, scale, 0, mouseX, mouseY, living);
+    slimeknights.mantle.client.screen.EntityGui.followsMouse(graphics, x, y, x + size, y + size, scale, 0, mouseX, mouseY, living);
   }
 
   @Override

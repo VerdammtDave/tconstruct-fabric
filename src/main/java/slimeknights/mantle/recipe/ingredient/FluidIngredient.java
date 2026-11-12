@@ -213,7 +213,7 @@ public abstract class FluidIngredient implements IAmLoadable {
 
     @Override
     public boolean test(Fluid fluid) {
-      return fluid.isSame(this.fluid) || Objects.equals(BuiltInRegistries.FLUID.getKey(fluid), BuiltInRegistries.FLUID.getKey(this.fluid));
+      return fluid == this.fluid || Objects.equals(BuiltInRegistries.FLUID.getKey(fluid), BuiltInRegistries.FLUID.getKey(this.fluid));
     }
 
     @Override

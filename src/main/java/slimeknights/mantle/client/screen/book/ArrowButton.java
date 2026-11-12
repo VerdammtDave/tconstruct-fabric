@@ -46,7 +46,7 @@ public class ArrowButton extends Button {
   private void renderButton(GuiGraphicsExtractor graphics, @Nullable BookData bookData) {
     Identifier texture = bookData != null ? bookData.appearance.getBookTexture() : TEX_BOOK;
     int color = (this.isHovered ? this.hoverColor : this.color) | 0xFF000000;
-    graphics.blit(RenderPipelines.GUI_TEXTURED, texture, this.getX(), this.getY(), this.arrowType.x, this.arrowType.y, this.width, this.height, 512, 512, color);
+    graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, this.getX(), this.getY(), this.arrowType.x, this.arrowType.y, this.width, this.height, 512, 512, color);
   }
 
   /** Public method to swap out book data on rendering */
@@ -56,7 +56,10 @@ public class ArrowButton extends Button {
   }
 
   @Override
-  protected void extractContents(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY, float pPartialTick) {
+  protected void extractContents(GuiGraphicsExtractor graphics) {
+    int pMouseX = graphics.mouseX();
+    int pMouseY = graphics.mouseY();
+    float pPartialTick = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
     renderButton(graphics, bookData);
   }
 

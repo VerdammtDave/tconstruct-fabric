@@ -14,7 +14,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.BooleanSupplier;
 
-public class ConfigEnabledCondition implements ICondition, LootItemCondition {
+public class ConfigEnabledCondition implements ICondition, slimeknights.mantle.loot.SimpleLootCondition {
   public static final Identifier ID = TConstruct.getResource("config");
   /* Map of config names to condition cache */
   private static final Map<String, ConfigEnabledCondition> PROPS = new HashMap<>();

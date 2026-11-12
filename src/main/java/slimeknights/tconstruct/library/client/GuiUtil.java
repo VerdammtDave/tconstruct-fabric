@@ -18,7 +18,7 @@ public class GuiUtil {
   }
 
   public static void drawBackground(GuiGraphicsExtractor graphics, AbstractContainerScreen<?> screen, Identifier background) {
-    graphics.blit(RenderPipelines.GUI_TEXTURED, background, screen.leftPos, screen.topPos, 0, 0, screen.imageWidth, screen.imageHeight, 256, 256);
+    graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, background, screen.leftPos, screen.topPos, 0, 0, screen.imageWidth, screen.imageHeight, 256, 256);
   }
 
   public static void renderHighlight(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
@@ -28,7 +28,7 @@ public class GuiUtil {
   public static void renderPattern(GuiGraphicsExtractor graphics, Pattern pattern, int x, int y) {
     TextureAtlas blocksAtlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
     TextureAtlasSprite sprite = blocksAtlas.getSprite(pattern.getTexture());
-    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, 16, 16);
+    graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, sprite, x, y, 16, 16);
   }
 
   public static void renderFluidTank(GuiGraphicsExtractor graphics, AbstractContainerScreen<?> screen, FluidStack fluid, int capacity, int x, int y, int width, int height, int z) {
@@ -59,7 +59,7 @@ public class GuiUtil {
     graphics.enableScissor(x, y, x + width, y + height);
     for (int ty = y + height - 16; ty > y - 16; ty -= 16) {
       for (int tx = x; tx < x + width; tx += 16) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, tx, ty, 16, 16, color);
+        graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, sprite, tx, ty, 16, 16, color);
       }
     }
     graphics.disableScissor();

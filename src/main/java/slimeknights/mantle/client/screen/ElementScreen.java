@@ -63,7 +63,7 @@ public class ElementScreen {
    * @param color ARGB color
    */
   public void drawWithColor(GuiGraphicsExtractor graphics, int xPos, int yPos, int color) {
-    graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, xPos, yPos, this.x, this.y, this.w, this.h, this.texW, this.texH, color);
+    graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, this.texture, xPos, yPos, this.x, this.y, this.w, this.h, this.texW, this.texH, color);
   }
 
   /**

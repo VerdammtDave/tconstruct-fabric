@@ -9,6 +9,6 @@ import slimeknights.neo.fml.event.IModBusEvent;
 /** Registers select item model properties */
 public class RegisterSelectItemModelPropertyEvent extends Event implements IModBusEvent {
   public void register(Identifier id, SelectItemModelProperty.Type<?, ?> type) {
-    SelectItemModelProperties.ID_MAPPER.put(id, type);
+    net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, id, type);
   }
 }

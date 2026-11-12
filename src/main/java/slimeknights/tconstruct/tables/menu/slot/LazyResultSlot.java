@@ -13,7 +13,7 @@ public class LazyResultSlot extends Slot {
   protected final LazyResultContainer inventory;
   protected int amountCrafted = 0;
   public LazyResultSlot(LazyResultContainer inventory, int xPosition, int yPosition) {
-    super(inventory, 0, xPosition, yPosition);
+    super(inventory, 0, xPosition, yPosition, net.minecraft.world.inventory.Slot.Section.RESULT);
     this.inventory = inventory;
   }
 

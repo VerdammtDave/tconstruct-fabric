@@ -105,7 +105,7 @@ public enum SlotIngredientRenderer implements IIngredientRenderer<SlotCount> {
       Font fontRenderer = Minecraft.getInstance().font;
       graphics.text(fontRenderer, text, 9 - fontRenderer.width(text), 5, Color.GRAY.getRGB(), false);
     }
-    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITES.computeIfAbsent(SlotCount.type(slots), SLOT_LOOKUP), this == INGREDIENT ? 0 : 8, 0, 16, 16);
+    graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, SLOT_SPRITES.computeIfAbsent(SlotCount.type(slots), SLOT_LOOKUP), this == INGREDIENT ? 0 : 8, 0, 16, 16);
   }
 
   /** Appends the ID in advanced tooltip */

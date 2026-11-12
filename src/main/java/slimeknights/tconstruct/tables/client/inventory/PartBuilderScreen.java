@@ -100,12 +100,15 @@ public class PartBuilderScreen extends BaseTabbedScreen<PartBuilderBlockEntity,P
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+    super.extractBackground(graphics);
     this.drawBackground(graphics, BACKGROUND);
 
     // draw scrollbar
-    graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.cornerX + SLIDER_LEFT, this.cornerY + SLIDER_TOP + (int) (SROLLABLE_AREA * this.sliderProgress), canScroll() ? HANDLE_U : HANDLE_U_DISABLE, 0, SLIDER_WIDTH, HANDLE_HEIGHT, 256, 256);
+    graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, BACKGROUND, this.cornerX + SLIDER_LEFT, this.cornerY + SLIDER_TOP + (int) (SROLLABLE_AREA * this.sliderProgress), canScroll() ? HANDLE_U : HANDLE_U_DISABLE, 0, SLIDER_WIDTH, HANDLE_HEIGHT, 256, 256);
     this.drawRecipesBackground(graphics, mouseX, mouseY, this.cornerX + PATTERN_LEFT, this.cornerY + PATTERN_TOP);
 
     // draw slot icons
@@ -172,7 +175,7 @@ public class PartBuilderScreen extends BaseTabbedScreen<PartBuilderBlockEntity,P
       } else if (mouseX >= x && mouseY >= y && mouseX < x + PATTERN_SIZE && mouseY < y + PATTERN_SIZE) {
         v += 2 * PATTERN_SIZE;
       }
-      graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, PATTERN_U, v, PATTERN_SIZE, PATTERN_SIZE, 256, 256);
+      graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, BACKGROUND, x, y, PATTERN_U, v, PATTERN_SIZE, PATTERN_SIZE, 256, 256);
     }
   }
 
@@ -189,7 +192,7 @@ public class PartBuilderScreen extends BaseTabbedScreen<PartBuilderBlockEntity,P
       int y = top + (relative / 4) * PATTERN_SIZE + 1;
       Pattern pattern = list.get(i);
       TextureAtlasSprite sprite = blocksAtlas.getSprite(pattern.getTexture());
-      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, 16, 16);
+      graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, sprite, x, y, 16, 16);
     }
   }
 
@@ -363,7 +366,7 @@ public class PartBuilderScreen extends BaseTabbedScreen<PartBuilderBlockEntity,P
     if (this.clickedOnScrollBar && this.canScroll()) {
       int barStart = this.cornerY + SLIDER_TOP;
       int barEnd = barStart + BAR_HEIGHT;
-      this.sliderProgress = Mth.clamp(((float) event.y() - barStart - 7.5f) / (barEnd - barStart - SLIDER_TOP), 0, 1);
+      this.sliderProgress = Math.clamp(((float) event.y() - barStart - 7.5f) / (barEnd - barStart - SLIDER_TOP), 0, 1);
       this.recipeIndexOffset = Math.round(this.sliderProgress * this.getHiddenRows()) * 4;
       return true;
     } else {
@@ -382,7 +385,7 @@ public class PartBuilderScreen extends BaseTabbedScreen<PartBuilderBlockEntity,P
 
     if (this.canScroll()) {
       int hidden = this.getHiddenRows();
-      this.sliderProgress = Mth.clamp((float) (this.sliderProgress - scrollY / hidden), 0, 1);
+      this.sliderProgress = Math.clamp((float) (this.sliderProgress - scrollY / hidden), 0, 1);
       this.recipeIndexOffset = Math.round(this.sliderProgress * hidden) * 4;
       return true;
     }

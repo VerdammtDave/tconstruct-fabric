@@ -49,7 +49,7 @@ public class FluidRenderer {
    */
   public static int getFluidColor(FluidStack fluid) {
     // vanilla water takes its color from the biome, there is no fluid tint for it outside of a level
-    if (fluid.getFluid() == net.minecraft.world.level.material.Fluids.WATER || fluid.getFluid() == net.minecraft.world.level.material.Fluids.FLOWING_WATER) {
+    if (fluid.getFluid() == net.minecraft.world.level.material.Fluids.WATER) {
       return 0xFF3F76E4;
     }
     net.minecraft.client.color.block.BlockTintSource tint = fluidModel(fluid).tintSource();

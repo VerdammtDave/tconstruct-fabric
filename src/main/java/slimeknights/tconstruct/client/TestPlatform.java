@@ -645,7 +645,7 @@ final class TestPlatform {
         at(160, mc -> shot(mc, "hover"));
         at(165, mc -> {
           if (mc.gui.screen() instanceof slimeknights.mantle.client.screen.book.BookScreen bs) {
-            double x = mc.mouseHandler.xpos(), y = mc.mouseHandler.ypos();
+            double x = (mc.mouseHandler.getScaledXPos(mc.getWindow()) * mc.getWindow().getGuiScale()), y = (mc.mouseHandler.getScaledYPos(mc.getWindow()) * mc.getWindow().getGuiScale());
             long h = mc.getWindow().handle();
             mc.mouseHandler.onButton(h, new net.minecraft.client.input.MouseButtonInfo(1, 0), 1);
             mc.mouseHandler.onButton(h, new net.minecraft.client.input.MouseButtonInfo(1, 0), 0);
@@ -769,7 +769,7 @@ final class TestPlatform {
               var w = mc.getWindow();
               float sc = w.getGuiScale();
               org.lwjgl.sdl.SDLMouse.SDL_WarpMouseInWindow(w.handle(), (arrow.getX() + arrow.getWidth() / 2f) * sc, (arrow.getY() + arrow.getHeight() / 2f) * sc);
-              TConstruct.LOG.info("AUTOTEST: warp to arrow {} {} visible {}", arrow.getX(), arrow.getY(), arrow.visible);
+              TConstruct.LOG.info("AUTOTEST: warp to arrow {} {} visible {}", arrow.getX(), arrow.getY(), arrow.isVisible());
             } catch (Exception e) { TConstruct.LOG.error("AUTOTEST: reflect failed", e); }
           } else {
             TConstruct.LOG.info("AUTOTEST: no book screen {}", mc.gui.screen());
@@ -1063,13 +1063,13 @@ final class TestPlatform {
           }
         });
         at(80, mc -> {
-          TConstruct.LOG.info("AUTOTEST: mouse before click {} {}", mc.mouseHandler.xpos(), mc.mouseHandler.ypos());
+          TConstruct.LOG.info("AUTOTEST: mouse before click {} {}", (mc.mouseHandler.getScaledXPos(mc.getWindow()) * mc.getWindow().getGuiScale()), (mc.mouseHandler.getScaledYPos(mc.getWindow()) * mc.getWindow().getGuiScale()));
           long h = mc.getWindow().handle();
           mc.mouseHandler.onButton(h, new net.minecraft.client.input.MouseButtonInfo(1, 0), 1);
         });
         at(84, mc -> mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), 0));
         at(130, mc -> {
-          TConstruct.LOG.info("AUTOTEST: tab screen after {} mouse {} {}", mc.gui.screen(), mc.mouseHandler.xpos(), mc.mouseHandler.ypos());
+          TConstruct.LOG.info("AUTOTEST: tab screen after {} mouse {} {}", mc.gui.screen(), (mc.mouseHandler.getScaledXPos(mc.getWindow()) * mc.getWindow().getGuiScale()), (mc.mouseHandler.getScaledYPos(mc.getWindow()) * mc.getWindow().getGuiScale()));
           shot(mc, "after_tab");
         });
       }

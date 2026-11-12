@@ -16,7 +16,7 @@ import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 
 /** Condition to check if a held tool has the given modifier */
 @RequiredArgsConstructor
-public class HasModifierLootCondition implements LootItemCondition {
+public class HasModifierLootCondition implements slimeknights.mantle.loot.SimpleLootCondition {
   private final ModifierId modifier;
 
   public static final MapCodec<HasModifierLootCondition> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(inst -> inst.group(

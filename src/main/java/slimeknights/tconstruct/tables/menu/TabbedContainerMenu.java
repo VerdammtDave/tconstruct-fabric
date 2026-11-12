@@ -142,7 +142,7 @@ public class TabbedContainerMenu<TILE extends BlockEntity> extends TriggeringMul
       // if we found something, add the side inventory
       if (inventoryTE != null) {
         int invSlots = ((AbstractChestBlockEntity) inventoryTE).getItemHandler().getSlots();
-        int columns = Mth.clamp((invSlots - 1) / 9 + 1, 3, 6);
+        int columns = Math.clamp((invSlots - 1) / 9 + 1, 3, 6);
         this.addSubContainer(new SideInventoryContainer<>(TinkerTables.craftingStationContainer.get(), containerId, inv, inventoryTE, accessDir, -6 - 18 * 6, 8, columns), false);
       }
     }

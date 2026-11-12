@@ -96,15 +96,15 @@ public final class FluidCapabilities {
     @Override public int getTanks() { return 1; }
     @Override public FluidStack getFluidInTank(int tank) { return isEmptyBucket() ? FluidStack.EMPTY : new FluidStack(content, FluidType.BUCKET_VOLUME); }
     @Override public int getTankCapacity(int tank) { return FluidType.BUCKET_VOLUME; }
-    @Override public boolean isFluidValid(int tank, FluidStack stack) { return isEmptyBucket() && stack.getFluid().getBucket() != net.minecraft.world.item.Items.AIR; }
+    @Override public boolean isFluidValid(int tank, FluidStack stack) { return isEmptyBucket() && slimeknights.mantle.fluid.FluidBuckets.get(stack.getFluid()) != net.minecraft.world.item.Items.AIR; }
 
     @Override
     public int fill(FluidStack resource, FluidAction action) {
-      if (!isEmptyBucket() || resource.getAmount() < FluidType.BUCKET_VOLUME || resource.getFluid().getBucket() == net.minecraft.world.item.Items.AIR) {
+      if (!isEmptyBucket() || resource.getAmount() < FluidType.BUCKET_VOLUME || slimeknights.mantle.fluid.FluidBuckets.get(resource.getFluid()) == net.minecraft.world.item.Items.AIR) {
         return 0;
       }
       if (action.execute()) {
-        container = new ItemStack(resource.getFluid().getBucket());
+        container = new ItemStack(slimeknights.mantle.fluid.FluidBuckets.get(resource.getFluid()));
       }
       return FluidType.BUCKET_VOLUME;
     }

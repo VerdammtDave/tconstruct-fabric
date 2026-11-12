@@ -53,7 +53,7 @@ public interface FluidPredicate extends IJsonPredicate<Fluid> {
   /** Checks if the fluid is a source, as opposed to a flowing fluid. */
   FluidPredicate SOURCE = simple(fluid -> fluid.isSource(fluid.defaultFluidState()));
   /** Checks if the fluid has a bucket form. */
-  FluidPredicate HAS_BUCKET = simple(fluid -> fluid.getBucket() != Items.AIR);
+  FluidPredicate HAS_BUCKET = simple(fluid -> slimeknights.mantle.fluid.FluidBuckets.get(fluid) != Items.AIR);
   /** Checks if the fluid is lighter than air, typically meaning it flows upwards. */
   
   /** Registers builtin singleton predicates for serialization. */

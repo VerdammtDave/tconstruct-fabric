@@ -16,7 +16,7 @@ public final class IMenuTypeExtension {
     @Override
     public RegistryFriendlyByteBuf decode(RegistryFriendlyByteBuf buf) {
       int length = buf.readVarInt();
-      return new RegistryFriendlyByteBuf(buf.readBytes(length), buf.registryAccess());
+      return new RegistryFriendlyByteBuf(buf.readBytes(length), buf.registries(), buf.ids());
     }
 
     @Override

@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> extends AbstractContainerScreen<CONTAINER> {
+public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> extends slimeknights.mantle.client.screen.TooltipContainerScreen<CONTAINER> {
 
   protected List<ModuleScreen<?,?>> modules = Lists.newArrayList();
 
@@ -82,15 +82,20 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+    super.extractBackground(graphics);
     for (ModuleScreen<?,?> module : this.modules) {
       module.handleDrawGuiContainerBackgroundLayer(graphics, partialTicks, mouseX, mouseY);
     }
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
     this.drawContainerName(graphics);
     this.drawPlayerInventoryName(graphics);
 
@@ -113,7 +118,7 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
   }
 
   protected void drawBackground(GuiGraphicsExtractor graphics, Identifier background) {
-    graphics.blit(RenderPipelines.GUI_TEXTURED, background, this.cornerX, this.cornerY, 0, 0, this.realWidth, this.realHeight, 256, 256);
+    graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, background, this.cornerX, this.cornerY, 0, 0, this.realWidth, this.realHeight, 256, 256);
   }
 
   protected void drawContainerName(GuiGraphicsExtractor graphics) {
@@ -130,22 +135,31 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
     module.updatePosition(this.cornerX, this.cornerY, this.realWidth, this.realHeight);
   }
 
-  @Override
-  protected void extractSlot(GuiGraphicsExtractor graphics, Slot slotIn, int mouseX, int mouseY) {
-    ModuleScreen<?,?> module = this.getModuleForSlot(slotIn.index);
+  /** Lets a screen hide single slots, for example slots that are not in use at the moment */
+  protected boolean shouldDrawSlotWidget(Slot slot) {
+    return true;
+  }
 
-    if (module != null) {
-      Slot slot = slotIn;
-      if (slotIn instanceof WrapperSlot wrapper) {
-        slot = wrapper.parent;
-      }
-
-      if (!module.shouldDrawSlot(slot)) {
-        return;
+  /** Slots are widgets in 26.4, a module that does not want to draw one of its slots hides the widget instead of skipping the draw call */
+  private void updateModuleSlotVisibility() {
+    for (net.minecraft.client.gui.components.events.GuiEventListener child : this.children()) {
+      if (child instanceof net.minecraft.client.gui.components.inventory.SlotWidget widget) {
+        Slot slot = widget.slot();
+        ModuleScreen<?,?> module = this.getModuleForSlot(slot.index);
+        boolean draw = true;
+        if (module != null) {
+          Slot checked = slot instanceof WrapperSlot wrapper ? wrapper.parent : slot;
+          draw = module.shouldDrawSlot(checked);
+        }
+        widget.setVisible(draw && this.shouldDrawSlotWidget(slot));
       }
     }
+  }
 
-    super.extractSlot(graphics, slotIn, mouseX, mouseY);
+  @Override
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    this.updateModuleSlotVisibility();
+    super.extractRenderState(graphics);
   }
 
   public boolean isSlotHovering(Slot slotIn, double mouseX, double mouseY) {
@@ -200,8 +214,8 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
 
   /** The side modules (the slots next to the main screen) are part of the screen, clicking them is not clicking outside, which would throw the item out */
   @Override
-  protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop) {
-    return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop) && this.getModuleForPoint(mouseX, mouseY) == null;
+  protected boolean hasClickedOutside(double mouseX, double mouseY) {
+    return super.hasClickedOutside(mouseX, mouseY) && this.getModuleForPoint(mouseX, mouseY) == null;
   }
 
   @Override

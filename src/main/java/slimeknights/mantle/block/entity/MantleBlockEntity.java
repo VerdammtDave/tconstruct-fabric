@@ -49,13 +49,13 @@ public class MantleBlockEntity extends BlockEntity {
   }
 
   /**
-   * Write to NBT that is synced to the client in {@link #getUpdateTag(HolderLookup.Provider)}.
+   * Write to NBT that is synced to the client in {@link #getUpdateTag(net.minecraft.core.HolderGetter.Provider)}.
    * Legacy child classes still fill a CompoundTag; persistence uses the new ValueOutput API separately.
    */
   protected void saveSynced(CompoundTag nbt) {}
 
   @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+  public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
     CompoundTag nbt = super.getUpdateTag(registries);
     saveSynced(nbt);
     return nbt;

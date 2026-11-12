@@ -149,12 +149,14 @@ public class FluidDeferredRegister extends DeferredRegisterWrapper<Fluid> {
         throw new IllegalStateException("Bucket already created for " + name);
       }
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, resource(name + "_bucket"));
+      this.bucketKey = key;
       return bucket(itemRegister.register(name + "_bucket", () -> ItemDeferredRegister.withCurrentItemKey(key, () -> constructor.apply(stillDelayed))));
     }
 
     /** Creates the default bucket */
     public Builder bucket() {
       ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, resource(name + "_bucket"));
+      this.bucketKey = key;
       return bucket(itemRegister.register(name + "_bucket", () -> ItemDeferredRegister.withCurrentItemKey(key, () -> new BucketItem(stillDelayed.get(), ItemDeferredRegister.setIdFromCurrentKey(RegistrationHelper.BUCKET_PROPS)))));
     }
 
@@ -214,38 +216,31 @@ public class FluidDeferredRegister extends DeferredRegisterWrapper<Fluid> {
 
     /** Builds a flowing fluid with the default constructors */
     public FlowingFluidObject<BaseFlowingFluid> flowing() {
-      return flowing(MantleFlowingFluid.Source::new, MantleFlowingFluid.Flowing::new);
+      return flowing(MantleFlowingFluid::new);
     }
 
     /** Builds a flowing fluid with the default constructors */
     public FlowingFluidObject<InvertedFluid> invertedFlowing() {
-      return flowing(InvertedFluid.Source::new, InvertedFluid.Flowing::new);
+      return flowing(InvertedFluid::new);
     }
 
     /**
-     * Builds a flowing fluid with the given constructors
-     * @param createStill     Still constructor taking forge fluid properties, will contain the type, bucket, block, and flowing forms
-     * @param createFlowing   Flowing constructor taking forge fluid properties, will contain the type, bucket, block, and still forms
-     * @param <F>  Type of fluids being created
+     * Builds a flowing fluid with the given constructor. Since 26.4 there is ONE fluid for source and flowing, both forms are states of it.
+     * @param create  Constructor taking the fluid properties, they contain the type, bucket and block
+     * @param <F>  Type of fluid being created
      * @return  Flowing fluid object instance
      */
-    public <F extends FlowingFluid> FlowingFluidObject<F> flowing(Function<Properties,? extends F> createStill, Function<Properties,? extends F> createFlowing) {
+    public <F extends FlowingFluid> FlowingFluidObject<F> flowing(Function<Properties,? extends F> create) {
       if (type == null) {
         this.type();
       }
 
-      // create props with the suppliers
-      DelayedSupplier<FlowingFluid> flowingDelayed = new DelayedSupplier<>();
-      Properties props = build(type, stillDelayed, flowingDelayed);
-
-      // create fluids now that we have props
-      Supplier<F> still = registerFluid(name, () -> createStill.apply(props));
+      Properties props = build(type, stillDelayed, stillDelayed);
+      Supplier<F> still = registerFluid(name, () -> create.apply(props));
       stillDelayed.setSupplier(still);
-      Supplier<F> flowing = registerFluid("flowing_" + name, () -> createFlowing.apply(props));
-      flowingDelayed.setSupplier(flowing);
 
-      // return the final nice object
-      return new FlowingFluidObject<>(resource(name), commonTag, type, still, flowing, this.block);
+      // the flowing form is the same fluid, FlowingFluidObject.getFlowing() returns it
+      return new FlowingFluidObject<>(resource(name), commonTag, type, still, still, this.block);
     }
   }
 

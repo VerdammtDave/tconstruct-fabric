@@ -16,8 +16,11 @@ public class CraftingStationScreen extends BaseTabbedScreen<CraftingStationBlock
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+    super.extractBackground(graphics);
     this.drawBackground(graphics, CRAFTING_TABLE_GUI_TEXTURES);
   }
 }

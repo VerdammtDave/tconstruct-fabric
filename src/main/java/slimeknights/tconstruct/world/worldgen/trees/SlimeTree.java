@@ -22,7 +22,7 @@ public class SlimeTree {
   }
 
   private static TreeGrower grower(String name, ResourceKey<Feature> tree) {
-    return new TreeGrower(name, WeightedList.of(tree), WeightedList.of(), WeightedList.of(), tree);
+    return new TreeGrower(WeightedList.of(tree), WeightedList.of(), WeightedList.of(), tree);
   }
 
   public TreeGrower getTreeGrower() {

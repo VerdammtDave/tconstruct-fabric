@@ -230,7 +230,7 @@ public abstract class InventoryBlockEntity extends NameableBlockEntity implement
   }
 
   /** Writes the contents of the inventory using the supplied registry lookup. */
-  public void writeInventoryToNBT(CompoundTag tag, HolderLookup.Provider registries) {
+  public void writeInventoryToNBT(CompoundTag tag, net.minecraft.core.HolderGetter.Provider registries) {
     Container inventory = this;
     ListTag nbttaglist = new ListTag();
     RegistryOps<Tag> ops = RegistryOps.create(NbtOps.INSTANCE, registries);

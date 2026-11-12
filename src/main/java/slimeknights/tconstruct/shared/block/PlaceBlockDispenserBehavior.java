@@ -38,8 +38,8 @@ public class PlaceBlockDispenserBehavior extends OptionalDispenseItemBehavior {
           block.setPlacedBy(level, target, state, null, stack);
         }
         level.gameEvent(null, GameEvent.BLOCK_PLACE, target);
-        ResourceKey<BlockSoundSet> sound = state.getSoundType();
-        level.playSound(null, target, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+        net.minecraft.world.level.block.sounds.BlockSoundSet soundSet = state.getSounds(level);
+        soundSet.placeSound().ifPresent(placeSound -> level.playSound(null, target, placeSound.value(), SoundSource.BLOCKS, (soundSet.volume() + 1.0F) / 2.0F, soundSet.pitch() * 0.8F));
       }
       stack.shrink(1);
       this.setSuccess(true);

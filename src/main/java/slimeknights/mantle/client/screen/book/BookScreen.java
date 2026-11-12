@@ -171,7 +171,10 @@ public class BookScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTick = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
     Font fontRenderer = getFontRenderer();
 
     if (this.page == -1) {
@@ -237,7 +240,7 @@ public class BookScreen extends Screen {
       graphics.text(this.font, "DEBUG", 2, 2, 0xFFFFFFFF, false);
     }
 
-    super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    super.extractRenderState(graphics);
   }
 
   private boolean shouldRenderPage(boolean rightSide) {
@@ -252,10 +255,10 @@ public class BookScreen extends Screen {
     Identifier cover = book.appearance.getCoverTexture();
     int centerX = this.width / 2 - PAGE_WIDTH_UNSCALED / 2;
     int centerY = this.height / 2 - PAGE_HEIGHT_UNSCALED / 2;
-    graphics.blit(RenderPipelines.GUI_TEXTURED, cover, centerX, centerY, 0, 0, PAGE_WIDTH_UNSCALED, PAGE_HEIGHT_UNSCALED, TEX_SIZE, TEX_SIZE, opaque(this.book.appearance.coverColor));
+    graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, cover, centerX, centerY, 0, 0, PAGE_WIDTH_UNSCALED, PAGE_HEIGHT_UNSCALED, TEX_SIZE, TEX_SIZE, opaque(this.book.appearance.coverColor));
 
     if (!this.book.appearance.title.isEmpty()) {
-      graphics.blit(RenderPipelines.GUI_TEXTURED, cover, centerX, centerY, 0, PAGE_HEIGHT_UNSCALED, PAGE_WIDTH_UNSCALED, PAGE_HEIGHT_UNSCALED, TEX_SIZE, TEX_SIZE, opaque(this.book.appearance.coverColor));
+      graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, cover, centerX, centerY, 0, PAGE_HEIGHT_UNSCALED, PAGE_WIDTH_UNSCALED, PAGE_HEIGHT_UNSCALED, TEX_SIZE, TEX_SIZE, opaque(this.book.appearance.coverColor));
       int width = this.font.width(this.book.appearance.title);
       float scale = Math.max(0.01f, Math.min((float)PAGE_WIDTH / Math.max(1, width), 2.5f));
       drawString(graphics, this.font, this.book.appearance.title, (this.width / 2F) / scale + 3 - width / 2F, (this.height / 2F - fontRenderer.lineHeight / 2F) / scale - 4, scale, this.book.appearance.getCoverTextColor());
@@ -269,15 +272,15 @@ public class BookScreen extends Screen {
   }
 
   private void renderUnderLayer(GuiGraphicsExtractor graphics) {
-    graphics.blit(RenderPipelines.GUI_TEXTURED, this.book.appearance.getBookTexture(), this.width / 2 - PAGE_WIDTH_UNSCALED, this.height / 2 - PAGE_HEIGHT_UNSCALED / 2, 0, 0, PAGE_WIDTH_UNSCALED * 2, PAGE_HEIGHT_UNSCALED, TEX_SIZE, TEX_SIZE, opaque(this.book.appearance.coverColor));
+    graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, this.book.appearance.getBookTexture(), this.width / 2 - PAGE_WIDTH_UNSCALED, this.height / 2 - PAGE_HEIGHT_UNSCALED / 2, 0, 0, PAGE_WIDTH_UNSCALED * 2, PAGE_HEIGHT_UNSCALED, TEX_SIZE, TEX_SIZE, opaque(this.book.appearance.coverColor));
   }
 
   private void renderPageBackground(GuiGraphicsExtractor graphics, boolean rightSide) {
     int tint = opaque(this.book.appearance.getPageTint());
     if (!rightSide) {
-      graphics.blit(RenderPipelines.GUI_TEXTURED, book.appearance.getBookTexture(), this.width / 2 - PAGE_WIDTH_UNSCALED, this.height / 2 - PAGE_HEIGHT_UNSCALED / 2, 0, PAGE_HEIGHT_UNSCALED, PAGE_WIDTH_UNSCALED, PAGE_HEIGHT_UNSCALED, TEX_SIZE, TEX_SIZE, tint);
+      graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, book.appearance.getBookTexture(), this.width / 2 - PAGE_WIDTH_UNSCALED, this.height / 2 - PAGE_HEIGHT_UNSCALED / 2, 0, PAGE_HEIGHT_UNSCALED, PAGE_WIDTH_UNSCALED, PAGE_HEIGHT_UNSCALED, TEX_SIZE, TEX_SIZE, tint);
     } else {
-      graphics.blit(RenderPipelines.GUI_TEXTURED, book.appearance.getBookTexture(), this.width / 2, this.height / 2 - PAGE_HEIGHT_UNSCALED / 2, PAGE_WIDTH_UNSCALED, PAGE_HEIGHT_UNSCALED, PAGE_WIDTH_UNSCALED, PAGE_HEIGHT_UNSCALED, TEX_SIZE, TEX_SIZE, tint);
+      graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, book.appearance.getBookTexture(), this.width / 2, this.height / 2 - PAGE_HEIGHT_UNSCALED / 2, PAGE_WIDTH_UNSCALED, PAGE_HEIGHT_UNSCALED, PAGE_WIDTH_UNSCALED, PAGE_HEIGHT_UNSCALED, TEX_SIZE, TEX_SIZE, tint);
     }
   }
 
@@ -328,17 +331,17 @@ public class BookScreen extends Screen {
     if (this.previousArrow == null || this.nextArrow == null || this.backArrow == null || this.indexArrow == null) {
       return;
     }
-    this.previousArrow.visible = this.page != -1 && drawArrows;
-    this.nextArrow.visible = this.page + 1 < this.book.getFullPageCount(this.advancementCache) && drawArrows;
-    this.backArrow.visible = this.oldPage >= -1 && drawArrows;
+    this.previousArrow.setVisible(this.page != -1 && drawArrows);
+    this.nextArrow.setVisible(this.page + 1 < this.book.getFullPageCount(this.advancementCache) && drawArrows);
+    this.backArrow.setVisible(this.oldPage >= -1 && drawArrows);
     if (this.page == -1) {
       this.nextArrow.setX(this.width / 2 + 80);
-      this.indexArrow.visible = false;
+      this.indexArrow.setVisible(false);
     } else {
       this.previousArrow.setX(this.width / 2 - 184);
       this.nextArrow.setX(this.width / 2 + 165);
       SectionData index = this.book.findSection("index", this.advancementCache);
-      this.indexArrow.visible = index != null && (this.page - 1) * 2 + 2 > index.getPageCount() && drawArrows;
+      this.indexArrow.setVisible(index != null && (this.page - 1) * 2 + 2 > index.getPageCount() && drawArrows);
     }
     this.previousArrow.setY(this.height / 2 + 75);
     this.nextArrow.setY(this.height / 2 + 75);
@@ -503,7 +506,7 @@ public class BookScreen extends Screen {
       return -1;
     }
     Minecraft minecraft = Minecraft.getInstance();
-    return (int)((minecraft.mouseHandler.xpos() * this.width / minecraft.getWindow().getScreenWidth() - this.leftOffset(rightSide)) / PAGE_SCALE);
+    return (int)((minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()) - this.leftOffset(rightSide)) / PAGE_SCALE);
   }
 
   public int getMouseY() {
@@ -511,7 +514,7 @@ public class BookScreen extends Screen {
       return -1;
     }
     Minecraft minecraft = Minecraft.getInstance();
-    return (int)((minecraft.mouseHandler.ypos() * this.height / minecraft.getWindow().getScreenHeight() - 1 - this.topOffset()) / PAGE_SCALE);
+    return (int)((minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()) - 1 - this.topOffset()) / PAGE_SCALE);
   }
 
   public int openPage(int page) {

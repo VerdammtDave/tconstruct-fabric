@@ -16,7 +16,7 @@ import slimeknights.tconstruct.smeltery.client.screen.module.GuiMeltingModule;
 import slimeknights.tconstruct.smeltery.client.screen.module.GuiTankModule;
 import slimeknights.tconstruct.smeltery.menu.MelterContainerMenu;
 
-public class MelterScreen extends AbstractContainerScreen<MelterContainerMenu> implements IScreenWithFluidTank {
+public class MelterScreen extends slimeknights.mantle.client.screen.TooltipContainerScreen<MelterContainerMenu> implements IScreenWithFluidTank {
   private static final Identifier BACKGROUND = TConstruct.getResource("textures/gui/melter.png");
   private static final ElementScreen SCALA = new ElementScreen(BACKGROUND, 176, 0, 52, 52, 256, 256);
   private static final ElementScreen FUEL_SLOT = new ElementScreen(BACKGROUND, 176, 52, 18, 36, 256, 256);
@@ -41,7 +41,10 @@ public class MelterScreen extends AbstractContainerScreen<MelterContainerMenu> i
   }
 
   @Override
-  public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  public void extractContents(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
     GuiUtil.drawBackground(graphics, this, BACKGROUND);
 
     // fuel
@@ -57,12 +60,14 @@ public class MelterScreen extends AbstractContainerScreen<MelterContainerMenu> i
 
     // fluids
     if (tank != null) tank.draw(graphics);
-    super.extractContents(graphics, mouseX, mouseY, partialTicks);
+    super.extractContents(graphics);
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-    super.extractLabels(graphics, mouseX, mouseY);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    super.extractLabels(graphics);
     int checkX = mouseX - this.leftPos;
     int checkY = mouseY - this.topPos;
 

@@ -127,14 +127,14 @@ public class ModifierIconManager implements IEarlySafeManagerReloadListener {
       for (Identifier icon : icons) {
         TextureAtlasSprite sprite = atlas.getSprite(icon);
         if (sprite.contents().name() != MissingTextureAtlasSprite.getLocation()) {
-          graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, size, size);
+          graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, sprite, x, y, size, size);
           rendered = true;
         }
       }
     }
     if (!rendered) {
-      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, atlas.getSprite(DEFAULT_PAGES), x, y, size, size);
-      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, atlas.getSprite(DEFAULT_COVER), x, y, size, size, 0xFF000000 | modifier.getColor());
+      graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, atlas.getSprite(DEFAULT_PAGES), x, y, size, size);
+      graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, atlas.getSprite(DEFAULT_COVER), x, y, size, size, 0xFF000000 | modifier.getColor());
     }
   }
 }

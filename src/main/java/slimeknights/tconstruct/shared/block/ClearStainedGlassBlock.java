@@ -22,8 +22,8 @@ public class ClearStainedGlassBlock extends TransparentBlock implements BeaconBe
   }
 
   @Override
-  public DyeColor getColor() {
-    return this.glassColor.getDye();
+  public int getColor() {
+    return slimeknights.tconstruct.library.utils.DyeColors.textureColor(this.glassColor.getDye());
   }
 
   @Nullable

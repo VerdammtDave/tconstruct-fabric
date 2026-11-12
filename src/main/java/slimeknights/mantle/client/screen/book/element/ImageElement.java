@@ -79,7 +79,7 @@ public class ImageElement extends SizedBookElement {
   public void draw(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks, Font fontRenderer) {
     if (this.image.item == null) {
       Identifier texture = requireNonNullElse(this.image.location, net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation());
-      graphics.blit(RenderPipelines.GUI_TEXTURED, texture, this.x, this.y, this.image.u, this.image.v, this.width, this.height, this.image.uw, this.image.vh, this.image.texWidth, this.image.texHeight, this.colorMultiplier | 0xFF000000);
+      graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, this.x, this.y, this.image.u, this.image.v, this.width, this.height, this.image.uw, this.image.vh, this.image.texWidth, this.image.texHeight, this.colorMultiplier | 0xFF000000);
     } else {
       var matrices = graphics.pose();
       matrices.pushMatrix();

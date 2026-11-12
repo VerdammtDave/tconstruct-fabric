@@ -9,7 +9,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 
 // a sub-gui. Mostly the same as a separate ContainerScreen, but doesn't do the calls that affect the game as if this were the only gui
-public abstract class ModuleScreen<P extends MultiModuleScreen<?>, C extends AbstractContainerMenu> extends AbstractContainerScreen<C> {
+public abstract class ModuleScreen<P extends MultiModuleScreen<?>, C extends AbstractContainerMenu> extends slimeknights.mantle.client.screen.TooltipContainerScreen<C> {
 
   protected final P parent;
 
@@ -108,14 +108,14 @@ public abstract class ModuleScreen<P extends MultiModuleScreen<?>, C extends Abs
    * Callback to draw background elements.
    */
   public void handleDrawGuiContainerBackgroundLayer(GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
-    this.extractBackground(graphics, mouseX, mouseY, partialTicks);
+    this.extractBackground(graphics);
   }
 
   /**
    * Callback to draw foreground elements.
    */
   public void handleDrawGuiContainerForegroundLayer(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-    this.extractLabels(graphics, mouseX, mouseY);
+    this.extractLabels(graphics);
   }
 
   /**

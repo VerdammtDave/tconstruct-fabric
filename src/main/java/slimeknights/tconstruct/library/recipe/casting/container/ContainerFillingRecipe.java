@@ -139,9 +139,9 @@ public class ContainerFillingRecipe implements ICastingRecipe, IMultiRecipe<Disp
     if (!stack.is(Items.BUCKET) || fluid.getAmount() < FluidType.BUCKET_VOLUME) {
       return ItemStack.EMPTY;
     }
-    ItemStack result = new ItemStack(fluid.getFluid().getBucket());
+    ItemStack result = new ItemStack(slimeknights.mantle.fluid.FluidBuckets.get(fluid.getFluid()));
     if (result.isEmpty() || result.getItem() == Items.AIR || result.getItem() == Items.BUCKET) {
-      Item bucket = fluid.getFluid().getBucket();
+      Item bucket = slimeknights.mantle.fluid.FluidBuckets.get(fluid.getFluid());
       if (bucket == Items.AIR || bucket == Items.BUCKET) {
         return ItemStack.EMPTY;
       }
@@ -163,9 +163,9 @@ public class ContainerFillingRecipe implements ICastingRecipe, IMultiRecipe<Disp
           // skip flowing fluids (redundant to source) and fluids with no bucket (probably internal)
           // parity: official also skips fluids hidden from creative tanks (the potion fluid, whose container would
           // lose its potion) and fluids whose bucket is hidden from recipe viewers
-          if (fluid.isSource(fluid.defaultFluidState()) && !fluid.is(slimeknights.tconstruct.common.TinkerTags.Fluids.HIDE_IN_CREATIVE_TANKS)) {
+          if (fluid.isSource(fluid.defaultFluidState()) && !fluid.defaultFluidState().is(slimeknights.tconstruct.common.TinkerTags.Fluids.HIDE_IN_CREATIVE_TANKS)) {
             try {
-              net.minecraft.world.item.Item bucket = fluid.getBucket();
+              net.minecraft.world.item.Item bucket = slimeknights.mantle.fluid.FluidBuckets.get(fluid);
               return bucket != Items.AIR && !bucket.builtInRegistryHolder().is(slimeknights.tconstruct.common.TinkerTags.Items.HIDDEN_IN_RECIPE_VIEWERS);
             } catch (Exception e) {
               // Registrate (popular dependency for making registration easier) is broken and throws in getBucket for fluids with no bucket

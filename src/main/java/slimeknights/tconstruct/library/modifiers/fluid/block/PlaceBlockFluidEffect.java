@@ -144,10 +144,13 @@ public record PlaceBlockFluidEffect(@Nullable Block block, @Nullable SoundEvent 
       if (blockItem.place(placeContext).consumesAction()) {
         if (player instanceof ServerPlayer serverPlayer) {
           BlockState placed = world.getBlockState(clicked);
-          ResourceKey<BlockSoundSet> soundType = placed.getSoundType();
-          serverPlayer.connection.send(new ClientboundSoundPacket(
-            BuiltInRegistries.SOUND_EVENT.wrapAsHolder(Objects.requireNonNullElse(sound, soundType.getPlaceSound())),
-            SoundSource.BLOCKS, clicked.getX(), clicked.getY(), clicked.getZ(), (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F, TConstruct.RANDOM.nextLong()));
+          BlockSoundSet soundSet = placed.getSounds(world);
+          net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> placeSound = sound != null ? BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound) : soundSet.placeSound().orElse(null);
+          if (placeSound != null) {
+            serverPlayer.connection.send(new ClientboundSoundPacket(
+              placeSound,
+              SoundSource.BLOCKS, clicked.getX(), clicked.getY(), clicked.getZ(), (soundSet.volume() + 1.0F) / 2.0F, soundSet.pitch() * 0.8F, TConstruct.RANDOM.nextLong()));
+          }
         }
         return 1;
       }
@@ -203,8 +206,11 @@ public record PlaceBlockFluidEffect(@Nullable Block block, @Nullable SoundEvent 
       // resulting events
       LivingEntity placer = context.getEntity(); // possible that living is nonnull when player is null
       world.gameEvent(GameEvent.BLOCK_PLACE, clicked, GameEvent.Context.of(placer, placed));
-      ResourceKey<BlockSoundSet> sound = placed.getSoundType();
-      world.playSound(null, clicked, Objects.requireNonNullElse(this.sound, sound.getPlaceSound()), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+      BlockSoundSet soundSet = placed.getSounds(world);
+      net.minecraft.sounds.SoundEvent placeSound = this.sound != null ? this.sound : soundSet.placeSound().map(net.minecraft.core.Holder::value).orElse(null);
+      if (placeSound != null) {
+        world.playSound(null, clicked, placeSound, SoundSource.BLOCKS, (soundSet.volume() + 1.0F) / 2.0F, soundSet.pitch() * 0.8F);
+      }
 
       // stack might be empty if we failed to find an item form; only matters in null block form anyways
       if ((player == null || !player.getAbilities().instabuild) && !stack.isEmpty()) {

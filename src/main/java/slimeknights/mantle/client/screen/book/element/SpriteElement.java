@@ -46,7 +46,7 @@ public class SpriteElement extends SizedBookElement {
       y = 0;
       matrices.scale(scale, scale);
     }
-    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, 16, 16);
+    graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, sprite, x, y, 16, 16);
     if (scale != 1) {
       graphics.pose().popMatrix();
     }

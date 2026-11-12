@@ -253,7 +253,9 @@ public class InfoPanelScreen<P extends MultiModuleScreen<?>, C extends AbstractC
   }
 
   @Override
-  public void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+  public void extractLabels(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
    // no-op
   }
 
@@ -315,7 +317,7 @@ public class InfoPanelScreen<P extends MultiModuleScreen<?>, C extends AbstractC
       return;
     }
 
-    int w = Mth.clamp(this.width - mouseX - 12, 0, 200);
+    int w = Math.clamp(this.width - mouseX - 12, 0, 200);
 
     if (w < 100) {
       mouseX -= 100 - w;
@@ -338,7 +340,10 @@ public class InfoPanelScreen<P extends MultiModuleScreen<?>, C extends AbstractC
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
     this.border.draw(graphics);
     BACKGROUND.drawScaled(graphics, this.leftPos + 4, this.topPos + 4, this.realWidth - 8, this.realHeight - 8);
 

@@ -228,6 +228,6 @@ public final class TinkerGadgets extends TinkerModule {
     ((slimeknights.tconstruct.mixin.EntityInvoker) player).tconstruct$markHurt();
     player.fallDistance = 0;
     SlimeBounceHandler.addBounceHandler(player, bounce);
-    player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SLIME_BLOCK_FALL, SoundSource.PLAYERS, 1.0f, 1.0f);
+    player.level().playSound(null, player.getX(), player.getY(), player.getZ(), net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("block.slime_block.fall")), SoundSource.PLAYERS, 1.0f, 1.0f);
   }
 }

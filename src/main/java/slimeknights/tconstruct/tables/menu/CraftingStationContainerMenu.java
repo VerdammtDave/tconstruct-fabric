@@ -31,7 +31,7 @@ public class CraftingStationContainerMenu extends TabbedContainerMenu<CraftingSt
       // add crafting slots first, as each added slot will clear the result cache
       for (int row = 0; row < 3; row++) {
         for (int col = 0; col < 3; col++) {
-          this.addSlot(new Slot(tile, col + row * 3, 30 + col * 18, 17 + row * 18));
+          this.addSlot(new Slot(tile, col + row * 3, 30 + col * 18, 17 + row * 18, net.minecraft.world.inventory.Slot.Section.INPUT));
         }
       }
       // add result slot, will fetch result cache

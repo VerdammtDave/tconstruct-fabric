@@ -186,7 +186,7 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
     textField.setResponder(this::onNameChanged);
     textField.setValue("");
     addWidget(textField);
-    textField.visible = false;
+    textField.setVisible(false);
     textField.setEditable(false);
 
     this.buttonsScreen = new TinkerStationButtonsWidget(this, this.cornerX - TinkerStationButtonsWidget.width(COLUMN_COUNT) - 2,
@@ -243,11 +243,11 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
     if (lazyResult == null || (tile.getInputCount() <= 4 && this.getMenu().getSlot(TINKER_SLOT).hasItem())) {
       textField.setEditable(false);
       textField.setValue("");
-      textField.visible = false;
+      textField.setVisible(false);
     } else {
       textField.setEditable(true);
       textField.setValue("");
-      textField.visible = true;
+      textField.setVisible(true);
       textField.setValue(tile.getItemName());
     }
 
@@ -321,8 +321,11 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+    super.extractBackground(graphics);
     this.drawBackground(graphics, TINKER_TEXTURE);
 
     int x = 0;
@@ -402,12 +405,12 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
       }
     }
 
-    this.buttonsScreen.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    this.buttonsScreen.extractRenderState(graphics);
 
     // text field
-    if (textField != null && textField.visible) {
+    if (textField != null && textField.isVisible()) {
       TEXT_BOX.draw(graphics, this.cornerX + 79, this.cornerY + 5);
-      this.textField.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+      this.textField.extractRenderState(graphics);
     }
 
     renderArmorStand(graphics);
@@ -518,12 +521,9 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
   }
 
   @Override
-  public void extractSlot(GuiGraphicsExtractor graphics, Slot slotIn, int mouseX, int mouseY) {
+  protected boolean shouldDrawSlotWidget(Slot slotIn) {
     // don't draw dormant slots with no item
-    if (slotIn instanceof TinkerStationSlot && ((TinkerStationSlot) slotIn).isDormant() && !slotIn.hasItem()) {
-      return;
-    }
-    super.extractSlot(graphics, slotIn, mouseX, mouseY);
+    return !(slotIn instanceof TinkerStationSlot station && station.isDormant() && !slotIn.hasItem());
   }
 
   @Override
@@ -600,8 +600,8 @@ public class TinkerStationScreen extends ToolTableScreen<TinkerStationBlockEntit
   }
 
   @Override
-  protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop) {
-    return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop)
+  protected boolean hasClickedOutside(double mouseX, double mouseY) {
+    return super.hasClickedOutside(mouseX, mouseY)
       && !this.buttonsScreen.isMouseOver(mouseX, mouseY);
   }
 

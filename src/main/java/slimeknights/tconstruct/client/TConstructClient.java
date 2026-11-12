@@ -190,9 +190,9 @@ public class TConstructClient implements ClientModInitializer {
   }
 
   private static void registerSmelteryScreens() {
-    MenuScreens.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.melterContainer.get(), slimeknights.tconstruct.smeltery.client.screen.MelterScreen::new);
-    MenuScreens.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.smelteryContainer.get(), slimeknights.tconstruct.smeltery.client.screen.HeatingStructureScreen::new);
-    MenuScreens.register(slimeknights.tconstruct.smeltery.TinkerSmeltery.alloyerContainer.get(), slimeknights.tconstruct.smeltery.client.screen.AlloyerScreen::new);
+    slimeknights.tconstruct.client.ClientRenderers.menu(slimeknights.tconstruct.smeltery.TinkerSmeltery.melterContainer.get(), slimeknights.tconstruct.smeltery.client.screen.MelterScreen::new);
+    slimeknights.tconstruct.client.ClientRenderers.menu(slimeknights.tconstruct.smeltery.TinkerSmeltery.smelteryContainer.get(), slimeknights.tconstruct.smeltery.client.screen.HeatingStructureScreen::new);
+    slimeknights.tconstruct.client.ClientRenderers.menu(slimeknights.tconstruct.smeltery.TinkerSmeltery.alloyerContainer.get(), slimeknights.tconstruct.smeltery.client.screen.AlloyerScreen::new);
   }
 
   private static void registerSmelteryRenderers() {
@@ -214,11 +214,11 @@ public class TConstructClient implements ClientModInitializer {
 
   private static void registerScreens() {
     registerSmelteryScreens();
-    MenuScreens.register(TinkerTables.craftingStationContainer.get(), CraftingStationScreen::new);
-    MenuScreens.register(TinkerTables.tinkerStationContainer.get(), TinkerStationScreen::new);
-    MenuScreens.register(TinkerTables.partBuilderContainer.get(), PartBuilderScreen::new);
-    MenuScreens.register(TinkerTables.modifierWorktableContainer.get(), ModifierWorktableScreen::new);
-    MenuScreens.register(TinkerTables.tinkerChestContainer.get(), TinkerChestScreen::new);
+    slimeknights.tconstruct.client.ClientRenderers.menu(TinkerTables.craftingStationContainer.get(), CraftingStationScreen::new);
+    slimeknights.tconstruct.client.ClientRenderers.menu(TinkerTables.tinkerStationContainer.get(), TinkerStationScreen::new);
+    slimeknights.tconstruct.client.ClientRenderers.menu(TinkerTables.partBuilderContainer.get(), PartBuilderScreen::new);
+    slimeknights.tconstruct.client.ClientRenderers.menu(TinkerTables.modifierWorktableContainer.get(), ModifierWorktableScreen::new);
+    slimeknights.tconstruct.client.ClientRenderers.menu(TinkerTables.tinkerChestContainer.get(), TinkerChestScreen::new);
   }
 
   private static void registerRenderers() {

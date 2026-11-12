@@ -25,7 +25,7 @@ public final class MantleLoot {
   private MantleLoot() {}
 
   /** Block state condition using a block tag */
-  public record BlockTagCondition(TagKey<Block> tag, Optional<StatePropertiesPredicate> properties) implements LootItemCondition {
+  public record BlockTagCondition(TagKey<Block> tag, Optional<StatePropertiesPredicate> properties) implements slimeknights.mantle.loot.SimpleLootCondition {
     public static final MapCodec<BlockTagCondition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
       TagKey.codec(Registries.BLOCK).fieldOf("tag").forGetter(BlockTagCondition::tag),
       StatePropertiesPredicate.CODEC.optionalFieldOf("properties").forGetter(BlockTagCondition::properties)
@@ -38,7 +38,7 @@ public final class MantleLoot {
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> getRequiredParams() {
       return Set.of(LootContextParams.BLOCK_STATE);
     }
 
@@ -49,7 +49,7 @@ public final class MantleLoot {
   }
 
   /** Passes if every required parameter of the context set is present */
-  public record HasContextSetCondition(ContextKeySet set) implements LootItemCondition {
+  public record HasContextSetCondition(ContextKeySet set) implements slimeknights.mantle.loot.SimpleLootCondition {
     public static final MapCodec<HasContextSetCondition> CODEC = LootContextParamSets.CODEC.fieldOf("set").xmap(HasContextSetCondition::new, HasContextSetCondition::set);
 
     @Override
@@ -69,7 +69,7 @@ public final class MantleLoot {
   }
 
   /** Passes if the entity of the loot context is of an entity type in the tag */
-  public record EntityTypeTagCondition(TagKey<net.minecraft.world.entity.EntityType<?>> tag) implements LootItemCondition {
+  public record EntityTypeTagCondition(TagKey<net.minecraft.world.entity.EntityType<?>> tag) implements slimeknights.mantle.loot.SimpleLootCondition {
     public static final MapCodec<EntityTypeTagCondition> CODEC = TagKey.codec(Registries.ENTITY_TYPE).fieldOf("tag").xmap(EntityTypeTagCondition::new, EntityTypeTagCondition::tag);
 
     @Override
@@ -78,7 +78,7 @@ public final class MantleLoot {
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> getRequiredParams() {
       return Set.of(LootContextParams.THIS_ENTITY);
     }
 

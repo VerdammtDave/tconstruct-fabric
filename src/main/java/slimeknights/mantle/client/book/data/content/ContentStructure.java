@@ -38,7 +38,7 @@ public class ContentStructure extends PageContent {
 
   public TextData[] description;
 
-  public final transient StructureTemplate template = new StructureTemplate();
+  public transient StructureTemplate template = StructureTemplate.EMPTY;
   public transient List<StructureTemplate.StructureBlockInfo> templateBlocks = new ArrayList<>();
 
   @Override
@@ -59,7 +59,7 @@ public class ContentStructure extends PageContent {
     CompoundTag compoundnbt;
     try {
       compoundnbt = NbtIo.readCompressed(resource.open(), NbtAccounter.unlimitedHeap());
-      this.template.load(Minecraft.getInstance().level.registryAccess().lookupOrThrow(Registries.BLOCK), compoundnbt);
+      this.template = StructureTemplate.load(Minecraft.getInstance().level.registryAccess().lookupOrThrow(Registries.BLOCK), compoundnbt);
     } catch (IOException e) {
       e.printStackTrace();
       return;

@@ -31,7 +31,7 @@ public class PotionFluidType extends FluidType {
     return contents.getName("item.minecraft.potion.effect.").getString();
   }
   public ItemStack getBucket(FluidStack fluidStack) {
-    ItemStack itemStack = new ItemStack(fluidStack.getFluid().getBucket());
+    ItemStack itemStack = new ItemStack(slimeknights.mantle.fluid.FluidBuckets.get(fluidStack.getFluid()));
     PotionContents contents = getPotionContents(fluidStack);
     itemStack.set(DataComponents.POTION_CONTENTS, contents);
     return itemStack;

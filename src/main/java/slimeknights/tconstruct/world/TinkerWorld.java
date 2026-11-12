@@ -515,7 +515,7 @@ public final class TinkerWorld extends TinkerModule {
   }
 
   private static void setFlammable(Block block, int igniteOdds, int burnOdds) {
-    net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(block, igniteOdds, burnOdds);
+    ((net.minecraft.world.level.block.FireBlock) net.minecraft.world.level.block.Blocks.FIRE).setFlammable(block, igniteOdds, burnOdds);
   }
 
   /** Properties for a cluster of shards. */

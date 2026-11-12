@@ -570,7 +570,7 @@ public final class MpServerTest {
         for (int i = 0; i < samples; i++) {
           int x = random.nextInt(16000) - 8000;
           int z = random.nextInt(16000) - 8000;
-          var biome = level.getUncachedNoiseBiome(x >> 2, 64 >> 2, z >> 2);
+          var biome = level.getBiome(new net.minecraft.core.BlockPos(x, 64, z));
           boolean ok = accepted.contains(biome);
           if (ok) {
             hits++;
@@ -609,7 +609,7 @@ public final class MpServerTest {
           var chunk = level.getChunk(cx, cz, net.minecraft.world.level.chunk.status.ChunkStatus.STRUCTURE_STARTS, true);
           for (var entry : holders.entrySet()) {
             var start = chunk.getStartForStructure(entry.getValue());
-            if (start != null && start.isValid()) {
+            if (start != null) {
               counts.merge(entry.getKey(), 1, Integer::sum);
             }
           }

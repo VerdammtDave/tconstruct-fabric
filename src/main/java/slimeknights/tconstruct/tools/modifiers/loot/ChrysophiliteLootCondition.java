@@ -11,7 +11,7 @@ import slimeknights.tconstruct.tools.modifiers.traits.skull.ChrysophiliteModifie
 import java.util.Set;
 
 /** Condition to check if the enemy has the chrysophilite modifier */
-public class ChrysophiliteLootCondition implements LootItemCondition {
+public class ChrysophiliteLootCondition implements slimeknights.mantle.loot.SimpleLootCondition {
   public static final ChrysophiliteLootCondition INSTANCE = new ChrysophiliteLootCondition();
 
   private ChrysophiliteLootCondition() {}
@@ -22,7 +22,7 @@ public class ChrysophiliteLootCondition implements LootItemCondition {
   }
 
   @Override
-  public Set<ContextKey<?>> getReferencedContextParams() {
+  public Set<ContextKey<?>> getRequiredParams() {
     return ImmutableSet.of(LootContextParams.THIS_ENTITY);
   }
 

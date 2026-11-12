@@ -16,7 +16,7 @@ import slimeknights.tconstruct.smeltery.client.screen.module.GuiFuelModule;
 import slimeknights.tconstruct.smeltery.client.screen.module.GuiTankModule;
 import slimeknights.tconstruct.smeltery.menu.AlloyerContainerMenu;
 
-public class AlloyerScreen extends AbstractContainerScreen<AlloyerContainerMenu> implements IScreenWithFluidTank {
+public class AlloyerScreen extends slimeknights.mantle.client.screen.TooltipContainerScreen<AlloyerContainerMenu> implements IScreenWithFluidTank {
   private static final int[] INPUT_TANK_START_X = {54, 22, 38, 70, 6};
   private static final Identifier BACKGROUND = TConstruct.getResource("textures/gui/alloyer.png");
   private static final ElementScreen SCALA = new ElementScreen(BACKGROUND, 176, 0, 34, 52, 256, 256);
@@ -66,7 +66,10 @@ public class AlloyerScreen extends AbstractContainerScreen<AlloyerContainerMenu>
     }
   }
   @Override
-  public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  public void extractContents(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
     GuiUtil.drawBackground(graphics, this, BACKGROUND);
 
     // fluids
@@ -92,12 +95,14 @@ public class AlloyerScreen extends AbstractContainerScreen<AlloyerContainerMenu>
     for (GuiTankModule tankModule : inputTanks) {
       tankModule.draw(graphics);
     }
-    super.extractContents(graphics, mouseX, mouseY, partialTicks);
+    super.extractContents(graphics);
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-    super.extractLabels(graphics, mouseX, mouseY);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    super.extractLabels(graphics);
     int checkX = mouseX - this.leftPos;
     int checkY = mouseY - this.topPos;
 

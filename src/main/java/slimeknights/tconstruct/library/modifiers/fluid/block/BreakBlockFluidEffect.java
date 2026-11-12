@@ -117,7 +117,7 @@ public record BreakBlockFluidEffect(float hardness, Map<Enchantment,Integer> enc
             .withOptionalParameter(LootContextParams.BLOCK_ENTITY, te)
             .withOptionalParameter(LootContextParams.THIS_ENTITY, source);
           state.getDrops(lootParams).forEach(stack -> Block.popResource(world, pos, stack));
-          state.spawnAfterBreak(server, pos, fakeTool, player != null);
+          state.spawnAfterBreak(server, pos, fakeTool, player != null, player);
           world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
         }
       }

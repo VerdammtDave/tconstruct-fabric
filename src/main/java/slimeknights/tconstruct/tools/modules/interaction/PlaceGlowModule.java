@@ -57,7 +57,7 @@ public record PlaceGlowModule(int damage) implements ModifierModule, BlockIntera
           if (damage > 0 && ToolDamageUtil.damage(tool, damage, player, context.getItemInHand(), modifier.getId()) && player != null) {
             player.onEquippedItemBroken(context.getItemInHand(), source.getSlot(context.getHand()));
           }
-          world.playSound(null, pos, world.getBlockState(pos).getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0f, 1.0f);
+          slimeknights.tconstruct.library.utils.BlockSounds.play(world, pos, world.getBlockState(pos), slimeknights.tconstruct.library.utils.BlockSounds.Type.PLACE, 1.0f, 1.0f);
         }
       }
       return context.getLevel().isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;

@@ -21,6 +21,9 @@ public class FluidBuilder<T extends FluidBuilder<T>> {
   protected Supplier<? extends FluidType> type;
   @Nullable
   protected Supplier<? extends Item> bucket;
+  /** Registry key of the bucket item, the fluid is created before the item exists */
+  @Nullable
+  protected net.minecraft.resources.ResourceKey<Item> bucketKey;
   @Nullable
   protected Supplier<? extends LiquidBlock> block;
   private int slopeFindDistance = 4;
@@ -93,6 +96,7 @@ public class FluidBuilder<T extends FluidBuilder<T>> {
         .explosionResistance(this.explosionResistance)
         .tickRate(this.tickRate)
         .block(this.block)
-        .bucket(this.bucket);
+        .bucket(this.bucket)
+        .bucketKey(this.bucketKey);
   }
 }

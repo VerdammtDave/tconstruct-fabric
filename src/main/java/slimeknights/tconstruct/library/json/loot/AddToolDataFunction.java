@@ -234,4 +234,7 @@ public class AddToolDataFunction extends LootItemConditionalFunction {
       return new AddToolDataFunction(getCondition(), damage, materials.build(), modifiers.build(), randomModifiers.build(), randomModifierMin, randomModifierMax, upgradeSlots, abilitySlots);
     }
   }
+
+  @Override
+  protected void validateCustom(net.minecraft.world.level.storage.loot.ValidationContext context) {}
 }

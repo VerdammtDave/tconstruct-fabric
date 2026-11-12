@@ -382,7 +382,7 @@ public abstract class AbstractMaterialContent extends PageContent {
     List<FluidStack> visibleFluids = fluids.stream().filter(recipe -> !recipe.isHideInBook()).flatMap(recipe -> recipe.getFluids().stream()).toList();
     if (!visibleFluids.isEmpty()) {
       ItemElement elementItem = new TinkerItemElement(0, 0, 1, visibleFluids.stream()
-                                                                     .map(fluid -> new ItemStack(fluid.getFluid().getBucket()))
+                                                                     .map(fluid -> new ItemStack(slimeknights.mantle.fluid.FluidBuckets.get(fluid.getFluid())))
                                                                      .collect(Collectors.toList()));
       FluidStack firstFluid = visibleFluids.getFirst();
       elementItem.tooltip = List.of(

@@ -98,11 +98,11 @@ public class UpdateModifiersPacket implements IThreadsafePacket, CustomPacketPay
   }
 
   public UpdateModifiersPacket(RegistryFriendlyByteBuf buffer) {
-    this.registryAccess = buffer.registryAccess();
+    this.registryAccess = slimeknights.tconstruct.library.utils.NetworkRegistries.access(buffer);
     // read in modifiers
     int size = buffer.readVarInt();
     Map<ModifierId,Modifier> modifiers = new HashMap<>();
-    HolderLookup.Provider previousLookup = TinkerEnchantmentLoadable.setLookupProvider(buffer.registryAccess());
+    HolderLookup.Provider previousLookup = TinkerEnchantmentLoadable.setLookupProvider(slimeknights.tconstruct.library.utils.NetworkRegistries.access(buffer));
     try {
       for (int i = 0; i < size; i++) {
         ModifierId id = new ModifierId(buffer.readUtf(Short.MAX_VALUE));

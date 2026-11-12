@@ -113,12 +113,15 @@ public class ModifierWorktableScreen extends ToolTableScreen<ModifierWorktableBl
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+    super.extractBackground(graphics);
     this.drawBackground(graphics, BACKGROUND);
 
     // draw scrollbar
-    graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.cornerX + SLIDER_LEFT, this.cornerY + SLIDER_TOP + (int) (SROLLABLE_AREA * this.sliderProgress), canScroll() ? HANDLE_U : HANDLE_U_DISABLE, 0, SLIDER_WIDTH, HANDLE_HEIGHT, 256, 256);
+    graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, BACKGROUND, this.cornerX + SLIDER_LEFT, this.cornerY + SLIDER_TOP + (int) (SROLLABLE_AREA * this.sliderProgress), canScroll() ? HANDLE_U : HANDLE_U_DISABLE, 0, SLIDER_WIDTH, HANDLE_HEIGHT, 256, 256);
     this.drawModifierBackgrounds(graphics, mouseX, mouseY, this.cornerX + MODIFIER_LEFT, this.cornerY + MODIFIER_TOP);
 
     // draw slot icons
@@ -189,7 +192,7 @@ public class ModifierWorktableScreen extends ToolTableScreen<ModifierWorktableBl
         } else if (mouseX >= x && mouseY >= y && mouseX < x + MODIFIER_SIZE && mouseY < y + MODIFIER_SIZE) {
           v += 2 * MODIFIER_SIZE;
         }
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, MODIFIER_U, v, MODIFIER_SIZE, MODIFIER_SIZE, 256, 256);
+        graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, BACKGROUND, x, y, MODIFIER_U, v, MODIFIER_SIZE, MODIFIER_SIZE, 256, 256);
       }
     }
   }
@@ -311,7 +314,7 @@ public class ModifierWorktableScreen extends ToolTableScreen<ModifierWorktableBl
       int barStart = this.cornerY + SLIDER_TOP;
       int barEnd = barStart + BAR_HEIGHT;
       this.sliderProgress = ((float) event.y() - barStart - 7.5F) / (barEnd - barStart - SLIDER_TOP);
-      this.sliderProgress = Mth.clamp(this.sliderProgress, 0.0F, 1.0F);
+      this.sliderProgress = Math.clamp(this.sliderProgress, 0.0F, 1.0F);
       this.modifierIndexOffset = Math.round(this.sliderProgress * this.getHiddenRows()) * 4;
       return true;
     }
@@ -331,7 +334,7 @@ public class ModifierWorktableScreen extends ToolTableScreen<ModifierWorktableBl
 
     if (this.canScroll()) {
       int hidden = this.getHiddenRows();
-      this.sliderProgress = Mth.clamp((float) (this.sliderProgress - scrollY / hidden), 0, 1);
+      this.sliderProgress = Math.clamp((float) (this.sliderProgress - scrollY / hidden), 0, 1);
       this.modifierIndexOffset = Math.round(this.sliderProgress * hidden) * 4;
       return true;
     }

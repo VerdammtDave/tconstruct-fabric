@@ -91,9 +91,12 @@ public class SideButtonsWidget<T extends Button> implements Renderable, GuiEvent
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
     for (T button : this.buttons) {
-      button.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+      button.extractRenderState(graphics);
     }
   }
 

@@ -30,7 +30,7 @@ final class TinkerFluidModels {
       int count = 0;
       for (Fluid fluid : BuiltInRegistries.FLUID) {
         Identifier id = BuiltInRegistries.FLUID.getKey(fluid);
-        if (!id.getNamespace().equals(TConstruct.MOD_ID) || !(fluid instanceof FlowingFluid flowing) || flowing.getSource() != fluid) {
+        if (!id.getNamespace().equals(TConstruct.MOD_ID) || !(fluid instanceof FlowingFluid flowing)) {
           continue;
         }
         Path path = container.findPath("assets/" + id.getNamespace() + "/mantle/fluid_texture/" + id.getPath() + ".json").orElse(null);
@@ -52,7 +52,7 @@ final class TinkerFluidModels {
               return tint;
             }
           });
-          FluidRenderingRegistry.register(flowing.getSource(), flowing.getFlowing(), model);
+          FluidRenderingRegistry.register(flowing, model);
           count++;
         } catch (Exception e) {
           TConstruct.LOG.error("Failed to read the fluid texture of {}", id, e);

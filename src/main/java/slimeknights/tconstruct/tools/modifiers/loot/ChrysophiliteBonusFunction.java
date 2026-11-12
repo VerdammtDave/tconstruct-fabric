@@ -67,9 +67,7 @@ public class ChrysophiliteBonusFunction extends LootItemConditionalFunction {
   }
 
   @Override
-  public Set<ContextKey<?>> getReferencedContextParams() {
-    return ImmutableSet.of(LootContextParams.THIS_ENTITY);
-  }
+  public void validateCustom(net.minecraft.world.level.storage.loot.ValidationContext context) {}
 
   public static final MapCodec<ChrysophiliteBonusFunction> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(inst -> commonFields(inst).and(inst.group(
           BonusFormula.CODEC.fieldOf("formula").forGetter(f -> f.formula),

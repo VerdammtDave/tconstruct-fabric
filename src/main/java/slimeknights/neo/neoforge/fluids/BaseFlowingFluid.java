@@ -2,11 +2,10 @@ package slimeknights.neo.neoforge.fluids;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -14,44 +13,38 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
 /**
  * Emulation of the NeoForge BaseFlowingFluid: a vanilla flowing fluid that is described by {@link Properties}.
- * The properties know the {@link FluidType}, the source and flowing fluid, the bucket and the block.
+ * Since 26.4 a flowing fluid is ONE fluid that has the source and flowing forms as states, there is no separate flowing fluid any more.
  */
-public abstract class BaseFlowingFluid extends FlowingFluid implements HasFluidType {
-  /** Level property of flowing fluid states */
-  public static final IntegerProperty LEVEL = BlockStateProperties.LEVEL_FLOWING;
-
+public class BaseFlowingFluid extends FlowingFluid implements HasFluidType {
   private final Properties properties;
 
-  protected BaseFlowingFluid(Properties properties) {
+  public BaseFlowingFluid(Properties properties) {
+    super(toVanilla(properties));
     this.properties = properties;
+  }
+
+  /** Vanilla properties for the fluid, the bucket is referenced by its registry key because the item registers later */
+  private static Fluid.Properties toVanilla(Properties properties) {
+    Fluid.Properties vanilla = Fluid.Properties.of().explosionResistance(properties.explosionResistance);
+    if (properties.bucketKey != null) {
+      vanilla.bucketItem(properties.bucketKey);
+    }
+    return vanilla;
   }
 
   /** Gets the type of this fluid */
   @Override
   public FluidType getFluidType() {
     return properties.fluidType.get();
-  }
-
-  @Override
-  public Fluid getFlowing() {
-    return properties.flowing.get();
-  }
-
-  @Override
-  public Fluid getSource() {
-    return properties.still.get();
   }
 
   @Override
@@ -76,23 +69,13 @@ public abstract class BaseFlowingFluid extends FlowingFluid implements HasFluidT
   }
 
   @Override
-  public Item getBucket() {
-    return properties.bucket == null ? Items.AIR : properties.bucket.get();
-  }
-
-  @Override
-  protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid fluid, Direction direction) {
-    return direction == Direction.DOWN && !isSame(fluid);
+  protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other, Direction direction) {
+    return direction == Direction.DOWN && other.getType() != this;
   }
 
   @Override
   public int getTickDelay(LevelReader level) {
     return properties.tickRate;
-  }
-
-  @Override
-  protected float getExplosionResistance() {
-    return properties.explosionResistance;
   }
 
   @Override
@@ -103,81 +86,30 @@ public abstract class BaseFlowingFluid extends FlowingFluid implements HasFluidT
     return Blocks.AIR.defaultBlockState();
   }
 
-  @Override
-  public boolean isSame(Fluid fluid) {
-    return fluid == properties.still.get() || fluid == properties.flowing.get();
-  }
-
-  /** Particle shown when this fluid drips */
-  @Nullable
-  protected ParticleOptions getDripParticle() {
-    return ParticleTypes.DRIPPING_WATER;
-  }
-
-  /** Flowing variant */
-  public static class Flowing extends BaseFlowingFluid {
-    public Flowing(Properties properties) {
-      super(properties);
-      registerDefaultState(getStateDefinition().any().setValue(LEVEL, 7));
-    }
-
-    @Override
-    protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-      super.createFluidStateDefinition(builder);
-      builder.add(LEVEL);
-    }
-
-    @Override
-    public int getAmount(FluidState state) {
-      return state.getValue(LEVEL);
-    }
-
-    @Override
-    public boolean isSource(FluidState state) {
-      return false;
-    }
-  }
-
-  /** Source variant */
-  public static class Source extends BaseFlowingFluid {
-    public Source(Properties properties) {
-      super(properties);
-    }
-
-    @Override
-    public int getAmount(FluidState state) {
-      return 8;
-    }
-
-    @Override
-    public boolean isSource(FluidState state) {
-      return true;
-    }
-  }
-
   /** Describes a flowing fluid, same builder as NeoForge uses */
   public static class Properties {
     private final Supplier<? extends FluidType> fluidType;
-    private final Supplier<? extends Fluid> still;
-    private final Supplier<? extends Fluid> flowing;
     private boolean canConvertToSource = false;
     private int slopeFindDistance = 4;
     private int levelDecreasePerBlock = 1;
     private float explosionResistance = 1;
     private int tickRate = 5;
     @Nullable
+    private ResourceKey<Item> bucketKey;
+    @Nullable
     private Supplier<? extends Item> bucket;
     @Nullable
     private Supplier<? extends LiquidBlock> block;
 
+    /** The still and flowing arguments are kept for source compatibility with NeoForge, the fluid is a single instance now */
     public Properties(Supplier<? extends FluidType> fluidType, Supplier<? extends Fluid> still, Supplier<? extends Fluid> flowing) {
       this.fluidType = fluidType;
-      this.still = still;
-      this.flowing = flowing;
     }
 
     public Properties canConvertToSource(boolean canConvert) { this.canConvertToSource = canConvert; return this; }
     public Properties bucket(Supplier<? extends Item> bucket) { this.bucket = bucket; return this; }
+    /** Registry key of the bucket item, needed as the fluid is created before the item */
+    public Properties bucketKey(@Nullable ResourceKey<Item> key) { this.bucketKey = key; return this; }
     public Properties block(Supplier<? extends LiquidBlock> block) { this.block = block; return this; }
     public Properties slopeFindDistance(int distance) { this.slopeFindDistance = distance; return this; }
     public Properties levelDecreasePerBlock(int decrease) { this.levelDecreasePerBlock = decrease; return this; }

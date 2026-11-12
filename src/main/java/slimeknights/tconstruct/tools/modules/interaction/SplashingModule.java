@@ -99,7 +99,7 @@ public record SplashingModule(LevelingValue strength) implements ModifierModule,
 
             // expanded logic, consumes extra fluid per target
             if (!fluid.isEmpty()) {
-              float range = Mth.clamp(rawExpanded, 0, 1);
+              float range = Math.clamp(rawExpanded, 0, 1);
               float rangeSq = range * range;
               if (range > 0) {
                 for (Entity aoeTarget : world.getEntitiesOfClass(Entity.class, target.getBoundingBox().inflate(range, 0.25, range))) {
@@ -176,7 +176,7 @@ public record SplashingModule(LevelingValue strength) implements ModifierModule,
 
             // AOE selection logic, get boosted from expanded
             if (!fluid.isEmpty()) {
-              int range = Mth.clamp(rawExpanded, 0, 1);
+              int range = Math.clamp(rawExpanded, 0, 1);
               if (range > 0) {
                 int rangeSq = range * range;
                 BlockPos origin = context.getClickedPos();

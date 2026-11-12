@@ -113,7 +113,10 @@ public class HeatingStructureScreen extends MultiModuleScreen<HeatingStructureCo
     }
   }
   @Override
-  public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  public void extractContents(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
     // draw stuff with background
     GuiUtil.drawBackground(graphics, this, BACKGROUND);
     // fuel
@@ -122,7 +125,7 @@ public class HeatingStructureScreen extends MultiModuleScreen<HeatingStructureCo
     }
 
     // draw other components
-    super.extractContents(graphics, mouseX, mouseY, partialTicks);
+    super.extractContents(graphics);
 
     // render fluids
     if (tank != null) tank.renderFluids(graphics);
@@ -134,8 +137,10 @@ public class HeatingStructureScreen extends MultiModuleScreen<HeatingStructureCo
   }
 
   @Override
-  protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-    super.extractLabels(graphics, mouseX, mouseY);
+  protected void extractLabels(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    super.extractLabels(graphics);
 
     SCALA.draw(graphics, 8, 16);
 

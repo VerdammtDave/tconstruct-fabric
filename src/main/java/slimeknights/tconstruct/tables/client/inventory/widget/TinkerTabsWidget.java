@@ -118,8 +118,8 @@ public class TinkerTabsWidget implements Renderable, GuiEventListener, Narratabl
   }
 
   private static void rememberMousePosition(Minecraft minecraft) {
-    pendingMouseX = minecraft.mouseHandler.xpos();
-    pendingMouseY = minecraft.mouseHandler.ypos();
+    pendingMouseX = (minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()) * minecraft.getWindow().getGuiScale());
+    pendingMouseY = (minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()) * minecraft.getWindow().getGuiScale());
   }
 
   public static void restoreMousePosition(Minecraft minecraft) {
@@ -180,7 +180,10 @@ public class TinkerTabsWidget implements Renderable, GuiEventListener, Narratabl
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTick = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
     int sel = this.tabs.selected;
     this.tabs.update(mouseX, mouseY);
     this.tabs.draw(graphics);

@@ -10,9 +10,9 @@ import net.minecraft.world.level.material.FluidState;
 import slimeknights.neo.neoforge.fluids.BaseFlowingFluid;
 import slimeknights.mantle.fluid.FlowingFluidEffects;
 
-public abstract class SlimeFluid extends BaseFlowingFluid {
+public class SlimeFluid extends BaseFlowingFluid {
 
-  protected SlimeFluid(Properties properties) {
+  public SlimeFluid(Properties properties) {
     super(properties);
   }
 
@@ -23,7 +23,7 @@ public abstract class SlimeFluid extends BaseFlowingFluid {
 
   @Override
   protected ParticleOptions getDripParticle() {
-    return FlowingFluidEffects.drip(getSource());
+    return FlowingFluidEffects.drip(this);
   }
 
   /* TODO: no idea what this logic is supposed to be doig, it needs rethinking
@@ -60,45 +60,4 @@ public abstract class SlimeFluid extends BaseFlowingFluid {
 
   }
    */
-
-  public static class Flowing extends SlimeFluid {
-
-    public Flowing(Properties properties) {
-      super(properties);
-      this.registerDefaultState(this.getStateDefinition().any().setValue(LEVEL, 7));
-    }
-
-    @Override
-    protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-      super.createFluidStateDefinition(builder);
-      builder.add(LEVEL);
-    }
-
-    @Override
-    public int getAmount(FluidState state) {
-      return state.getValue(LEVEL);
-    }
-
-    @Override
-    public boolean isSource(FluidState state) {
-      return false;
-    }
-  }
-
-  public static class Source extends SlimeFluid {
-
-    public Source(Properties properties) {
-      super(properties);
-    }
-
-    @Override
-    public int getAmount(FluidState state) {
-      return 8;
-    }
-
-    @Override
-    public boolean isSource(FluidState state) {
-      return true;
-    }
-  }
 }

@@ -10,6 +10,6 @@ import slimeknights.neo.fml.event.IModBusEvent;
 /** Registers numeric item model properties */
 public class RegisterRangeSelectItemModelPropertyEvent extends Event implements IModBusEvent {
   public void register(Identifier id, MapCodec<? extends RangeSelectItemModelProperty> codec) {
-    RangeSelectItemModelProperties.ID_MAPPER.put(id, codec);
+    net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, id, codec);
   }
 }

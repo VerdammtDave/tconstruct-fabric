@@ -19,7 +19,7 @@ public class SlimeLeavesBlock extends LeavesBlock {
   @Getter
   private final FoliageType foliageType;
   public SlimeLeavesBlock(Properties properties, FoliageType foliageType) {
-    super(net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+    super(java.util.Optional.empty(), properties);
     this.foliageType = foliageType;
   }
 

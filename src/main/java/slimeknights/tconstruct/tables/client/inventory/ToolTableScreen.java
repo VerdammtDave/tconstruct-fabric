@@ -112,10 +112,10 @@ public abstract class ToolTableScreen<T extends BlockEntity, C extends TabbedCon
       int y0 = armorStandY - armorStandScale * 2 - padY;
       int x1 = armorStandX + armorStandScale / 2 + padX;
       int y1 = armorStandY + padY;
-      InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, x0, y0, x1, y1, armorStandScale, 0.0625F,
+      slimeknights.mantle.client.screen.EntityGui.followsMouse(graphics, x0, y0, x1, y1, armorStandScale, 0.0625F,
         (x0 + x1) / 2f - armorStandAngle * 40f, (y0 + y1) / 2f - 20f, this.armorStandPreview);
 
-      graphics.blit(RenderPipelines.GUI_TEXTURED, ICON_TEXTURE, armorStandX - 16, armorStandY - 16, 0, 184, 32, 32, 256, 256);
+      graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, ICON_TEXTURE, armorStandX - 16, armorStandY - 16, 0, 184, 32, 32, 256, 256);
     }
   }
 

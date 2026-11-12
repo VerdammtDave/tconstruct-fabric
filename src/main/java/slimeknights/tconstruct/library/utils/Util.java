@@ -176,7 +176,7 @@ public class Util {
 
   /** Calculates the given color */
   private static int calcColor(DyeColor color) {
-    return color.getTextureDiffuseColor();
+    return slimeknights.tconstruct.library.utils.DyeColors.textureColor(color);
   }
 
   /** Array of tints for each dye color */

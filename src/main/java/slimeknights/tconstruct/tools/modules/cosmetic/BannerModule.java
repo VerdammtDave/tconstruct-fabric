@@ -64,7 +64,7 @@ public enum BannerModule implements ModifierModule, DisplayNameModifierHook, Too
     // color the tooltip the color of the first pattern
     ListTag patterns = tool.getPersistentData().getList(patternKey(entry.getId()), ListTag.TAG_COMPOUND);
     if (!patterns.isEmpty()) {
-      return name.copy().withStyle(name.getStyle().withColor(DyeColor.byId(patterns.getCompound(0).flatMap(tag -> tag.getInt(KEY_DYE)).orElse(0)).getTextColor()));
+      return name.copy().withStyle(name.getStyle().withColor(slimeknights.tconstruct.library.utils.DyeColors.textureColor(DyeColor.byId(patterns.getCompound(0).flatMap(tag -> tag.getInt(KEY_DYE)).orElse(0)))));
     }
     return name;
   }

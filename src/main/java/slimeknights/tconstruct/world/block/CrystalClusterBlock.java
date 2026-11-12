@@ -20,7 +20,7 @@ public class CrystalClusterBlock extends AmethystClusterBlock {
   public void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
     if (!level.isClientSide()) {
       BlockPos pos = hit.getBlockPos();
-      level.playSound(null, pos, getSoundType(state).getHitSound(), SoundSource.BLOCKS, 1.0F, 0.5F + level.getRandom().nextFloat() * 1.2F);
+      slimeknights.tconstruct.library.utils.BlockSounds.play(level, pos, state, slimeknights.tconstruct.library.utils.BlockSounds.Type.HIT, 1.0F, 0.5F + level.getRandom().nextFloat() * 1.2F);
       level.playSound(null, pos, chimeSound, SoundSource.BLOCKS, 1.0F, 0.5F + level.getRandom().nextFloat() * 1.2F);
     }
   }

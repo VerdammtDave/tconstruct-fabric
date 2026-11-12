@@ -40,7 +40,10 @@ public class SlotButtonItem extends Button {
   }
 
   @Override
-  public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  public void extractContents(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
       int x = getX();
       int y = getY();
       if (this.pressed) {

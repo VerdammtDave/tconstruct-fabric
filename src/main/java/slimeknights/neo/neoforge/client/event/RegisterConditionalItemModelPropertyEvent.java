@@ -10,6 +10,6 @@ import slimeknights.neo.fml.event.IModBusEvent;
 /** Registers conditional item model properties */
 public class RegisterConditionalItemModelPropertyEvent extends Event implements IModBusEvent {
   public void register(Identifier id, MapCodec<? extends ConditionalItemModelProperty> codec) {
-    ConditionalItemModelProperties.ID_MAPPER.put(id, codec);
+    net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, id, codec);
   }
 }

@@ -29,7 +29,7 @@ public record UpdateFluidEffectsPacket(List<FluidEffects.Entry> fluids) implemen
     List<FluidEffects.Entry> entries = new ArrayList<>(size);
     HolderLookup.Provider previousLookup = null;
     if (buffer instanceof RegistryFriendlyByteBuf registryBuffer) {
-      previousLookup = TinkerEnchantmentLoadable.setLookupProvider(registryBuffer.registryAccess());
+      previousLookup = TinkerEnchantmentLoadable.setLookupProvider(slimeknights.tconstruct.library.utils.NetworkRegistries.access(registryBuffer));
     }
     try {
       for (int i = 0; i < size; i++) {

@@ -61,5 +61,7 @@ public class ScalingChestScreen<T extends BlockEntity> extends DynamicContainerS
   }
 
   @Override
-  public void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {}
+  public void extractLabels(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();}
 }

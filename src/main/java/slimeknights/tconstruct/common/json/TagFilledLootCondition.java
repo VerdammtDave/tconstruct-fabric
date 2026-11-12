@@ -8,7 +8,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /** Loot condition that passes when an item tag contains at least one registered item. */
-public record TagFilledLootCondition(TagKey<Item> tag) implements LootItemCondition {
+public record TagFilledLootCondition(TagKey<Item> tag) implements slimeknights.mantle.loot.SimpleLootCondition {
   public static final MapCodec<TagFilledLootCondition> CODEC = TagKey.codec(Registries.ITEM)
     .fieldOf("tag")
     .xmap(TagFilledLootCondition::new, TagFilledLootCondition::tag);

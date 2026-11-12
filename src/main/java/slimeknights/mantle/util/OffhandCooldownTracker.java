@@ -70,7 +70,7 @@ public class OffhandCooldownTracker {
     if (ticksExisted > this.attackReady || this.lastCooldown == 0) {
       return 1.0f;
     }
-    return Mth.clamp((this.lastCooldown + ticksExisted - this.attackReady) / (float)this.lastCooldown, 0f, 1f);
+    return Math.clamp((this.lastCooldown + ticksExisted - this.attackReady) / (float)this.lastCooldown, 0f, 1f);
   }
 
   /** Checks if we can perform another attack yet. */

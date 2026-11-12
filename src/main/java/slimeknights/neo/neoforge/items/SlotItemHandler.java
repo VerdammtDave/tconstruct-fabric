@@ -13,7 +13,7 @@ public class SlotItemHandler extends Slot {
   private final int index;
 
   public SlotItemHandler(IItemHandler handler, int index, int x, int y) {
-    super(EMPTY, index, x, y);
+    super(EMPTY, index, x, y, net.minecraft.world.inventory.Slot.Section.CONTAINER);
     this.handler = handler;
     this.index = index;
   }

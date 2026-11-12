@@ -687,7 +687,7 @@ FluidUpdatePacket.IFluidPacketReceiver {
     }
 
     @Override
-    public void writeInventoryToNBT(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+    public void writeInventoryToNBT(CompoundTag tag, net.minecraft.core.HolderGetter.Provider registries) {
         this.rebindUnregisteredInventoryItems();
         super.writeInventoryToNBT(tag, registries);
     }

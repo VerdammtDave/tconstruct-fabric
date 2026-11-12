@@ -37,7 +37,7 @@ public class TinkersChestBlock extends ChestBlock {
         if (chest.isPresent()) {
           world.playSound(player, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
           if (!world.isClientSide()) {
-            chest.get().setColor(dyeColor.getTextureDiffuseColor());
+            chest.get().setColor(slimeknights.tconstruct.library.utils.DyeColors.textureColor(dyeColor));
             chest.get().setChangedFast();
             world.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
             heldItem.shrink(1);

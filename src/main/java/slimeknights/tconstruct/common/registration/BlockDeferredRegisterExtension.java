@@ -56,8 +56,8 @@ public class BlockDeferredRegisterExtension extends BlockDeferredRegister {
    */
   public WoodBlockObject registerWood(String name, Function<WoodVariant,Properties> behaviorCreator, boolean flammable) {
     var id = resource(name);
-    BlockSetType setType = new BlockSetTypeBuilder().register(id);
-    WoodType woodType = new WoodTypeBuilder().register(id, setType);
+    BlockSetType setType = new BlockSetTypeBuilder().build();
+    WoodType woodType = new WoodTypeBuilder().build(id, setType);
     Function<Block, ? extends BlockItem> item = block -> new BlockItem(block, ItemDeferredRegister.setIdFromCurrentKey(new Item.Properties()));
 
     // planks with slab and stairs, plus fence

@@ -269,7 +269,9 @@ public class SideInventoryScreen<P extends MultiModuleScreen<?>, C extends Abstr
   }
 
   @Override
-  public void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+  public void extractLabels(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
     if (this.shouldDrawName()) {
       // 26.1 skips text whose color has no alpha byte; official 0x404040 drew opaque
       graphics.text(this.font, this.getTitle(), this.border.w, this.border.h - 1, 0xFF404040, false);
@@ -277,7 +279,10 @@ public class SideInventoryScreen<P extends MultiModuleScreen<?>, C extends Abstr
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
     this.leftPos += this.border.w;
     this.topPos += this.border.h;
 

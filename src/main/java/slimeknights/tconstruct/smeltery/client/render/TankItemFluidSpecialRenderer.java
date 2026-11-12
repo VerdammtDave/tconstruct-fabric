@@ -105,6 +105,6 @@ public class TankItemFluidSpecialRenderer implements SpecialModelRenderer<TankIt
   }
 
   public static void register() {
-    net.minecraft.client.renderer.special.SpecialModelRenderers.ID_MAPPER.put(TConstruct.getResource("tank_fluid"), Unbaked.MAP_CODEC);
+    net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, TConstruct.getResource("tank_fluid"), Unbaked.MAP_CODEC);
   }
 }

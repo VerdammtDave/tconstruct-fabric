@@ -759,7 +759,7 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
   }
 
   @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+  public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
     // Tag that just syncs to client
     CompoundTag nbt = super.getUpdateTag(registries);
     if (structure != null) {

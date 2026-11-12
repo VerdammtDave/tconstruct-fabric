@@ -46,10 +46,10 @@ public class FluidType {
     if (type != null) {
       return type;
     }
-    if (fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER) {
+    if (fluid == Fluids.WATER) {
       return WATER;
     }
-    if (fluid == Fluids.LAVA || fluid == Fluids.FLOWING_LAVA) {
+    if (fluid == Fluids.LAVA) {
       return LAVA;
     }
     if (fluid instanceof HasFluidType has) {
@@ -61,7 +61,7 @@ public class FluidType {
   public String getDescriptionId() { return descriptionId; }
   /** Water and similar fluids evaporate when placed in ultra warm dimensions such as the nether */
   public boolean isVaporizedOnPlacement(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, FluidStack stack) {
-    return level.dimension() == net.minecraft.world.level.Level.NETHER && stack.getFluid().is(net.minecraft.tags.FluidTags.WATER);
+    return level.dimension() == net.minecraft.world.level.Level.NETHER && stack.getFluid().defaultFluidState().is(net.minecraft.tags.FluidTags.WATER);
   }
 
   public void onVaporize(net.minecraft.world.entity.player.Player player, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, FluidStack stack) {

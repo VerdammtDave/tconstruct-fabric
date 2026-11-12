@@ -38,7 +38,7 @@ public record HasEnchantmentEntityPredicate(Enchantment enchantment) implements 
     public Enchantment decode(FriendlyByteBuf buf, TypedMap context) {
       Identifier id = buf.readIdentifier();
       if (buf instanceof RegistryFriendlyByteBuf registryBuffer) {
-        return registryBuffer.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+        return slimeknights.tconstruct.library.utils.NetworkRegistries.access(registryBuffer).lookupOrThrow(Registries.ENCHANTMENT)
           .get(ResourceKey.create(Registries.ENCHANTMENT, id))
           .map(Holder::value)
           .orElseThrow(() -> new DecoderException("Registry " + Registries.ENCHANTMENT.identifier() + " does not contain ID " + id));

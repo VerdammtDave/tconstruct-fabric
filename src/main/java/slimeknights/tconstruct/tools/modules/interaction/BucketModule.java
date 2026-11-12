@@ -75,7 +75,7 @@ public record BucketModule(IJsonPredicate<Fluid> fluids) implements ModifierModu
    */
   private static boolean cannotContainFluid(Level world, BlockPos pos, BlockState state, Fluid fluid) {
     Block block = state.getBlock();
-    return !(block instanceof LiquidBlockContainer container && container.canPlaceLiquid(null, world, pos, state, fluid));
+    return !(block instanceof LiquidBlockContainer container && container.canPlaceLiquid(null, world, pos, state, fluid.defaultFluidState()));
   }
 
   @Override
@@ -124,7 +124,7 @@ public record BucketModule(IJsonPredicate<Fluid> fluids) implements ModifierModu
       fluidType.onVaporize(player, world, target, fluidStack);
       placed = true;
       // next, try vanilla vaporizing
-    } else if (world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, target) && fluid.is(net.minecraft.tags.FluidTags.WATER)) {
+    } else if (world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, target) && fluid.defaultFluidState().is(net.minecraft.tags.FluidTags.WATER)) {
       world.playSound(player, target, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 2.6F + (world.getRandom().nextFloat() - world.getRandom().nextFloat()) * 0.8F);
       for(int l = 0; l < 8; ++l) {
         world.addParticle(ParticleTypes.LARGE_SMOKE, target.getX() + Math.random(), target.getY() + Math.random(), target.getZ() + Math.random(), 0.0D, 0.0D, 0.0D);
@@ -132,7 +132,7 @@ public record BucketModule(IJsonPredicate<Fluid> fluids) implements ModifierModu
       placed = true;
       // continue with container blocks
     } else if (existing.getBlock() instanceof LiquidBlockContainer container) {
-      container.placeLiquid(world, target, existing, flowing.getSource(false));
+      container.placeLiquid(world, target, existing, flowing.getSource());
       world.playSound(null, target, FluidTransferHelper.getEmptySound(fluidStack), SoundSource.BLOCKS, 1.0F, 1.0F);
       placed = true;
       // finally, just replace the existing block with the fluid
@@ -183,7 +183,7 @@ public record BucketModule(IJsonPredicate<Fluid> fluids) implements ModifierModu
     // try to find a fluid here, which must also be valid
     FluidState fluidState = world.getFluidState(target);
     Fluid targetedFluid = fluidState.getType();
-    if (fluidState.isEmpty() || !fluids.matches(targetedFluid) || (!fluidStack.isEmpty() && !currentFluid.isSame(targetedFluid))) {
+    if (fluidState.isEmpty() || !fluids.matches(targetedFluid) || (!fluidStack.isEmpty() && currentFluid != targetedFluid)) {
       return InteractionResult.PASS;
     }
 

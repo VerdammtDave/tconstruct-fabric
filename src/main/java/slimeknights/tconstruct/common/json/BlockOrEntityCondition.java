@@ -6,7 +6,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /** Loot condition that only passes for block or entity loot contexts. */
-public final class BlockOrEntityCondition implements LootItemCondition {
+public final class BlockOrEntityCondition implements slimeknights.mantle.loot.SimpleLootCondition {
   public static final BlockOrEntityCondition INSTANCE = new BlockOrEntityCondition();
   public static final MapCodec<BlockOrEntityCondition> CODEC = MapCodec.unit(INSTANCE);
 

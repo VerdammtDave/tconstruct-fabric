@@ -55,7 +55,7 @@ public abstract class TableBlockEntity extends InventoryBlockEntity {
   }
 
   @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+  public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
     CompoundTag nbt = super.getUpdateTag(registries);
     // inventory is already in main NBT, include it in update tag
     writeInventoryToNBT(nbt, registries);

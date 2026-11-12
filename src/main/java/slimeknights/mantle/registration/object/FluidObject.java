@@ -74,7 +74,7 @@ public class FluidObject<F extends Fluid> implements Supplier<F>, ItemLike, IdAw
   }
   @Nullable
   public Item getBucket() {
-    Item bucket = still.get().getBucket();
+    Item bucket = slimeknights.mantle.fluid.FluidBuckets.get(still.get());
     if (bucket == Items.AIR) {
       return null;
     }
@@ -88,6 +88,6 @@ public class FluidObject<F extends Fluid> implements Supplier<F>, ItemLike, IdAw
    */
   @Override
   public Item asItem() {
-    return still.get().getBucket();
+    return slimeknights.mantle.fluid.FluidBuckets.get(still.get());
   }
 }

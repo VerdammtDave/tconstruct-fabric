@@ -96,7 +96,7 @@ public class ArmorDyeingRecipe implements ITinkerStationRecipe, IMultiRecipe<IDi
       if (!stack.isEmpty()) {
         DyeColor dye = stack.get(net.minecraft.core.component.DataComponents.DYE);
         if (dye != null) {
-          int color = dye.getTextureDiffuseColor();
+          int color = slimeknights.tconstruct.library.utils.DyeColors.textureColor(dye);
           int r = color >> 16 & 255;
           int g = color >> 8 & 255;
           int b = color & 255;

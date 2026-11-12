@@ -249,7 +249,7 @@ public class FluidTransferHelper {
       // like filled buckets can fill tanks, including custom bucket items from FluidType.
       FluidStack drained = handler.drain(FluidType.BUCKET_VOLUME, FluidAction.SIMULATE);
       if (!drained.isEmpty() && drained.getAmount() == FluidType.BUCKET_VOLUME) {
-        ItemStack filledBucket = new ItemStack(drained.getFluid().getBucket());
+        ItemStack filledBucket = new ItemStack(slimeknights.mantle.fluid.FluidBuckets.get(drained.getFluid()));
         if (!filledBucket.isEmpty()) {
           if (!world.isClientSide()) {
             FluidStack actual = handler.drain(drained.copy(), FluidAction.EXECUTE);

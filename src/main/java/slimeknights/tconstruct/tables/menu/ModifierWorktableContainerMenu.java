@@ -60,7 +60,7 @@ public class ModifierWorktableContainerMenu extends TabbedContainerMenu<Modifier
     for (ArmorType slotType : ModifiableArmorMaterial.ARMOR_TYPES) {
       this.addSlot(new ArmorSlot(inv, slotType.getSlot(), 152, 16 + slotType.ordinal() * 18));
     }
-    this.addSlot(new Slot(inv, 40, 132, 70));
+    this.addSlot(new Slot(inv, 40, 132, 70, net.minecraft.world.inventory.Slot.Section.EQUIPMENT));
 
     // other inventories
     this.addChestSideInventory();
@@ -108,7 +108,7 @@ public class ModifierWorktableContainerMenu extends TabbedContainerMenu<Modifier
     private final TabbedContainerMenu<?> menu;
     private final ModifierWorktableBlockEntity tile;
     public WorktableSlot(TabbedContainerMenu<?> menu, ModifierWorktableBlockEntity tile, int index, int xPosition, int yPosition) {
-      super(tile, index, xPosition, yPosition);
+      super(tile, index, xPosition, yPosition, net.minecraft.world.inventory.Slot.Section.INPUT);
       this.menu = menu;
       this.tile = tile;
     }

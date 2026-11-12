@@ -81,6 +81,6 @@ public record CopperCanFluidTint() implements ItemTintSource {
   }
 
   public static void register() {
-    ItemTintSources.ID_MAPPER.put(TConstruct.getResource("copper_can_fluid"), MAP_CODEC);
+    net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, TConstruct.getResource("copper_can_fluid"), MAP_CODEC);
   }
 }

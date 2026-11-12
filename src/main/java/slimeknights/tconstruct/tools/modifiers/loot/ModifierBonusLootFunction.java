@@ -71,9 +71,7 @@ public class ModifierBonusLootFunction extends LootItemConditionalFunction {
   }
 
   @Override
-  public Set<ContextKey<?>> getReferencedContextParams() {
-    return ImmutableSet.of(LootContextParams.TOOL);
-  }
+  public void validateCustom(net.minecraft.world.level.storage.loot.ValidationContext context) {}
 
   @Override
   protected ItemStack run(ItemStack stack, LootContext context) {
