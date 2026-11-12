@@ -169,6 +169,121 @@ final class DevAutoTest {
             craftFailed.add(id + " (" + e + ")");
           }
         }
+        // second pass for the recipes that need items with data: materials on parts, a damaged rtool with a repair kit, a rtool with a modifier
+        {
+          java.util.List<String> realOk = new java.util.ArrayList<>();
+          java.util.List<String> realFailed = new java.util.ArrayList<>();
+          var pick = slimeknights.tconstruct.library.tools.helper.ToolBuildHandler.buildItemRandomMaterials(TinkerTools.pickaxe.get(), level.getRandom());
+          for (String entry : new java.util.ArrayList<>(craftFailed)) {
+            String id = entry.substring(0, entry.indexOf(' '));
+            var holder = recipes.stream().filter(r -> r.id().identifier().getPath().equals(id)).findFirst().orElse(null);
+            if (holder == null || !(holder.value() instanceof net.minecraft.world.item.crafting.CraftingRecipe crafting)) {
+              continue;
+            }
+            try {
+              java.util.List<net.minecraft.world.item.crafting.CraftingInput> candidates = new java.util.ArrayList<>();
+              if (id.equals("tables/crafting_table_repair")) {
+                var rtool = pick.copy();
+                var repairStack = slimeknights.tconstruct.library.tools.nbt.ToolStack.from(rtool);
+                repairStack.setDamage(10);
+                repairStack.updateStack(rtool, false);
+                var headMaterial = slimeknights.tconstruct.library.tools.nbt.ToolStack.from(rtool).getMaterial(0).getId();
+                var kit = slimeknights.tconstruct.library.tools.part.IMaterialItem.withMaterial(new ItemStack(slimeknights.tconstruct.tools.TinkerToolParts.repairKit.get()), headMaterial);
+                candidates.add(net.minecraft.world.item.crafting.CraftingInput.of(2, 1, java.util.List.of(rtool, kit)));
+              } else if (id.contains("overslime") || id.contains("tasty")) {
+                var rtool = pick.copy();
+                var ts = slimeknights.tconstruct.library.tools.nbt.ToolStack.from(rtool);
+                ts.addModifier(id.contains("tasty") ? slimeknights.tconstruct.tools.data.ModifierIds.tasty : slimeknights.tconstruct.tools.TinkerModifiers.overslime.getId(), 1);
+                ts.setDamage(30);
+                ts.rebuildStats();
+                ts.updateStack(rtool, false);
+                String ingredientItem = id.contains("tasty") ? "tconstruct:bacon" : "tconstruct:" + id.substring(id.lastIndexOf('/') + 1).replace("_crafting_table", "_slime_bottle").replace("bottle_slime_bottle", "slime_bottle");
+                if (!id.contains("tasty")) {
+                  ingredientItem = "tconstruct:" + id.substring(id.lastIndexOf('/') + 1).split("_bottle")[0] + "_slime_bottle";
+                }
+                var item = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(ingredientItem)));
+                candidates.add(net.minecraft.world.item.crafting.CraftingInput.of(2, 1, java.util.List.of(rtool, item)));
+              } else {
+                // material recipes: fill every ingredient with its first item and try every material on all material items
+                java.util.List<java.util.Optional<net.minecraft.world.item.crafting.Ingredient>> slots;
+                int w, h;
+                if (crafting instanceof net.minecraft.world.item.crafting.ShapedRecipe shaped) {
+                  slots = shaped.getIngredients();
+                  w = shaped.getWidth();
+                  h = shaped.getHeight();
+                } else {
+                  slots = crafting.placementInfo().ingredients().stream().map(java.util.Optional::of).toList();
+                  w = slots.size();
+                  h = 1;
+                }
+                for (var material : slimeknights.tconstruct.library.materials.MaterialRegistry.getMaterials()) {
+                  java.util.List<ItemStack> stacks = new java.util.ArrayList<>();
+                  for (var slot : slots) {
+                    if (slot.isEmpty()) {
+                      stacks.add(ItemStack.EMPTY);
+                      continue;
+                    }
+                    var first = slot.get().items().findFirst();
+                    if (first.isEmpty()) {
+                      stacks.add(ItemStack.EMPTY);
+                      continue;
+                    }
+                    var st = new ItemStack(first.get());
+                    if (st.getItem() instanceof slimeknights.tconstruct.library.tools.part.IMaterialItem) {
+                      st = slimeknights.tconstruct.library.tools.part.IMaterialItem.withMaterial(st, material.getIdentifier());
+                    }
+                    stacks.add(st);
+                  }
+                  candidates.add(net.minecraft.world.item.crafting.CraftingInput.of(w, h, stacks));
+                }
+              }
+              String matched = null;
+              for (var input : candidates) {
+                if (crafting.matches(input, level) && !crafting.assemble(input).isEmpty()) {
+                  matched = crafting.assemble(input).getItem().toString();
+                  break;
+                }
+              }
+              if (matched != null) {
+                realOk.add(id + " -> " + matched);
+              } else {
+                realFailed.add(id + " (no input with data matched, tried " + candidates.size() + ")");
+                var first = candidates.isEmpty() ? null : candidates.get(0);
+                if (first != null) {
+                  StringBuilder sb = new StringBuilder();
+                  for (int i = 0; i < first.size(); i++) {
+                    var st = first.getItem(i);
+                    sb.append(st.isEmpty() ? "[empty]" : st.getItem().toString()).append(' ');
+                  }
+                  TConstruct.LOG.info("AUTOTEST:   {} first input: {} width {} height {}", id, sb, first.width(), first.height());
+                }
+                if (id.contains("overslime") || id.contains("tasty") || id.equals("tables/crafting_table_repair")) {
+                  var tk = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.parse("tconstruct:modifiable/durability"));
+                  TConstruct.LOG.info("AUTOTEST:   pickaxe in modifiable/durability {} ; matches with swapped order {}", pick.is(tk), first != null && first.size() == 2 && crafting.matches(net.minecraft.world.item.crafting.CraftingInput.of(2, 1, java.util.List.of(first.getItem(1), first.getItem(0))), level));
+                }
+                if (crafting instanceof net.minecraft.world.item.crafting.ShapedRecipe sr) {
+                  StringBuilder sb2 = new StringBuilder();
+                  for (var slot : sr.getIngredients()) {
+                    sb2.append(slot.map(i -> i.getClass().getSimpleName() + ":" + i.items().count()).orElse("-")).append(' ');
+                  }
+                  TConstruct.LOG.info("AUTOTEST:   {} slots {}", id, sb2);
+                }
+              }
+            } catch (RuntimeException e) {
+              realFailed.add(id + " (" + e + ")");
+            }
+          }
+          for (String m : new String[] {"bronze", "constantan", "invar", "electrum", "pewter", "nicrosil", "iron", "copper"}) {
+            TConstruct.LOG.info("AUTOTEST: material {} registered: {}", m, slimeknights.tconstruct.library.materials.MaterialRegistry.getMaterial(new slimeknights.tconstruct.library.materials.definition.MaterialId(slimeknights.tconstruct.TConstruct.getResource(m))) != slimeknights.tconstruct.library.materials.definition.IMaterial.UNKNOWN);
+          }
+          TConstruct.LOG.info("AUTOTEST: real item craft check ok {} failed {}", realOk.size(), realFailed.size());
+          for (String r : realOk) {
+            TConstruct.LOG.info("AUTOTEST: real item craft OK {}", r);
+          }
+          for (String r : realFailed) {
+            TConstruct.LOG.info("AUTOTEST: real item craft FAILED {}", r);
+          }
+        }
         TConstruct.LOG.info("AUTOTEST: craft check ok {} failed {}", craftOk, craftFailed.size());
         // fluid container ingredient: a venom bucket (1000) and a venom bottle (250) must match their own amount, not the other one
         try {
