@@ -37,10 +37,9 @@ public class SideInventoryContainer<TILE extends BlockEntity> extends BaseContai
       this.itemHandler = EmptyItemHandler.INSTANCE;
     } else if (tile instanceof slimeknights.tconstruct.smeltery.block.entity.controller.HeatingStructureBlockEntity structure) {
       this.itemHandler = structure.getMeltingInventory();
-    } else if (tile instanceof AbstractChestBlockEntity chest) {
-      this.itemHandler = chest.getItemHandler();
     } else {
-      this.itemHandler = EmptyItemHandler.INSTANCE;
+      // Tinkers' chests and vanilla style inventories next to a station
+      this.itemHandler = slimeknights.tconstruct.tables.menu.TabbedContainerMenu.sideItemHandler(tile, inventoryDirection);
     }
 
     // slot properties

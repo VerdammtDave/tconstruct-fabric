@@ -1232,13 +1232,57 @@ final class TestPlatform {
           p.getInventory().setItem(0, new ItemStack(Items.DIRT));
         }));
         at(30, mc -> mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
-        at(45, mc -> TConstruct.LOG.info("AUTOTEST: vanilla inventory click at {} -> carried {}", clickSlot(mc, -1), mc.player.containerMenu.getCarried()));
-        at(55, mc -> TConstruct.LOG.info("AUTOTEST: vanilla inventory put back at {} -> carried {}", clickSlot(mc, -1), mc.player.containerMenu.getCarried()));
-        at(65, mc -> mc.gui.setScreen(null));
+        at(40, mc -> clickSlot(mc, -1));
+        at(43, mc -> mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), 1));
+        at(45, mc -> mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), 0));
+        at(48, mc -> TConstruct.LOG.info("AUTOTEST: vanilla inventory click -> carried {}", mc.player.containerMenu.getCarried()));
+        at(52, mc -> clickSlot(mc, -1));
+        at(55, mc -> mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), 1));
+        at(57, mc -> mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), 0));
+        at(60, mc -> TConstruct.LOG.info("AUTOTEST: vanilla inventory put back -> carried {}", mc.player.containerMenu.getCarried()));
+        at(66, mc -> mc.gui.setScreen(null));
         at(75, mc -> stand(mc, 5.5, -0.5, SMELTERY_CONTROLLER.offset(0, 0, 3)));
         at(90, mc -> use(mc, SMELTERY_CONTROLLER));
-        at(110, mc -> TConstruct.LOG.info("AUTOTEST: smeltery screen hotbar click at {} -> carried {}", clickSlot(mc, -1), mc.player.containerMenu.getCarried()));
-        at(120, mc -> TConstruct.LOG.info("AUTOTEST: smeltery screen put back at {} -> carried {}", clickSlot(mc, -1), mc.player.containerMenu.getCarried()));
+        at(108, mc -> clickSlot(mc, -1));
+        at(111, mc -> mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), 1));
+        at(113, mc -> mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), 0));
+        at(116, mc -> TConstruct.LOG.info("AUTOTEST: smeltery screen hotbar click -> carried {}", mc.player.containerMenu.getCarried()));
+        at(120, mc -> clickSlot(mc, -1));
+        at(123, mc -> mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), 1));
+        at(125, mc -> mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), 0));
+        at(128, mc -> TConstruct.LOG.info("AUTOTEST: smeltery screen put back -> carried {}", mc.player.containerMenu.getCarried()));
+      }
+      case "sidechest" -> {
+        // crafting station with a filled vanilla chest next to it, and a part builder with a barrel: both have to show up as side inventory
+        BlockPos station = ORIGIN.offset(2, 1, -3);
+        BlockPos builder = ORIGIN.offset(-2, 1, -3);
+        at(10, mc -> server(mc, (srv, p) -> {
+          var lvl = p.level();
+          lvl.setBlockAndUpdate(station, slimeknights.tconstruct.tables.TinkerTables.craftingStation.get().defaultBlockState());
+          lvl.setBlockAndUpdate(station.east(), net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+          if (lvl.getBlockEntity(station.east()) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+            for (int i = 0; i < 27; i++) chest.setItem(i, new ItemStack(i % 3 == 0 ? Items.RAW_IRON : i % 3 == 1 ? Items.COBBLESTONE : Items.OAK_LOG, 1 + i));
+          }
+          lvl.setBlockAndUpdate(builder, slimeknights.tconstruct.tables.TinkerTables.partBuilder.get().defaultBlockState());
+          lvl.setBlockAndUpdate(builder.west(), net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState());
+          if (lvl.getBlockEntity(builder.west()) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity barrel) {
+            barrel.setItem(0, new ItemStack(Items.OAK_PLANKS, 32));
+            barrel.setItem(4, new ItemStack(Items.FLINT, 5));
+          }
+        }));
+        at(30, mc -> stand(mc, 2.5, -0.5, station));
+        at(50, mc -> use(mc, station));
+        at(70, mc -> { shot(mc, "sidechest"); sideCheck(mc, "chest"); });
+        at(80, mc -> {
+          // scroll the side inventory down, the slots have to follow
+          if (mc.gui.screen() instanceof slimeknights.mantle.client.screen.MultiModuleScreen<?> multi) {
+            multi.mouseScrolled(multi.cornerX - 40, multi.cornerY + 40, 0, -3);
+          }
+        });
+        at(90, mc -> { shot(mc, "sidechest_scrolled"); sideCheck(mc, "chest scrolled"); mc.gui.setScreen(null); });
+        at(100, mc -> stand(mc, -1.5, -0.5, builder));
+        at(115, mc -> use(mc, builder));
+        at(135, mc -> { shot(mc, "sidebarrel"); sideCheck(mc, "barrel"); mc.gui.setScreen(null); });
       }
       case "smeltclick" -> {
         // real mouse: take a raw ore out of the smeltery slot, hold it, put it into the inventory, then put it back into the smeltery
@@ -1260,13 +1304,14 @@ final class TestPlatform {
         for (int c = 0; c < names.length; c++) {
           final String stepName = names[c];
           final int target = targets[c];
-          at(74 + c * 12, mc -> {
-            String where = clickSlot(mc, target);
-            TConstruct.LOG.info("AUTOTEST: {} at {} -> carried {} inventory {}", stepName, where, mc.player.containerMenu.getCarried(),
-              mc.player.getInventory().getNonEquipmentItems().stream().filter(i -> !i.isEmpty()).toList());
-          });
+          final String[] where = new String[1];
+          at(74 + c * 12, mc -> where[0] = clickSlot(mc, target));
+          at(77 + c * 12, mc -> mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), 1));
+          at(79 + c * 12, mc -> mc.mouseHandler.onButton(mc.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(1, 0), 0));
+          at(83 + c * 12, mc -> TConstruct.LOG.info("AUTOTEST: {} at {} -> carried {} inventory {}", stepName, where[0], mc.player.containerMenu.getCarried(),
+              mc.player.getInventory().getNonEquipmentItems().stream().filter(i -> !i.isEmpty()).toList()));
         }
-        at(124, mc -> {
+        at(126, mc -> {
           // same take, but straight through the menu without the screen: tells apart a screen problem from a menu problem
           var slots = mc.player.containerMenu.slots;
           var iron = slots.stream().filter(s -> !(s.container instanceof net.minecraft.world.entity.player.Inventory) && s.getItem().is(Items.RAW_IRON)).findFirst().orElse(null);
@@ -1278,7 +1323,7 @@ final class TestPlatform {
             TConstruct.LOG.info("AUTOTEST: direct menu pickup: no raw iron slot on the client");
           }
         });
-        at(130, mc -> {
+        at(132, mc -> {
           TConstruct.LOG.info("AUTOTEST: after putting it back carried {}", mc.player.containerMenu.getCarried());
           server(mc, (srv, p) -> {
             if (p.level().getBlockEntity(SMELTERY_CONTROLLER) instanceof slimeknights.tconstruct.smeltery.block.entity.controller.HeatingStructureBlockEntity h) {
@@ -2009,10 +2054,20 @@ final class TestPlatform {
     if (x < 0) {
       return "slot " + slot.index + " not under any position";
     }
-    var event = new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(0, 0));
-    screen.mouseClicked(event, false);
-    screen.mouseReleased(event);
+    // moves the real cursor onto the slot, the caller presses and releases the left button (SDL button 1) in later ticks
+    var window = mc.getWindow();
+    org.lwjgl.sdl.SDLMouse.SDL_WarpMouseInWindow(window.handle(), (float) (x * window.getGuiScale()), (float) (y * window.getGuiScale()));
     return "slot " + slot.index + " (" + (int) x + "," + (int) y + ")";
+  }
+
+  /** Logs the slots of the open station screen: how many side inventory slots */
+  private static void sideCheck(Minecraft mc, String what) {
+    if (mc.gui.screen() instanceof slimeknights.mantle.client.screen.MultiModuleScreen<?> multi) {
+      long side = multi.getMenu().slots.stream().filter(s -> s instanceof slimeknights.neo.neoforge.items.SlotItemHandler h && h.getItemHandler() instanceof slimeknights.neo.neoforge.items.wrapper.InvWrapper).count();
+      TConstruct.LOG.info("AUTOTEST: side {} screen {} slots {} handler slots {}", what, multi.getClass().getSimpleName(), multi.getMenu().slots.size(), side);
+    } else {
+      TConstruct.LOG.info("AUTOTEST: side {} screen is {}", what, mc.gui.screen());
+    }
   }
 
   private static String hovered(Minecraft mc) {
