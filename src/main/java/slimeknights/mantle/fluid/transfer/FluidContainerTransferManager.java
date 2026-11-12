@@ -152,6 +152,37 @@ public class FluidContainerTransferManager extends SimpleJsonResourceReloadListe
     return getContainerItems().contains(stack.getItem());
   }
 
+  /** Fluid inside a filled container and the item left over after emptying it */
+  public record ContainedFluid(FluidStack fluid, ItemStack remainder) {}
+
+  /** Finds out which fluid a filled container item holds, through the transfers that empty it or the transfers that fill it. Null if it is not a known filled container */
+  @Nullable
+  public ContainedFluid getContainedFluid(ItemStack stack) {
+    if (!mayHaveTransfer(stack) && !getResultItems().contains(stack.getItem())) {
+      return null;
+    }
+    for (IFluidContainerTransfer transfer : transfers) {
+      if (transfer instanceof EmptyFluidContainerTransfer empty && empty.matches(stack, FluidStack.EMPTY)) {
+        return new ContainedFluid(empty.containedFluid(stack), empty.remainingItem(stack));
+      }
+      if (transfer instanceof FillFluidContainerTransfer fill && fill.isFilledContainer(stack)) {
+        return new ContainedFluid(fill.filledFluid(), fill.emptiedItem());
+      }
+    }
+    return null;
+  }
+
+  /** Items that filling transfers create */
+  private java.util.Set<Item> getResultItems() {
+    java.util.Set<Item> items = new java.util.HashSet<>();
+    for (IFluidContainerTransfer transfer : transfers) {
+      if (transfer instanceof FillFluidContainerTransfer fill) {
+        items.add(fill.resultItem());
+      }
+    }
+    return items;
+  }
+
   /** Gets the transfer for the given item and fluid, or null if its not a valid item and fluid */
   @Nullable
   public IFluidContainerTransfer getTransfer(ItemStack stack, FluidStack fluid) {

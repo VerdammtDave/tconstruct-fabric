@@ -61,6 +61,16 @@ public class EmptyFluidContainerTransfer implements IFluidContainerTransfer.With
     return fluid.get();
   }
 
+  /** Fluid that this transfer takes out of the item, for ingredients that match filled containers */
+  public FluidStack containedFluid(ItemStack stack) {
+    return getFluid(stack);
+  }
+
+  /** Item that is left after the fluid was taken out */
+  public ItemStack remainingItem(ItemStack stack) {
+    return result.copy();
+  }
+
   @Nullable
   @Override
   public TransferResult transfer(ItemStack stack, FluidStack fluid, IFluidHandler handler, TransferDirection direction) {

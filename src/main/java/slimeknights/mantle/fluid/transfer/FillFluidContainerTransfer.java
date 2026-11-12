@@ -50,6 +50,27 @@ public class FillFluidContainerTransfer implements IFluidContainerTransfer.WithD
     return input.test(stack) && this.fluid.test(fluid);
   }
 
+  /** Checks if the stack is the filled container this transfer creates, the container can be emptied again */
+  public boolean isFilledContainer(ItemStack stack) {
+    return ItemStack.isSameItem(this.result.get(), stack);
+  }
+
+  /** Fluid inside the filled container, the first fluid of the ingredient with its amount */
+  public FluidStack filledFluid() {
+    var fluids = this.fluid.getFluids();
+    return fluids.isEmpty() ? FluidStack.EMPTY : fluids.get(0);
+  }
+
+  /** Item the transfer creates */
+  public Item resultItem() {
+    return this.result.get().getItem();
+  }
+
+  /** Item that is left over when the container is emptied */
+  public ItemStack emptiedItem() {
+    return input.items().findFirst().map(holder -> new ItemStack(holder.value())).orElse(ItemStack.EMPTY);
+  }
+
   /** Gets the output filled with the given fluid */
   protected ItemStack getFilled(FluidStack drained) {
     return this.result.get().copy();

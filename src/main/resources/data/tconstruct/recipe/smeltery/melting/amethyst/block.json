@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/amethyst/block",
+  "ingredient": "minecraft:amethyst_block",
+  "result": {
+    "amount": 400,
+    "fluid": "tconstruct:molten_amethyst"
+  },
+  "temperature": 950,
+  "time": 130
+}
