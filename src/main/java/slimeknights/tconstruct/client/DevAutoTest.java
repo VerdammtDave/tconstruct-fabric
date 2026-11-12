@@ -14,6 +14,7 @@ import slimeknights.tconstruct.tools.TinkerTools;
  */
 final class DevAutoTest {
   private static int tick = 0;
+  private static Object lastBackupScreen;
   private static boolean opened = false;
   private static int inWorldTicks = 0;
 
@@ -251,6 +252,20 @@ final class DevAutoTest {
     tick++;
     if (tick % 200 == 0 && mc.level == null) {
       TConstruct.LOG.info("AUTOTEST: tick {} screen {}", tick, mc.gui.screen());
+    }
+    // snapshots ask before they convert a world of an older version: take a picture of that dialog and accept without backup (test world only)
+    if (mc.level == null && mc.gui.screen() instanceof net.minecraft.client.gui.screens.BackupConfirmScreen backupScreen && backupScreen != lastBackupScreen) {
+      lastBackupScreen = backupScreen;
+      TConstruct.LOG.info("AUTOTEST: backup confirm screen shown, taking a picture and accepting");
+      Screenshot.grab(mc, false);
+      try {
+        var field = net.minecraft.client.gui.screens.BackupConfirmScreen.class.getDeclaredField("onProceed");
+        field.setAccessible(true);
+        ((net.minecraft.client.gui.screens.BackupConfirmScreen.Listener) field.get(backupScreen)).proceed(false, false);
+      } catch (ReflectiveOperationException e) {
+        TConstruct.LOG.error("AUTOTEST: could not accept the backup dialog", e);
+      }
+      return;
     }
     if (!opened && mc.level == null && mc.gui.screen() != null && tick > 300) {
       opened = true;

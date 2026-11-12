@@ -39,6 +39,13 @@ loom {
 			// dev test: DevAutoTest opens the copied test world (saves/TestWelt), takes screenshots and quits
 			vmArg "-Dtconstruct.autotest=true"
 		}
+		// 26.4 snapshot: own run folder with a COPY of the test world, snapshots convert worlds so the 26.3 one in run/ stays untouched
+		snapClient {
+			client()
+			ideConfigGenerated false
+			runDir "run-264"
+			vmArg "-Dtconstruct.autotest=true"
+		}
 		// multiplayer test (tools/run_mp.sh): dedicated server in run-mp + two clients Alice/Bob in run-c1/run-c2
 		mpServer {
 			server()

@@ -25,16 +25,20 @@ public final class ClientRenderers {
 
   /** Registers the renderer for an entity type */
   public static <T extends Entity> void entity(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
-    Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+    // the registry refuses the same object twice, several types may share one (non capturing) lambda, so register a fresh wrapper
+    EntityRendererProvider<T> unique = context -> provider.create(context);
+    Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), unique);
   }
 
   /** Registers the renderer for a block entity type */
   public static <T extends BlockEntity, S extends BlockEntityRenderState> void blockEntity(BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
-    Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+    BlockEntityRendererProvider<T, S> unique = context -> provider.create(context);
+    Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), unique);
   }
 
   /** Registers the screen of a menu type, 26.4 keeps the screens in a client registry */
   public static <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void menu(MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> constructor) {
-    Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(type), constructor);
+    MenuScreens.ScreenConstructor<M, U> unique = (menu, inventory, title) -> constructor.create(menu, inventory, title);
+    Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(type), unique);
   }
 }

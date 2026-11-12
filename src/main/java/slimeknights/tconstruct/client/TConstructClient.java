@@ -108,6 +108,12 @@ public class TConstructClient implements ClientModInitializer {
     slimeknights.tconstruct.smeltery.client.render.TankItemFluidSpecialRenderer.register();
     slimeknights.tconstruct.smeltery.client.CopperCanFluidTint.register();
     slimeknights.tconstruct.world.WorldClientEvents.init();
+    // every particle type needs a client provider since 26.4
+    net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(slimeknights.tconstruct.shared.TinkerCommons.fluidParticle.get(), new slimeknights.tconstruct.shared.client.FluidParticle.Factory());
+    var particles = net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance();
+    particles.register(slimeknights.tconstruct.tools.TinkerTools.axeAttackParticle.get(), slimeknights.tconstruct.library.client.particle.AttackParticle.Factory::new);
+    particles.register(slimeknights.tconstruct.tools.TinkerTools.hammerAttackParticle.get(), slimeknights.tconstruct.library.client.particle.AttackParticle.Factory::new);
+    particles.register(slimeknights.tconstruct.tools.TinkerTools.bonkAttackParticle.get(), slimeknights.tconstruct.library.client.particle.AttackParticle.Factory::new);
     slimeknights.tconstruct.gadgets.GadgetClientEvents.init();
     slimeknights.mantle.client.book.BookRecipes.init();
     net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> slimeknights.tconstruct.library.client.recipe.ClientRecipeCache.clear());
