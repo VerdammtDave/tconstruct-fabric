@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "twilightforest"
+      ]
+    }
+  ],
+  "type": "tconstruct:part_builder_recycling",
+  "id": "tconstruct:tables/recycling/twilightforest/ironwood_boots",
+  "pattern": "tconstruct:venom_bottle",
+  "results": {
+    "tconstruct:ingot": {
+      "count": 4,
+      "tag": "c:ingots/ironwood"
+    }
+  },
+  "tool": {
+    "names": [
+      "twilightforest:ironwood_boots"
+    ],
+    "fabric:type": "mantle:item_name"
+  }
+}

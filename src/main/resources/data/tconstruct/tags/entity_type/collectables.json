@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "minecraft:item",
+      "required": false
+    },
+    {
+      "id": "tconstruct:indestructible_item",
+      "required": false
+    },
+    {
+      "id": "minecraft:experience_orb",
+      "required": false
+    },
+    {
+      "id": "#c:tridents",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:collectables/discardable",
+      "required": false
+    },
+    {
+      "id": "#c:collectables",
+      "required": false
+    }
+  ]
+}

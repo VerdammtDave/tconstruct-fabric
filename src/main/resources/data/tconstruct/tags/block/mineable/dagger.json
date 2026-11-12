@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:mineable/hoe",
+      "required": false
+    },
+    {
+      "id": "#c:mineable/sword",
+      "required": false
+    },
+    {
+      "id": "#c:glass_blocks",
+      "required": false
+    },
+    {
+      "id": "#c:glass_panes",
+      "required": false
+    },
+    {
+      "id": "minecraft:glowstone",
+      "required": false
+    },
+    {
+      "id": "minecraft:redstone_lamp",
+      "required": false
+    },
+    {
+      "id": "minecraft:sea_lantern",
+      "required": false
+    },
+    {
+      "id": "minecraft:beacon",
+      "required": false
+    }
+  ]
+}

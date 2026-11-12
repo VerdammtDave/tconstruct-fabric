@@ -1,0 +1,132 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:obsidian_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:nahuatl",
+      "required": false
+    },
+    {
+      "id": "tconstruct:nahuatl_slab",
+      "required": false
+    },
+    {
+      "id": "tconstruct:nahuatl_stairs",
+      "required": false
+    },
+    {
+      "id": "tconstruct:nahuatl_fence",
+      "required": false
+    },
+    {
+      "id": "tconstruct:queens_slime_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:manyullyn_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:hepatizon_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:soulsteel_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_dirt",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_earth_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_ichor_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_vanilla_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:enderbark_log",
+      "required": false
+    },
+    {
+      "id": "tconstruct:enderbark_wood",
+      "required": false
+    },
+    {
+      "id": "tconstruct:enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_enderbark_roots",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_drain",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_chute",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_proxy_tank",
+      "required": false
+    },
+    {
+      "id": "tconstruct:foundry_controller",
+      "required": false
+    },
+    {
+      "id": "tconstruct:obsidian_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:end_fluid_cannon",
+      "required": false
+    }
+  ]
+}

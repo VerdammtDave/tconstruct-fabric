@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ceramics"
+      ]
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:compat/ceramics/porcelain/bricks_2",
+  "ingredient": {
+    "names": [
+      "ceramics:porcelain_bricks_slab",
+      "ceramics:monochrome_bricks_slab",
+      "ceramics:marine_bricks_slab",
+      "ceramics:rainbow_bricks_slab",
+      "ceramics:porcelain_faucet",
+      "ceramics:porcelain_channel"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "result": {
+    "amount": 500,
+    "fluid": "tconstruct:molten_porcelain"
+  },
+  "temperature": 700,
+  "time": 76
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "minecraft:light",
+      "required": false
+    },
+    {
+      "id": "tconstruct:glow",
+      "required": false
+    }
+  ]
+}

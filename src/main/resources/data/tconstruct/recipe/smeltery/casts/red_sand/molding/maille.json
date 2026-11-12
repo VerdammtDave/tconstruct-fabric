@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/red_sand/molding/maille",
+  "material": "#tconstruct:casts/red_sand",
+  "pattern": {
+    "match": "tconstruct:maille",
+    "fabric:type": "tconstruct:material"
+  },
+  "result": "tconstruct:maille_red_sand_cast"
+}

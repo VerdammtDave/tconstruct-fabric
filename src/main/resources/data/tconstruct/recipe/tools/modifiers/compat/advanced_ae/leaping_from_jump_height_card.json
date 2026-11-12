@@ -1,0 +1,37 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "advanced_ae"
+      ]
+    }
+  ],
+  "type": "tconstruct:multilevel_incremental_modifier",
+  "allow_crystal": true,
+  "amount_per_item": 1,
+  "id": "tconstruct:tools/modifiers/compat/advanced_ae/leaping_from_jump_height_card",
+  "input": {
+    "names": [
+      "advanced_ae:jump_height_card"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "slots": {
+        "upgrades": 1
+      }
+    },
+    {
+      "level": 2,
+      "slots": {
+        "abilities": 1
+      }
+    }
+  ],
+  "needed_per_level": 2,
+  "result": "tconstruct:leaping",
+  "tools": "#tconstruct:modifiable/armor/leggings"
+}

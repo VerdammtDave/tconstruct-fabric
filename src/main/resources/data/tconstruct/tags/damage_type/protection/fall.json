@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:is_fall",
+      "required": false
+    },
+    {
+      "id": "minecraft:fly_into_wall",
+      "required": false
+    }
+  ]
+}

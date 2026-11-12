@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "twilightforest"
+      ]
+    }
+  ],
+  "type": "tconstruct:part_builder_recycling",
+  "id": "tconstruct:tables/recycling/twilightforest/ironwood_sword",
+  "pattern": "tconstruct:venom_bottle",
+  "results": {
+    "tconstruct:ingot": {
+      "count": 2,
+      "tag": "c:ingots/ironwood"
+    }
+  },
+  "tool": {
+    "names": [
+      "twilightforest:ironwood_sword",
+      "twilightforest:ironwood_hoe"
+    ],
+    "fabric:type": "mantle:item_name"
+  }
+}

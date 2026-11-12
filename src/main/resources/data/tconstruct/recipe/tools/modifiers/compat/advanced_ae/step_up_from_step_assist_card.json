@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "advanced_ae"
+      ]
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/compat/advanced_ae/step_up_from_step_assist_card",
+  "inputs": [
+    {
+      "names": [
+        "advanced_ae:step_assist_card"
+      ],
+      "fabric:type": "mantle:item_name"
+    }
+  ],
+  "level": {
+    "max": 2
+  },
+  "result": "tconstruct:step_up",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": "#tconstruct:modifiable/armor/leggings"
+}

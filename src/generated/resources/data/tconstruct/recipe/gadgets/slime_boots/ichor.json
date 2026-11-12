@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "tconstruct:ichor_slime_ball",
+    "B": "tconstruct:ichor_congealed_slime"
+  },
+  "pattern": [
+    "A A",
+    "B B"
+  ],
+  "result": {
+    "id": "tconstruct:ichor_slime_boots"
+  }
+}

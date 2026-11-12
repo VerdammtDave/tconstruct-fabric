@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:clear_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:soul_glass",
+      "required": false
+    },
+    {
+      "id": "#c:glass_blocks/cheap",
+      "required": false
+    },
+    {
+      "id": "#c:glass_blocks/colorless",
+      "required": false
+    },
+    {
+      "id": "#c:glass_blocks/tinted",
+      "required": false
+    },
+    {
+      "id": "#c:glass/stained",
+      "required": false
+    }
+  ]
+}

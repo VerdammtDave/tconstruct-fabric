@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ceramics"
+      ]
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:compat/ceramics/clay/block",
+  "ingredient": {
+    "names": [
+      "ceramics:dark_bricks",
+      "ceramics:dark_bricks_stairs",
+      "ceramics:dark_bricks_wall",
+      "ceramics:dragon_bricks",
+      "ceramics:dragon_bricks_stairs",
+      "ceramics:dragon_bricks_wall"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "result": {
+    "amount": 1000,
+    "fluid": "tconstruct:molten_clay"
+  },
+  "temperature": 450,
+  "time": 96
+}

@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/sand/molding/bow_grip",
+  "material": "#tconstruct:casts/sand",
+  "pattern": {
+    "match": "tconstruct:bow_grip",
+    "fabric:type": "tconstruct:material"
+  },
+  "result": "tconstruct:bow_grip_sand_cast"
+}

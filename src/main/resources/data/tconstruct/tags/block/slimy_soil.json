@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "#tconstruct:slimy_soil/earth",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:slimy_soil/sky",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:slimy_soil/ichor",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:slimy_soil/ender",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:slimy_soil/vanilla",
+      "required": false
+    }
+  ]
+}

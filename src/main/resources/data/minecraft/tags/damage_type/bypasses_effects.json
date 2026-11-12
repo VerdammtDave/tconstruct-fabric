@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:entangled",
+      "required": false
+    },
+    {
+      "id": "tconstruct:spiny",
+      "required": false
+    },
+    {
+      "id": "tconstruct:update_health",
+      "required": false
+    }
+  ]
+}

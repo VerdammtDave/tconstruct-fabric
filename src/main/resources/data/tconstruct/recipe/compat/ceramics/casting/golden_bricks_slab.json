@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ceramics"
+      ]
+    }
+  ],
+  "type": "tconstruct:casting_basin",
+  "cast": {
+    "names": [
+      "ceramics:porcelain_bricks_slab"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "cast_consumed": true,
+  "cooling_time": 13,
+  "fluid": {
+    "amount": 5,
+    "tag": "c:molten_gold"
+  },
+  "id": "tconstruct:compat/ceramics/casting/golden_bricks_slab",
+  "result": "ceramics:golden_bricks_slab"
+}

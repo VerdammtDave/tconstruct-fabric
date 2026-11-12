@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "tconstruct:ender_slime_ball",
+    "C": "tconstruct:ender_congealed_slime",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "SCS",
+    "B B",
+    " B "
+  ],
+  "result": {
+    "id": "tconstruct:ender_slimesling"
+  }
+}

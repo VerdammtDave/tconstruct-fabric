@@ -1,0 +1,44 @@
+{
+  "values": [
+    {
+      "id": "#c:storage_blocks/cobalt",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/steel",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/slimesteel",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/cinderslime",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/queens_slime",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/manyullyn",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/hepatizon",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/soulsteel",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/knightmetal",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/knightslime",
+      "required": false
+    }
+  ]
+}

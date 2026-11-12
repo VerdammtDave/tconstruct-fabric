@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:tables",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluids",
+      "required": false
+    }
+  ]
+}

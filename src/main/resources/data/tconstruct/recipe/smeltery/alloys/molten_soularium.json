@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "enderio"
+      ]
+    },
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/soularium"
+    },
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/gold"
+    }
+  ],
+  "type": "tconstruct:alloy",
+  "id": "tconstruct:smeltery/alloys/molten_soularium",
+  "inputs": [
+    {
+      "amount": 90,
+      "tag": "c:molten_gold"
+    },
+    {
+      "amount": 1000,
+      "fluid": "tconstruct:liquid_soul"
+    }
+  ],
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_soularium"
+  },
+  "temperature": 1000
+}

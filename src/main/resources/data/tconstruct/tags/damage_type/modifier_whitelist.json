@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "minecraft:mob_attack",
+      "required": false
+    },
+    {
+      "id": "minecraft:mob_attack_no_aggro",
+      "required": false
+    },
+    {
+      "id": "twilightforest:axing",
+      "required": false
+    },
+    {
+      "id": "twilightforest:slam",
+      "required": false
+    },
+    {
+      "id": "twilightforest:ant",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:enchantment_converting",
+  "id": "tconstruct:tools/modifiers/worktable/enchantment_converting/unenchant_tool",
+  "inputs": [
+    {
+      "amount_needed": 5,
+      "ingredient": "minecraft:dragon_breath"
+    }
+  ],
+  "match_book": false,
+  "name": "modifiers",
+  "return_unenchanted": true
+}

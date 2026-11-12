@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "minecraft:diamond_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_hoe",
+      "required": false
+    }
+  ]
+}

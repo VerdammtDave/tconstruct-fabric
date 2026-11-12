@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "twilightforest"
+      ]
+    }
+  ],
+  "type": "tconstruct:part_builder_recycling",
+  "id": "tconstruct:tables/recycling/twilightforest/naga_leggings",
+  "pattern": "tconstruct:venom_bottle",
+  "results": {
+    "tconstruct:scale": {
+      "count": 7,
+      "item": "twilightforest:naga_scale"
+    }
+  },
+  "tool": {
+    "names": [
+      "twilightforest:naga_leggings"
+    ],
+    "fabric:type": "mantle:item_name"
+  }
+}

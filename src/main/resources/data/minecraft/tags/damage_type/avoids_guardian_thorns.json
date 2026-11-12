@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:bleeding",
+      "required": false
+    },
+    {
+      "id": "tconstruct:shock",
+      "required": false
+    }
+  ]
+}

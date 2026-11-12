@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "headlight"
+      ]
+    }
+  ],
+  "type": "tconstruct:swappable_modifier",
+  "allow_crystal": false,
+  "id": "tconstruct:tools/modifiers/compat/headlight_5",
+  "inputs": [
+    {
+      "ingredient": "minecraft:leather"
+    },
+    {
+      "ingredient": "#minecraft:candles"
+    },
+    {
+      "ingredient": "minecraft:leather"
+    }
+  ],
+  "result": {
+    "name": "tconstruct:headlight",
+    "value": "5"
+  },
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": "#tconstruct:modifiable/armor/helmets",
+  "variant_formatter": "tconstruct:parameter"
+}

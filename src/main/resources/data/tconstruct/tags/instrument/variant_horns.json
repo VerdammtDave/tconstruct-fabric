@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "minecraft:ponder_goat_horn",
+      "required": false
+    },
+    {
+      "id": "minecraft:sing_goat_horn",
+      "required": false
+    },
+    {
+      "id": "minecraft:seek_goat_horn",
+      "required": false
+    },
+    {
+      "id": "minecraft:feel_goat_horn",
+      "required": false
+    },
+    {
+      "id": "minecraft:admire_goat_horn",
+      "required": false
+    },
+    {
+      "id": "minecraft:call_goat_horn",
+      "required": false
+    },
+    {
+      "id": "minecraft:yearn_goat_horn",
+      "required": false
+    },
+    {
+      "id": "minecraft:dream_goat_horn",
+      "required": false
+    }
+  ]
+}

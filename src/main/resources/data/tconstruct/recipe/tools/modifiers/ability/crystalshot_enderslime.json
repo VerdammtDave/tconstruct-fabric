@@ -1,0 +1,24 @@
+{
+  "type": "tconstruct:swappable_modifier",
+  "allow_crystal": false,
+  "id": "tconstruct:tools/modifiers/ability/crystalshot_enderslime",
+  "inputs": [
+    {
+      "ingredient": "minecraft:blaze_rod"
+    },
+    {
+      "ingredient": "#c:ingots/manyullyn"
+    },
+    {
+      "ingredient": "#c:ingots/manyullyn"
+    }
+  ],
+  "result": {
+    "name": "tconstruct:crystalshot",
+    "value": "enderslime"
+  },
+  "slots": {
+    "abilities": 1
+  },
+  "tools": "#tconstruct:modifiable/ranged/bows"
+}

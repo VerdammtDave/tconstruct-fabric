@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/red_sand/molding/chestplate_plating",
+  "material": "#tconstruct:casts/red_sand",
+  "pattern": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "tconstruct:chestplate_plating_dummy",
+      {
+        "match": "tconstruct:chestplate_plating",
+        "fabric:type": "tconstruct:material"
+      }
+    ]
+  },
+  "result": "tconstruct:chestplate_plating_red_sand_cast"
+}

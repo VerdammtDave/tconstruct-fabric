@@ -1,0 +1,36 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ceramics"
+      ]
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:compat/ceramics/clay/bricks_3",
+  "ingredient": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#ceramics:terracotta_cisterns",
+      {
+        "names": [
+          "ceramics:empty_clay_bucket"
+        ],
+        "fabric:type": "mantle:item_name"
+      },
+      {
+        "names": [
+          "ceramics:cracked_empty_clay_bucket"
+        ],
+        "fabric:type": "mantle:item_name"
+      }
+    ]
+  },
+  "result": {
+    "amount": 750,
+    "fluid": "tconstruct:molten_clay"
+  },
+  "temperature": 450,
+  "time": 80
+}

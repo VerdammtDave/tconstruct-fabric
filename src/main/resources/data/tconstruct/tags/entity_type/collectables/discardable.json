@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "minecraft:arrow",
+      "required": false
+    },
+    {
+      "id": "minecraft:spectral_arrow",
+      "required": false
+    },
+    {
+      "id": "tconstruct:arrow",
+      "required": false
+    },
+    {
+      "id": "#c:collectables/discardable",
+      "required": false
+    }
+  ]
+}

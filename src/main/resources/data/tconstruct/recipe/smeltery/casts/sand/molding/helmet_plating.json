@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/sand/molding/helmet_plating",
+  "material": "#tconstruct:casts/sand",
+  "pattern": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "tconstruct:helmet_plating_dummy",
+      {
+        "match": "tconstruct:helmet_plating",
+        "fabric:type": "tconstruct:material"
+      }
+    ]
+  },
+  "result": "tconstruct:helmet_plating_sand_cast"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:casting_basin",
+  "cast": {
+    "tag": "minecraft:convertable_to_mud",
+    "fabric:type": "tconstruct:block_tag"
+  },
+  "cast_consumed": true,
+  "cooling_time": 47,
+  "fluid": {
+    "amount": 250,
+    "fluid": "minecraft:water"
+  },
+  "id": "tconstruct:smeltery/casting/water/mud",
+  "result": "minecraft:mud"
+}

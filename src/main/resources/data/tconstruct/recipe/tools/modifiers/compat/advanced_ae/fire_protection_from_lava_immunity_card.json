@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "advanced_ae"
+      ]
+    }
+  ],
+  "type": "tconstruct:incremental_modifier",
+  "allow_crystal": true,
+  "amount_per_item": 1,
+  "id": "tconstruct:tools/modifiers/compat/advanced_ae/fire_protection_from_lava_immunity_card",
+  "input": {
+    "names": [
+      "advanced_ae:lava_immunity_card"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "needed_per_level": 2,
+  "result": "tconstruct:fire_protection",
+  "slots": {
+    "defense": 1
+  },
+  "tools": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:modifiable/armor",
+      "#tconstruct:modifiable/held"
+    ]
+  }
+}

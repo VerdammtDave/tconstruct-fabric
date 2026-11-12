@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "minecraft:netherite_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_hoe",
+      "required": false
+    }
+  ]
+}

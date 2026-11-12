@@ -1,0 +1,26 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "id": "tconstruct:tools/modifiers/ability/bonking",
+  "inputs": [
+    {
+      "ingredient": "minecraft:weeping_vines"
+    },
+    {
+      "ingredient": "minecraft:weeping_vines"
+    }
+  ],
+  "level": 1,
+  "result": "tconstruct:bonking",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "fabric:type": "fabric:all",
+    "ingredients": [
+      "#tconstruct:modifiable/durability",
+      "#tconstruct:modifiable/interactable/charge"
+    ]
+  }
+}

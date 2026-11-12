@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "advanced_ae"
+      ]
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/compat/advanced_ae/depth_strider_from_swim_speed_card",
+  "inputs": [
+    {
+      "names": [
+        "advanced_ae:swim_speed_card"
+      ],
+      "fabric:type": "mantle:item_name"
+    }
+  ],
+  "level": {
+    "max": 3
+  },
+  "result": "tconstruct:depth_strider",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": "#tconstruct:modifiable/armor/boots"
+}

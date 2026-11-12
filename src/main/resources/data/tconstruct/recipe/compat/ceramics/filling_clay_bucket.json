@@ -1,0 +1,14 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ceramics"
+      ]
+    }
+  ],
+  "type": "tconstruct:table_filling",
+  "container": "minecraft:air",
+  "fluid_amount": 1000,
+  "id": "tconstruct:compat/ceramics/filling_clay_bucket"
+}

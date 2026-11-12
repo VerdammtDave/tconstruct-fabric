@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:damagable_melting",
+  "id": "tconstruct:smeltery/melting/metal/steel/mekanism_shield",
+  "ingredient": {
+    "names": [
+      "mekanism:steel_shield"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "result": {
+    "amount": 540,
+    "tag": "c:molten_steel",
+    "unit_size": 10
+  },
+  "temperature": 950,
+  "time": 159
+}

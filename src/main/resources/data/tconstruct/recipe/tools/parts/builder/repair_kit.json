@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:part_builder",
+  "cost": 2,
+  "id": "tconstruct:tools/parts/builder/repair_kit",
+  "pattern": "tconstruct:repair_kit",
+  "pattern_item": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:patterns/default"
+    ]
+  },
+  "result": {
+    "item": "tconstruct:repair_kit"
+  }
+}

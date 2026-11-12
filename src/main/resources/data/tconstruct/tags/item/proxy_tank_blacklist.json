@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "minecraft:bucket",
+      "required": false
+    },
+    {
+      "id": "minecraft:glass_bottle",
+      "required": false
+    },
+    {
+      "id": "minecraft:bowl",
+      "required": false
+    },
+    {
+      "id": "tconstruct:copper_can",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:modifiable/ammo",
+      "required": false
+    }
+  ]
+}

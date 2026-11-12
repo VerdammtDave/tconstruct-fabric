@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/sand/molding/tool_handle",
+  "material": "#tconstruct:casts/sand",
+  "pattern": {
+    "match": "tconstruct:tool_handle",
+    "fabric:type": "tconstruct:material"
+  },
+  "result": "tconstruct:tool_handle_sand_cast"
+}

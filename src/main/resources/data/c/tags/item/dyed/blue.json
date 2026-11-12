@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:blue_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blue_clear_stained_glass_pane",
+      "required": false
+    }
+  ]
+}

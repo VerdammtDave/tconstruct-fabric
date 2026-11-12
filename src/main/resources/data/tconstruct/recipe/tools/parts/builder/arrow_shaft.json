@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:part_builder",
+  "allow_uncraftable": true,
+  "cost": 1,
+  "id": "tconstruct:tools/parts/builder/arrow_shaft",
+  "pattern": "tconstruct:arrow_shaft",
+  "pattern_item": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:patterns/default"
+    ]
+  },
+  "result": {
+    "item": "tconstruct:arrow_shaft"
+  }
+}

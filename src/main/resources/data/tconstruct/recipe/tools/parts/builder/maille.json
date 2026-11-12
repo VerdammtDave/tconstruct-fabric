@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:part_builder",
+  "cost": 2,
+  "id": "tconstruct:tools/parts/builder/maille",
+  "pattern": "tconstruct:maille",
+  "pattern_item": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:patterns/default"
+    ]
+  },
+  "result": {
+    "item": "tconstruct:maille"
+  }
+}

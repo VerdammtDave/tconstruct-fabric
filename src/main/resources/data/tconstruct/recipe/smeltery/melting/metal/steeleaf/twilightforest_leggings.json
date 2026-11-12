@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:damagable_melting",
+  "id": "tconstruct:smeltery/melting/metal/steeleaf/twilightforest_leggings",
+  "ingredient": {
+    "names": [
+      "twilightforest:steeleaf_leggings"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "result": {
+    "amount": 630,
+    "fluid": "tconstruct:molten_steeleaf",
+    "unit_size": 10
+  },
+  "temperature": 934,
+  "time": 170
+}

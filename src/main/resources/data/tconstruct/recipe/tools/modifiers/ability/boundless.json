@@ -1,0 +1,24 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/ability/boundless",
+  "inputs": [
+    {
+      "amount_needed": 4,
+      "ingredient": "tconstruct:obsidian_pane"
+    },
+    {
+      "ingredient": "minecraft:writable_book"
+    },
+    {
+      "amount_needed": 4,
+      "ingredient": "tconstruct:obsidian_pane"
+    }
+  ],
+  "level": 1,
+  "result": "tconstruct:boundless",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": "#tconstruct:modifiable/shields"
+}

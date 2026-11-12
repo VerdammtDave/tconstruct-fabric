@@ -1,0 +1,48 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "enderio"
+      ]
+    },
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/energetic_alloy"
+    },
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/conductive_alloy"
+    },
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/gold"
+    },
+    {
+      "condition": "mantle:tag_filled",
+      "registry": "minecraft:fluid",
+      "tag": "c:redstone"
+    }
+  ],
+  "type": "tconstruct:alloy",
+  "id": "tconstruct:smeltery/alloys/molten_energetic_alloy",
+  "inputs": [
+    {
+      "amount": 90,
+      "tag": "c:molten_conductive_alloy"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_gold"
+    },
+    {
+      "amount": 100,
+      "tag": "c:redstone"
+    }
+  ],
+  "result": {
+    "amount": 180,
+    "tag": "c:molten_energetic_alloy"
+  },
+  "temperature": 950
+}

@@ -1,0 +1,34 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/ability/wetting",
+  "inputs": [
+    {
+      "ingredient": "#c:dusts/redstone"
+    },
+    {
+      "match": "#tconstruct:tanks",
+      "fabric:type": "tconstruct:no_container"
+    },
+    {
+      "ingredient": "#c:dusts/redstone"
+    },
+    {
+      "ingredient": "#c:ingots/copper"
+    },
+    {
+      "ingredient": "#c:ingots/copper"
+    }
+  ],
+  "result": "tconstruct:wetting",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:modifiable/armor/leggings",
+      "#tconstruct:modifiable/shields"
+    ]
+  }
+}

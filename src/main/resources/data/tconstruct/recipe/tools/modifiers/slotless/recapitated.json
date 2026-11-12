@@ -1,0 +1,25 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/slotless/recapitated",
+  "inputs": [
+    {
+      "fabric:type": "fabric:difference",
+      "base": {
+        "fabric:type": "fabric:any",
+        "ingredients": [
+          "#minecraft:skulls",
+          "#c:heads"
+        ]
+      },
+      "subtracted": "minecraft:dragon_head"
+    }
+  ],
+  "level": 1,
+  "result": "tconstruct:recapitated",
+  "tools": {
+    "fabric:type": "fabric:difference",
+    "base": "#tconstruct:modifiable/bonus_slots",
+    "subtracted": "#tconstruct:modifiable/skulls"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "minecraft:netherite_leggings",
+      "required": false
+    },
+    {
+      "id": "#c:tools/paxels/netherite",
+      "required": false
+    }
+  ]
+}

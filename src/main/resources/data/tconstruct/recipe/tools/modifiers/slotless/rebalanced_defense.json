@@ -1,0 +1,33 @@
+{
+  "type": "tconstruct:swappable_modifier",
+  "allow_crystal": false,
+  "id": "tconstruct:tools/modifiers/slotless/rebalanced_defense",
+  "inputs": [
+    {
+      "ingredient": "#c:nuggets/cobalt"
+    },
+    {
+      "ingredient": "minecraft:end_crystal"
+    },
+    {
+      "ingredient": "#c:nuggets/cobalt"
+    }
+  ],
+  "result": {
+    "name": "tconstruct:rebalanced",
+    "value": "defense"
+  },
+  "tools": {
+    "fabric:type": "fabric:all",
+    "ingredients": [
+      {
+        "fabric:type": "fabric:any",
+        "ingredients": [
+          "#tconstruct:modifiable/armor",
+          "#tconstruct:modifiable/held"
+        ]
+      },
+      "#tconstruct:modifiable/bonus_slots"
+    ]
+  }
+}

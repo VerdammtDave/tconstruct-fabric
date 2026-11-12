@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "minecraft:lava",
+      "required": false
+    },
+    {
+      "id": "tconstruct:powdered_snow",
+      "required": false
+    },
+    {
+      "id": "tconstruct:molten_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:molten_obsidian",
+      "required": false
+    }
+  ]
+}

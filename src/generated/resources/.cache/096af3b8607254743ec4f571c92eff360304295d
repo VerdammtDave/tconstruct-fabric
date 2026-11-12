@@ -1,0 +1,17 @@
+// 26.3	-999999999-01-01T00:00:00	Tinkers' Construct (Fabric Port)/Tinkers' Construct Gadget Recipes
+ef36978ffbe296f6bfbe16a4677e4ceae514acbf data/tconstruct/advancement/recipes/combat/gadgets/slime_boots/earth.json
+056d2dc43081e53fc5f4ed620856981331fbaf98 data/tconstruct/advancement/recipes/combat/gadgets/slime_boots/ender.json
+bbfac794c882ef64809020846829a54f977f522d data/tconstruct/advancement/recipes/combat/gadgets/slime_boots/ichor.json
+6c48fdec8315f883ea532122db7be72261a47416 data/tconstruct/advancement/recipes/combat/gadgets/slime_boots/sky.json
+f1e6e9aa2fac0ff386337991412016379702cb1b data/tconstruct/advancement/recipes/tools/gadgets/slimesling/earth.json
+11080c92efa63d3e3b2204c92d449fdc19b0763a data/tconstruct/advancement/recipes/tools/gadgets/slimesling/ender.json
+3d2f4d180bd05358a5247e035b9e677537b425f1 data/tconstruct/advancement/recipes/tools/gadgets/slimesling/ichor.json
+d335b0093c0594c64d5c9097e96549ebef0b748a data/tconstruct/advancement/recipes/tools/gadgets/slimesling/sky.json
+e57b8ea850e627a6c675ed5a92cd7d3903123e8f data/tconstruct/recipe/gadgets/slime_boots/earth.json
+29a81294a5db04f37facdc66e4b92ffa8218c82e data/tconstruct/recipe/gadgets/slime_boots/ender.json
+680ed2e025648926c2956e9ea3d9b5f0d1ad2779 data/tconstruct/recipe/gadgets/slime_boots/ichor.json
+4f557f744bda7a40cf99de22174ab713654d4929 data/tconstruct/recipe/gadgets/slime_boots/sky.json
+dc9b1ce3b2c8e56f2864aa93b2be24f7c228d066 data/tconstruct/recipe/gadgets/slimesling/earth.json
+0679c39ed2c9ec7b846292e9d426726e5210e05b data/tconstruct/recipe/gadgets/slimesling/ender.json
+2aa46babcf038dd505a1e8ea0181ab55c9ff2565 data/tconstruct/recipe/gadgets/slimesling/ichor.json
+41ff6a114fb906d0c35da28a94f7a2f971639c15 data/tconstruct/recipe/gadgets/slimesling/sky.json

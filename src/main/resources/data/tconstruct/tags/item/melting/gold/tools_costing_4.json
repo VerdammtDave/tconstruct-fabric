@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "minecraft:golden_boots",
+      "required": false
+    },
+    {
+      "id": "twilightforest:gold_minotaur_axe",
+      "required": false
+    }
+  ]
+}

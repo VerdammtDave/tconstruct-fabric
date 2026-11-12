@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "#tconstruct:slimy_vines",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:slimy_saplings",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:congealed_slime",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:enderbark/roots",
+      "required": false
+    },
+    {
+      "id": "minecraft:snow",
+      "required": false
+    }
+  ]
+}

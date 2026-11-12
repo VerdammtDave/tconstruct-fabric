@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/red_sand/molding/small_blade",
+  "material": "#tconstruct:casts/red_sand",
+  "pattern": {
+    "match": "tconstruct:small_blade",
+    "fabric:type": "tconstruct:material"
+  },
+  "result": "tconstruct:small_blade_red_sand_cast"
+}

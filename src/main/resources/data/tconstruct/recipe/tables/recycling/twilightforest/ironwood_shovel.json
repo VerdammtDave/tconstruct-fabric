@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "twilightforest"
+      ]
+    }
+  ],
+  "type": "tconstruct:part_builder_recycling",
+  "id": "tconstruct:tables/recycling/twilightforest/ironwood_shovel",
+  "pattern": "tconstruct:venom_bottle",
+  "results": {
+    "tconstruct:ingot": {
+      "count": 1,
+      "tag": "c:ingots/ironwood"
+    }
+  },
+  "tool": {
+    "names": [
+      "twilightforest:ironwood_shovel"
+    ],
+    "fabric:type": "mantle:item_name"
+  }
+}

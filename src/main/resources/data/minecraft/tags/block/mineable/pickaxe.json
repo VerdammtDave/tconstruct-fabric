@@ -1,0 +1,672 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:clear_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:clear_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:clear_tinted_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:soul_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:soul_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:white_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:orange_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:magenta_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:light_blue_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:yellow_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:lime_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:pink_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:gray_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:light_gray_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cyan_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:purple_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blue_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:brown_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:green_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:red_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:black_clear_stained_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:white_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:orange_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:magenta_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:light_blue_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:yellow_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:lime_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:pink_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:gray_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:light_gray_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cyan_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:purple_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blue_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:brown_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:green_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:red_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:black_clear_stained_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:obsidian_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:iron_platform",
+      "required": false
+    },
+    {
+      "id": "tconstruct:gold_bars",
+      "required": false
+    },
+    {
+      "id": "tconstruct:gold_platform",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cobalt_platform",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:copper_platforms",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cobalt_ore",
+      "required": false
+    },
+    {
+      "id": "tconstruct:raw_cobalt_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:steel_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cobalt_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:slimesteel_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cinderslime_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:amethyst_bronze_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:rose_gold_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:pig_iron_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fake_storage_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:queens_slime_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:manyullyn_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:hepatizon_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:soulsteel_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:knightmetal_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:knightslime_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_slime_crystal_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:budding_earth_slime_crystal",
+      "required": false
+    },
+    {
+      "id": "tconstruct:small_earth_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:medium_earth_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:large_earth_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:earth_slime_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_crystal_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:budding_sky_slime_crystal",
+      "required": false
+    },
+    {
+      "id": "tconstruct:small_sky_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:medium_sky_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:large_sky_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_slime_crystal_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:budding_ichor_slime_crystal",
+      "required": false
+    },
+    {
+      "id": "tconstruct:small_ichor_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:medium_ichor_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:large_ichor_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_slime_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_crystal_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:budding_ender_slime_crystal",
+      "required": false
+    },
+    {
+      "id": "tconstruct:small_ender_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:medium_ender_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:large_ender_slime_crystal_bud",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_crystal_cluster",
+      "required": false
+    },
+    {
+      "id": "tconstruct:steel_cluster",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cobalt_cluster",
+      "required": false
+    },
+    {
+      "id": "tconstruct:knightmetal_cluster",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_stone",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_stone_slab",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_stone_stairs",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_paver",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_paver_slab",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_paver_stairs",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_cobble",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_cobble_slab",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_cobble_stairs",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_cobble_wall",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_bricks",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_bricks_slab",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_bricks_stairs",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_bricks_wall",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_cracked_bricks",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_fancy_bricks",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_triangle_bricks",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_ladder",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_lamp",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_soul_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_tinted_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_soul_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_bricks",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_bricks_slab",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_bricks_stairs",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_bricks_fence",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_road",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_road_slab",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_road_stairs",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_stone",
+      "required": false
+    },
+    {
+      "id": "tconstruct:polished_scorched_stone",
+      "required": false
+    },
+    {
+      "id": "tconstruct:chiseled_scorched_bricks",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_ladder",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_lamp",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_soul_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_tinted_glass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_soul_glass_pane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_fuel_tank",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_fuel_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_ingot_tank",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_ingot_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_fuel_tank",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_fuel_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_ingot_tank",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_ingot_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_lantern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_faucet",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_channel",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_basin",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_table",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_casting_tank",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_lantern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_faucet",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_channel",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_basin",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_table",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_heater",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_melter",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_alloyer",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_drain",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_chute",
+      "required": false
+    },
+    {
+      "id": "tconstruct:smeltery_controller",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_fluid_cannon",
+      "required": false
+    },
+    {
+      "id": "tconstruct:copper_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:seared_duct",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_duct",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_fluid_cannon",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_drain",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_chute",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_proxy_tank",
+      "required": false
+    },
+    {
+      "id": "tconstruct:foundry_controller",
+      "required": false
+    },
+    {
+      "id": "tconstruct:obsidian_gauge",
+      "required": false
+    },
+    {
+      "id": "tconstruct:end_fluid_cannon",
+      "required": false
+    },
+    {
+      "id": "tconstruct:modifier_worktable",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cast_chest",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tinkers_anvil",
+      "required": false
+    },
+    {
+      "id": "tconstruct:scorched_anvil",
+      "required": false
+    }
+  ]
+}

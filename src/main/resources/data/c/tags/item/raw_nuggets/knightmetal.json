@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:knightmetal_shard",
+      "required": false
+    },
+    {
+      "id": "twilightforest:armor_shard",
+      "required": false
+    }
+  ]
+}

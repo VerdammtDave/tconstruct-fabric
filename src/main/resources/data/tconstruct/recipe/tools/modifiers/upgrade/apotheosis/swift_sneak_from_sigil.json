@@ -1,0 +1,37 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "apotheosis"
+      ]
+    },
+    {
+      "condition": "tconstruct:config",
+      "prop": "apotheosis_post_cap_recipes"
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "id": "tconstruct:tools/modifiers/upgrade/apotheosis/swift_sneak_from_sigil",
+  "inputs": [
+    {
+      "names": [
+        "apotheosis:sigil_of_enhancement"
+      ],
+      "fabric:type": "mantle:item_name"
+    },
+    {
+      "ingredient": "minecraft:sculk_sensor"
+    }
+  ],
+  "level": {
+    "max": 15,
+    "min": 6
+  },
+  "result": "tconstruct:swift_sneak",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": "#tconstruct:modifiable/armor/leggings"
+}

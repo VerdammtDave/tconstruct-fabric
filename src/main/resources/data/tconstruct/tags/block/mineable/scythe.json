@@ -1,0 +1,45 @@
+{
+  "remove": [
+    "minecraft:pumpkin",
+    "minecraft:carved_pumpkin",
+    "minecraft:melon"
+  ],
+  "values": [
+    {
+      "id": "minecraft:kelp",
+      "required": false
+    },
+    {
+      "id": "minecraft:kelp_plant",
+      "required": false
+    },
+    {
+      "id": "minecraft:nether_wart",
+      "required": false
+    },
+    {
+      "id": "minecraft:small_dripleaf",
+      "required": false
+    },
+    {
+      "id": "minecraft:sugar_cane",
+      "required": false
+    },
+    {
+      "id": "#minecraft:mineable/hoe",
+      "required": false
+    },
+    {
+      "id": "#c:mineable/shears",
+      "required": false
+    },
+    {
+      "id": "#c:mineable/sword",
+      "required": false
+    },
+    {
+      "id": "#minecraft:crops",
+      "required": false
+    }
+  ]
+}

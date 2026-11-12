@@ -1,0 +1,24 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/red_sand/molding/ingots",
+  "material": "#tconstruct:casts/red_sand",
+  "pattern": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      {
+        "fabric:type": "fabric:difference",
+        "base": "#c:ingots",
+        "subtracted": "tconstruct:fake_ingot"
+      },
+      {
+        "match": "tconstruct:fake_ingot",
+        "fabric:type": "tconstruct:material"
+      },
+      [
+        "minecraft:brick",
+        "minecraft:nether_brick"
+      ]
+    ]
+  },
+  "result": "tconstruct:ingot_red_sand_cast"
+}

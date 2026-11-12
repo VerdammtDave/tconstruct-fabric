@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["tools_complement"]
+    }
+  ],
+  "type": "tconstruct:damagable_melting",
+  "byproducts": [
+    {
+      "amount": 1100,
+      "fluid": "tconstruct:molten_diamond",
+      "unit_size": 25
+    }
+  ],
+  "id": "tconstruct:smeltery/melting/metal/netherite/excavator",
+  "ingredient": {
+    "names": [
+      "tools_complement:netherite_excavator"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_netherite",
+    "unit_size": 10
+  },
+  "temperature": 1250,
+  "time": 74
+}

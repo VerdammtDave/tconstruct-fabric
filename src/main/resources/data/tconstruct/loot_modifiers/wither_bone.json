@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:wither_bone",
+  "conditions": [
+    {
+      "condition": "tconstruct:config",
+      "prop": "wither_bone_drop"
+    }
+  ]
+}

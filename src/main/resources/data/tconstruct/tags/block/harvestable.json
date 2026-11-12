@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "minecraft:pumpkin",
+      "required": false
+    },
+    {
+      "id": "minecraft:beehive",
+      "required": false
+    },
+    {
+      "id": "minecraft:bee_nest",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:harvestable/crops",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:harvestable/interact",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:harvestable/stackable",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "minecraft:golden_leggings",
+      "required": false
+    },
+    {
+      "id": "#c:tools/paxels/gold",
+      "required": false
+    }
+  ]
+}

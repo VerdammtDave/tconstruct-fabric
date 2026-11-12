@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "minecraft:cramming",
+      "required": false
+    },
+    {
+      "id": "minecraft:sting",
+      "required": false
+    },
+    {
+      "id": "minecraft:thorns",
+      "required": false
+    },
+    {
+      "id": "twilightforest:thorns",
+      "required": false
+    }
+  ]
+}

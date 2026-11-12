@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/ability/sliver",
+  "inputs": [
+    {
+      "ingredient": "tconstruct:silky_cloth"
+    },
+    {
+      "ingredient": "tconstruct:silky_cloth"
+    }
+  ],
+  "result": "tconstruct:sliver",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": "#tconstruct:modifiable/staffs"
+}

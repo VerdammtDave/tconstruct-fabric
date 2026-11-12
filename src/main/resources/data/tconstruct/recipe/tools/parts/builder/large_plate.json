@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:part_builder",
+  "cost": 4,
+  "id": "tconstruct:tools/parts/builder/large_plate",
+  "pattern": "tconstruct:large_plate",
+  "pattern_item": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:patterns/default"
+    ]
+  },
+  "result": {
+    "item": "tconstruct:large_plate"
+  }
+}

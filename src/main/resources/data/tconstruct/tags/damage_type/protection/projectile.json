@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:is_projectile",
+      "required": false
+    },
+    {
+      "id": "minecraft:falling_anvil",
+      "required": false
+    },
+    {
+      "id": "minecraft:falling_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:falling_stalactite",
+      "required": false
+    },
+    {
+      "id": "twilightforest:falling_ice",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/red_sand/molding/repair_kit",
+  "material": "#tconstruct:casts/red_sand",
+  "pattern": {
+    "match": "tconstruct:repair_kit",
+    "fabric:type": "tconstruct:material"
+  },
+  "result": "tconstruct:repair_kit_red_sand_cast"
+}

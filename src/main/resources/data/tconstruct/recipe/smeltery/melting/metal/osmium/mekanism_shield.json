@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:damagable_melting",
+  "id": "tconstruct:smeltery/melting/metal/osmium/mekanism_shield",
+  "ingredient": {
+    "names": [
+      "mekanism:osmium_shield"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "result": {
+    "amount": 540,
+    "tag": "c:molten_osmium",
+    "unit_size": 10
+  },
+  "temperature": 975,
+  "time": 161
+}

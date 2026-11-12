@@ -1,0 +1,46 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "apotheosis"
+      ]
+    },
+    {
+      "condition": "tconstruct:config",
+      "prop": "apotheosis_post_cap_recipes"
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "id": "tconstruct:tools/modifiers/upgrade/apotheosis/knockback_from_sigil",
+  "inputs": [
+    {
+      "names": [
+        "apotheosis:sigil_of_enhancement"
+      ],
+      "fabric:type": "mantle:item_name"
+    },
+    {
+      "ingredient": "minecraft:piston"
+    },
+    {
+      "ingredient": "minecraft:slime_block"
+    }
+  ],
+  "level": {
+    "max": 15,
+    "min": 4
+  },
+  "result": "tconstruct:knockback",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:modifiable/melee",
+      "#tconstruct:modifiable/armor/chestplate"
+    ]
+  }
+}

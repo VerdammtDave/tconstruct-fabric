@@ -1,0 +1,22 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/ability/spilling",
+  "inputs": [
+    {
+      "match": "#tconstruct:tanks",
+      "fabric:type": "tconstruct:no_container"
+    },
+    {
+      "ingredient": "#c:ingots/copper"
+    },
+    {
+      "ingredient": "#c:ingots/copper"
+    }
+  ],
+  "result": "tconstruct:spilling",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": "#tconstruct:modifiable/melee"
+}

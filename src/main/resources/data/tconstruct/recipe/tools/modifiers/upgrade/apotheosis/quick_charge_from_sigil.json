@@ -1,0 +1,37 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "apotheosis"
+      ]
+    },
+    {
+      "condition": "tconstruct:config",
+      "prop": "apotheosis_post_cap_recipes"
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "id": "tconstruct:tools/modifiers/upgrade/apotheosis/quick_charge_from_sigil",
+  "inputs": [
+    {
+      "names": [
+        "apotheosis:sigil_of_enhancement"
+      ],
+      "fabric:type": "mantle:item_name"
+    },
+    {
+      "ingredient": "minecraft:magma_cream"
+    }
+  ],
+  "level": {
+    "max": 15,
+    "min": 5
+  },
+  "result": "tconstruct:quick_charge",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": "#tconstruct:modifiable/ranged/quick_charge"
+}

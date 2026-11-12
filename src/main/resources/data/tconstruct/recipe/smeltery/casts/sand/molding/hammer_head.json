@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/sand/molding/hammer_head",
+  "material": "#tconstruct:casts/sand",
+  "pattern": {
+    "match": "tconstruct:hammer_head",
+    "fabric:type": "tconstruct:material"
+  },
+  "result": "tconstruct:hammer_head_sand_cast"
+}

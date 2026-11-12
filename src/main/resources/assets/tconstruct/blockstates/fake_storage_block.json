@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "tconstruct:block/fake_storage_block"
+    }
+  }
+}

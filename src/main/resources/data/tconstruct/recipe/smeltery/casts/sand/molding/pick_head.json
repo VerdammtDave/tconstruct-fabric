@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/sand/molding/pick_head",
+  "material": "#tconstruct:casts/sand",
+  "pattern": {
+    "match": "tconstruct:pick_head",
+    "fabric:type": "tconstruct:material"
+  },
+  "result": "tconstruct:pick_head_sand_cast"
+}

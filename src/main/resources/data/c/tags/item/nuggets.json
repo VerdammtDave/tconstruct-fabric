@@ -1,0 +1,68 @@
+{
+  "values": [
+    {
+      "id": "#c:nuggets/copper",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/netherite",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/netherite_scrap",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/steel",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/cobalt",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/slimesteel",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/amethyst_bronze",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/rose_gold",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/pig_iron",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/cinderslime",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/queens_slime",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/manyullyn",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/hepatizon",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/soulsteel",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/knightmetal",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets/knightslime",
+      "required": false
+    }
+  ]
+}

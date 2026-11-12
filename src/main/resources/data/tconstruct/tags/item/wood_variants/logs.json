@@ -1,0 +1,48 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:oak_logs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:spruce_logs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:birch_logs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:jungle_logs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:dark_oak_logs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:acacia_logs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:mangrove_logs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:cherry_logs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:crimson_stems",
+      "required": false
+    },
+    {
+      "id": "#minecraft:warped_stems",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:slimy_logs",
+      "required": false
+    }
+  ]
+}

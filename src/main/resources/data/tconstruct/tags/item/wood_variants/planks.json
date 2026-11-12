@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "minecraft:crimson_planks",
+      "required": false
+    },
+    {
+      "id": "minecraft:warped_planks",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:slimy_planks",
+      "required": false
+    }
+  ]
+}

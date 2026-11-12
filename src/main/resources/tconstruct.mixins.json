@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "package": "slimeknights.tconstruct.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ProjectileMixin",
+    "DefaultAttributesMixin",
+    "ItemStackMixin",
+    "LootTableMixin",
+    "SlimeSpawnMixin",
+    "EntityInvoker",
+    "PistonStructureResolverMixin",
+    "BlockEntityTypeAccessor",
+    "GameModeMixin",
+    "BlockPopMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "SkullBlockRendererMixin",
+    "EquipmentLayerRendererMixin"
+  ]
+}

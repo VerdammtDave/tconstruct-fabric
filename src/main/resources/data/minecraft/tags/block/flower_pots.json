@@ -1,0 +1,44 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:potted_earth_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_sky_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_ichor_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_ender_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_blood_slime_fern",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_earth_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_sky_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_ichor_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_ender_slime_sapling",
+      "required": false
+    },
+    {
+      "id": "tconstruct:potted_blood_slime_sapling",
+      "required": false
+    }
+  ]
+}

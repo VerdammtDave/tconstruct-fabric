@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:wandering_trader/melting_pan_cheap",
+      "required": false
+    },
+    {
+      "id": "tconstruct:wandering_trader/melting_pan_expensive",
+      "required": false
+    },
+    {
+      "id": "tconstruct:wandering_trader/battlesign_cheap",
+      "required": false
+    },
+    {
+      "id": "tconstruct:wandering_trader/battlesign_expensive",
+      "required": false
+    },
+    {
+      "id": "tconstruct:wandering_trader/swasher_cheap",
+      "required": false
+    },
+    {
+      "id": "tconstruct:wandering_trader/swasher_expensive",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "#c:slimeball/earth",
+      "required": false
+    },
+    {
+      "id": "#c:slimeball/sky",
+      "required": false
+    },
+    {
+      "id": "#c:slimeball/ichor",
+      "required": false
+    },
+    {
+      "id": "#c:slimeball/ender",
+      "required": false
+    }
+  ]
+}

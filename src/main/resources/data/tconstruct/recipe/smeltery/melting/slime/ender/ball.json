@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/slime/ender/ball",
+  "ingredient": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "tconstruct:ender_slime_ball",
+      "#c:slimeball/ender"
+    ]
+  },
+  "result": {
+    "amount": 250,
+    "fluid": "tconstruct:ender_slime"
+  },
+  "temperature": 70,
+  "time": 32
+}

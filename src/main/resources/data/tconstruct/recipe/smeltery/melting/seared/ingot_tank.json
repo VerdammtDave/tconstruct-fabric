@@ -1,0 +1,20 @@
+{
+  "type": "tconstruct:melting",
+  "byproducts": [
+    {
+      "amount": 3000,
+      "fluid": "tconstruct:molten_glass"
+    }
+  ],
+  "id": "tconstruct:smeltery/melting/seared/ingot_tank",
+  "ingredient": {
+    "match": "tconstruct:seared_ingot_tank",
+    "fabric:type": "tconstruct:no_container"
+  },
+  "result": {
+    "amount": 1500,
+    "fluid": "tconstruct:seared_stone"
+  },
+  "temperature": 600,
+  "time": 134
+}

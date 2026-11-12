@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tconstruct:earth_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct:flowing_earth_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct:flowing_sky_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct:flowing_ender_slime",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor",
+      "required": false
+    },
+    {
+      "id": "tconstruct:flowing_ichor",
+      "required": false
+    },
+    {
+      "id": "tconstruct:venom",
+      "required": false
+    },
+    {
+      "id": "tconstruct:flowing_venom",
+      "required": false
+    }
+  ]
+}

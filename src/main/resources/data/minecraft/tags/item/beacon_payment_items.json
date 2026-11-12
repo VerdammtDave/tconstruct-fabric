@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots/steel",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/cobalt",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/slimesteel",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/cinderslime",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/queens_slime",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/manyullyn",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/hepatizon",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/knightmetal",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/knightslime",
+      "required": false
+    }
+  ]
+}

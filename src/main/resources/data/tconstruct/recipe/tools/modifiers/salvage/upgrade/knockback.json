@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:modifier_salvage",
+  "id": "tconstruct:tools/modifiers/salvage/upgrade/knockback",
+  "modifier": "tconstruct:knockback",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:modifiable/melee",
+      "#tconstruct:modifiable/armor/chestplate"
+    ]
+  }
+}

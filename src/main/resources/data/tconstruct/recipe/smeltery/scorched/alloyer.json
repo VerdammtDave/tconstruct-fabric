@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "tconstruct:scorched_brick",
+    "G": {
+      "match": [
+        "tconstruct:scorched_ingot_gauge",
+        "tconstruct:scorched_fuel_gauge"
+      ],
+      "fabric:type": "tconstruct:no_container"
+    }
+  },
+  "pattern": [
+    "BGB",
+    "BBB"
+  ],
+  "result": {
+    "id": "tconstruct:scorched_alloyer"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:part_builder",
+  "cost": 1,
+  "id": "tconstruct:tools/parts/builder/tool_handle",
+  "pattern": "tconstruct:tool_handle",
+  "pattern_item": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:patterns/default"
+    ]
+  },
+  "result": {
+    "item": "tconstruct:tool_handle"
+  }
+}

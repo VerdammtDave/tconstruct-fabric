@@ -1,0 +1,24 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/upgrade/springy",
+  "inputs": [
+    {
+      "ingredient": "minecraft:piston"
+    }
+  ],
+  "level": {
+    "max": 3
+  },
+  "result": "tconstruct:springy",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:modifiable/armor/worn",
+      "#tconstruct:modifiable/shields"
+    ]
+  }
+}

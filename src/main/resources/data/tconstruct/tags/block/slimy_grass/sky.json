@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:sky_earth_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_ichor_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_vanilla_slime_grass",
+      "required": false
+    }
+  ]
+}

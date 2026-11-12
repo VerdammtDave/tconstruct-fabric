@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "advanced_ae"
+      ]
+    }
+  ],
+  "type": "tconstruct:incremental_modifier",
+  "allow_crystal": true,
+  "amount_per_item": 1,
+  "id": "tconstruct:tools/modifiers/compat/advanced_ae/strength_from_strength_card",
+  "input": {
+    "names": [
+      "advanced_ae:strength_card"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "level": {
+    "max": 2
+  },
+  "needed_per_level": 2,
+  "result": "tconstruct:strength",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": "#tconstruct:modifiable/armor/chestplate"
+}

@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:blood_earth_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_ichor_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_ender_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_vanilla_slime_grass",
+      "required": false
+    }
+  ]
+}

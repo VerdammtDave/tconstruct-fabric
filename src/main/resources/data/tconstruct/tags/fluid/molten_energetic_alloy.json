@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:molten_energetic_alloy",
+      "required": false
+    },
+    {
+      "id": "tconstruct:flowing_molten_energetic_alloy",
+      "required": false
+    }
+  ]
+}

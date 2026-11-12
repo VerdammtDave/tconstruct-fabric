@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "minecraft:cobweb",
+      "required": false
+    },
+    {
+      "id": "minecraft:moss_block",
+      "required": false
+    },
+    {
+      "id": "#minecraft:sword_efficient",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/red_sand/molding/leggings_plating",
+  "material": "#tconstruct:casts/red_sand",
+  "pattern": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "tconstruct:leggings_plating_dummy",
+      {
+        "match": "tconstruct:leggings_plating",
+        "fabric:type": "tconstruct:material"
+      }
+    ]
+  },
+  "result": "tconstruct:leggings_plating_red_sand_cast"
+}

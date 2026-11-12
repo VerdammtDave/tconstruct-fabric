@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "#c:slimeball/earth",
+      "required": false
+    },
+    {
+      "id": "#c:slimeball/sky",
+      "required": false
+    },
+    {
+      "id": "#c:slimeball/ichor",
+      "required": false
+    },
+    {
+      "id": "#c:slimeball/ender",
+      "required": false
+    },
+    {
+      "id": "minecraft:slime_ball",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_ball",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_slime_ball",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_slime_ball",
+      "required": false
+    },
+    {
+      "id": "minecraft:magma_cream",
+      "required": false
+    }
+  ]
+}

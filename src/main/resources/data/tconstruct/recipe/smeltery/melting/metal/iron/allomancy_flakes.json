@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/iron/allomancy_flakes",
+  "ingredient": {
+    "names": [
+      "allomancy:iron_flakes"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "result": {
+    "amount": 30,
+    "tag": "c:molten_iron"
+  },
+  "temperature": 800,
+  "time": 35
+}

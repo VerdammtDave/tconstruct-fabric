@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/sand/molding/broad_blade",
+  "material": "#tconstruct:casts/sand",
+  "pattern": {
+    "match": "tconstruct:broad_blade",
+    "fabric:type": "tconstruct:material"
+  },
+  "result": "tconstruct:broad_blade_sand_cast"
+}

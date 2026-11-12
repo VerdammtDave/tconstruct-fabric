@@ -1,0 +1,44 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:thrown_tool",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fishing_hook",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluid_impact_ranged",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluid_fire_ranged",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluid_cold_ranged",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluid_magic_ranged",
+      "required": false
+    },
+    {
+      "id": "tconstruct:water_ranged",
+      "required": false
+    },
+    {
+      "id": "tconstruct:fluid_spike_ranged",
+      "required": false
+    },
+    {
+      "id": "tconstruct:explosion_ranged",
+      "required": false
+    },
+    {
+      "id": "tconstruct:mob_explosion_ranged",
+      "required": false
+    }
+  ]
+}

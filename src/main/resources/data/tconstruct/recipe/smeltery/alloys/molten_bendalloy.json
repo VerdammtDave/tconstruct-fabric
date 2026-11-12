@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/bendalloy"
+    },
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/tin"
+    },
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/lead"
+    },
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/cadmium"
+    }
+  ],
+  "type": "tconstruct:alloy",
+  "id": "tconstruct:smeltery/alloys/molten_bendalloy",
+  "inputs": [
+    {
+      "amount": 180,
+      "tag": "c:molten_tin"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_lead"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_cadmium"
+    }
+  ],
+  "result": {
+    "amount": 360,
+    "tag": "c:molten_bendalloy"
+  },
+  "temperature": 100
+}

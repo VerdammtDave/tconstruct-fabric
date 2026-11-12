@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "tconstruct:item/copper_can"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "tconstruct:item/copper_can_fluid",
+        "tints": [
+          {
+            "type": "tconstruct:copper_can_fluid"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:molten_soularium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:flowing_molten_soularium",
+      "required": false
+    }
+  ]
+}

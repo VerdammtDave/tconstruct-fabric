@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "minecraft:golden_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:golden_hoe",
+      "required": false
+    }
+  ]
+}

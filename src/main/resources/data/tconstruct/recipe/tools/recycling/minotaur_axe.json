@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "twilightforest"
+      ]
+    }
+  ],
+  "type": "tconstruct:part_builder_tool_recycling",
+  "id": "tconstruct:tools/recycling/minotaur_axe",
+  "parts": [
+    "tconstruct:small_axe_head",
+    "tconstruct:repair_kit",
+    "tconstruct:tool_handle"
+  ],
+  "pattern": "tconstruct:venom_bottle",
+  "tools": {
+    "names": [
+      "tconstruct:minotaur_axe"
+    ],
+    "fabric:type": "mantle:item_name"
+  }
+}

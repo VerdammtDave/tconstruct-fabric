@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:earth_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ichor_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:ender_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blood_sky_slime_grass",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_slime_dirt",
+      "required": false
+    },
+    {
+      "id": "tconstruct:sky_enderbark_roots",
+      "required": false
+    }
+  ]
+}

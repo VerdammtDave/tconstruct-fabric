@@ -1,0 +1,21 @@
+{
+  "type": "tconstruct:swappable_modifier",
+  "allow_crystal": false,
+  "id": "tconstruct:tools/modifiers/slotless/rebalanced_upgrades",
+  "inputs": [
+    {
+      "ingredient": "#c:nuggets/rose_gold"
+    },
+    {
+      "ingredient": "minecraft:end_crystal"
+    },
+    {
+      "ingredient": "#c:nuggets/rose_gold"
+    }
+  ],
+  "result": {
+    "name": "tconstruct:rebalanced",
+    "value": "upgrades"
+  },
+  "tools": "#tconstruct:modifiable/bonus_slots"
+}

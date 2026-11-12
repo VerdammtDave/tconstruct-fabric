@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a bug · Tinkers' Construct (Fabric)</title>
+<meta name="description" content="Bug reports for the unofficial Fabric port of Tinkers' Construct.">
+<style>
+/* Layout: dark header band (seared bricks), form on the left, short help on the right; stacked on phones.
+   Stone grey as the ground, molten orange only for actions and focus. No external fonts or scripts. */
+:root {
+  --bg: #e7e6e3; --surface: #f4f3f1; --field: #fbfaf9; --ink: #1f1d1b; --muted: #656059; --line: #c9c6c0;
+  --band: #2b2927; --band-ink: #ece9e4; --accent: #b9490f; --accent-ink: #fff; --err: #a3281f; --ok: #2d6a3e;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #191817; --surface: #232120; --field: #1c1b1a; --ink: #ece9e4; --muted: #a29c94; --line: #3b3835;
+    --band: #100f0e; --accent: #f08a4b; --accent-ink: #1a1008; --err: #f08074; --ok: #6fc08a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font-body); margin: 0; }
+.band { background: var(--band); color: var(--band-ink); padding: 22px max(16px, env(safe-area-inset-right)) 22px max(16px, env(safe-area-inset-left)); }
+.band-in, .page-in { max-width: 1120px; margin: 0 auto; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.band h1 { font-size: 22px; font-weight: 650; margin: 0 0 4px; text-wrap: balance; }
+.band p { margin: 0; opacity: .78; font-size: 14px; max-width: 62ch; }
+.env { font-family: var(--font-mono); font-size: 13px; margin-top: 10px; opacity: .9; }
+.lang { display: flex; gap: 0; flex: none; }
+.lang button { font: inherit; font-size: 13px; font-weight: 600; background: none; color: var(--band-ink); border: 1px solid #ffffff55; padding: 4px 10px; cursor: pointer; }
+.lang button:first-child { border-radius: 3px 0 0 3px; } .lang button:last-child { border-radius: 0 3px 3px 0; border-left: 0; }
+.lang button[aria-pressed="true"] { background: var(--band-ink); color: var(--band); }
+.page { padding: 28px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left)); }
+.cols { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 48px; align-items: start; }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+h2 { font-size: 17px; font-weight: 650; margin: 0 0 14px; }
+form { display: grid; gap: 16px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend, .lbl { display: block; font-size: 13px; font-weight: 650; margin: 0 0 5px; padding: 0; }
+.opt { font-weight: 400; color: var(--muted); }
+.sub { font-weight: 500; }
+.hint { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
+input[type=text], select, textarea { width: 100%; font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+textarea { resize: vertical; min-height: 84px; }
+.mono { font-family: var(--font-mono); font-size: 13px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 480px) { .row2, .choices { grid-template-columns: minmax(0, 1fr); } }
+.choice { display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--line); background: var(--field); border-radius: 3px; padding: 8px 10px; cursor: pointer; font-size: 14px; }
+.choice input { margin: 3px 0 0; accent-color: var(--accent); }
+.choice:has(input:checked) { border-color: var(--accent); }
+.err-text { color: var(--err); font-size: 13px; margin-top: 4px; }
+.notice { border: 1px solid var(--line); background: var(--surface); padding: 10px 12px; font-size: 14px; margin-bottom: 16px; }
+.notice.err { border-color: var(--err); color: var(--err); } .notice.ok { border-color: var(--ok); color: var(--ok); }
+.actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+button.primary { font: inherit; font-weight: 650; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 3px; padding: 10px 18px; cursor: pointer; }
+button.plain { font: inherit; background: none; color: var(--ink); border: 1px solid var(--line); border-radius: 3px; padding: 9px 14px; cursor: pointer; }
+button.plain:hover { border-color: var(--ink); }
+aside .block { border-top: 1px solid var(--line); padding: 14px 0 6px; }
+aside .block:first-of-type { border-top: 0; padding-top: 0; }
+aside h3 { font-size: 14px; margin: 0 0 4px; }
+aside p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+aside code { font-family: var(--font-mono); font-size: 12.5px; background: var(--surface); border: 1px solid var(--line); padding: 1px 5px; border-radius: 2px; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+.foot { margin-top: 40px; font-size: 13px; color: var(--muted); max-width: 70ch; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="band"><div class="band-in">
+  <div class="top">
+    <div>
+      <h1 data-i="title"></h1>
+      <p data-i="intro"></p>
+      <div class="env">Minecraft 26.3 · Fabric · Mod 1.0.0</div>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-de" aria-pressed="false">DE</button>
+      <button type="button" id="lang-en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+</div></div>
+
+<div class="page"><div class="page-in cols">
+
+  <section aria-labelledby="h-new">
+    <h2 id="h-new" data-i="newReport"></h2>
+    <div id="banner" class="notice" hidden></div>
+    <form id="form" novalidate>
+      <div>
+        <label class="lbl" for="f-title" data-i="fTitle"></label>
+        <input type="text" id="f-title" maxlength="110" autocomplete="off" data-ph="phTitle">
+        <div class="err-text" id="e-title" hidden></div>
+      </div>
+
+      <fieldset>
+        <legend data-i="version"></legend>
+        <div class="row2">
+          <div><label class="lbl sub" for="f-mod" data-i="modVersion"></label>
+            <select id="f-mod"><option value="1.0.0">1.0.0</option><option value="other" data-i="otherVersion"></option></select></div>
+          <div><label class="lbl sub" for="f-mc">Minecraft</label>
+            <select id="f-mc"><option value="26.3">26.3</option><option value="other" data-i="otherVersion"></option></select></div>
+          <div><label class="lbl sub" for="f-loader">Fabric Loader <span class="opt" data-i="optional"></span></label>
+            <input type="text" id="f-loader" class="mono" placeholder="0.19.5" autocomplete="off"></div>
+          <div><label class="lbl sub" for="f-api">Fabric API <span class="opt" data-i="optional"></span></label>
+            <input type="text" id="f-api" class="mono" placeholder="0.165.2+26.3" autocomplete="off"></div>
+        </div>
+      </fieldset>
+
+      <div>
+        <label class="lbl" for="f-area" data-i="fArea"></label>
+        <select id="f-area"></select>
+        <div class="err-text" id="e-area" hidden></div>
+      </div>
+
+      <fieldset><legend data-i="fSeverity"></legend><div class="choices" id="f-sev"></div></fieldset>
+
+      <div class="row2">
+        <fieldset><legend data-i="fMode"></legend><div class="choices" id="f-mode" style="grid-template-columns:minmax(0,1fr)"></div></fieldset>
+        <div><label class="lbl" for="f-repro" data-i="fRepro"></label><select id="f-repro"></select></div>
+      </div>
+
+      <div>
+        <label class="lbl" for="f-desc" data-i="fDesc"></label>
+        <textarea id="f-desc" data-ph="phDesc"></textarea>
+        <div class="err-text" id="e-desc" hidden></div>
+      </div>
+      <div><label class="lbl" for="f-exp"><span data-i="fExp"></span> <span class="opt" data-i="optional"></span></label>
+        <textarea id="f-exp" style="min-height:60px"></textarea></div>
+      <div><label class="lbl" for="f-steps"><span data-i="fSteps"></span> <span class="opt" data-i="optional"></span></label>
+        <textarea id="f-steps" data-ph="phSteps"></textarea></div>
+      <div><label class="lbl" for="f-log"><span data-i="fLog"></span> <span class="opt" data-i="optional"></span></label>
+        <textarea id="f-log" class="mono" data-ph="phLog"></textarea>
+        <p class="hint" data-i="logHint"></p></div>
+      <div><label class="lbl" for="f-mods"><span data-i="fMods"></span> <span class="opt" data-i="optional"></span></label>
+        <input type="text" id="f-mods" data-ph="phMods" autocomplete="off"></div>
+      <div><label class="lbl" for="f-name"><span data-i="fName"></span> <span class="opt" data-i="optional"></span></label>
+        <input type="text" id="f-name" maxlength="40" data-ph="phName" autocomplete="off"></div>
+
+      <div class="actions">
+        <button type="submit" class="primary" id="send" data-i="sendReport"></button>
+        <button type="button" class="plain" id="gh" data-i="sendGithub" hidden></button>
+        <button type="button" class="plain" id="copy" data-i="copyText"></button>
+      </div>
+      <input type="checkbox" id="f-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <p class="hint" data-i="sendHint"></p>
+    </form>
+  </section>
+
+  <aside aria-label="Help">
+    <div class="block">
+      <h3 data-i="h1"></h3>
+      <p data-i="p1"></p>
+      <p><a id="issues-link" href="#" target="_blank" rel="noopener" data-i="openIssues"></a></p>
+    </div>
+    <div class="block">
+      <h3 data-i="h2"></h3>
+      <p data-i="p2"></p>
+      <p><code>.minecraft/logs/latest.log</code><br><code>.minecraft/crash-reports/</code></p>
+    </div>
+    <div class="block">
+      <h3 data-i="h3"></h3>
+      <p data-i="p3"></p>
+    </div>
+    <p class="foot" data-i="foot"></p>
+  </aside>
+
+</div></div>
+
+<script>
+/* ---- Settings: set your GitHub repository here as "owner/repo". Reports open as a pre-filled issue there. ---- */
+var REPO = "VerdammtDave/tconstruct-fabric";
+/* Reports by e-mail: put the access key of a form-to-mail service here (see README). Empty = e-mail sending is off. */
+var MAIL_KEY = "";
+
+(function () {
+  var AREAS = [
+    ['gameplay', 'Gameplay', 'Gameplay (Spielverhalten)'],
+    ['crash', 'Crash', 'Absturz / Crash'],
+    ['tools', 'Tools and modifiers', 'Werkzeuge und Modifier'],
+    ['stations', 'Stations (Part Builder, Tinker Station …)', 'Tische und Stationen (Part Builder, Tinker Station …)'],
+    ['smeltery', 'Smeltery, melting and casting', 'Smeltery, Schmelzen und Gießen'],
+    ['fluids', 'Fluids and tanks', 'Flüssigkeiten und Tanks'],
+    ['worldgen', 'World generation (slime islands, ores)', 'Weltgenerierung (Slime-Inseln, Erze)'],
+    ['mobs', 'Slimes and other mobs', 'Slimes und andere Mobs'],
+    ['gui', 'Menus and controls', 'Menüs und Bedienung'],
+    ['visual', 'Graphics, textures and models', 'Grafik, Texturen und Modelle'],
+    ['book', 'Books and guides', 'Bücher und Anleitungen'],
+    ['multi', 'Multiplayer / server sync', 'Multiplayer / Server-Synchronisation'],
+    ['perf', 'Performance / lag', 'Performance / Lag'],
+    ['compat', 'Compatibility with other mods', 'Kompatibilität mit anderen Mods'],
+    ['recipes', 'Recipes and data packs', 'Rezepte und Datenpakete'],
+    ['other', 'Other', 'Sonstiges']
+  ];
+  var SEVS = [
+    ['crash', 'Crash or world damage', 'Absturz oder Weltschaden'],
+    ['major', 'Major: feature unusable', 'Schwer: Funktion unbrauchbar'],
+    ['normal', 'Normal', 'Normal'],
+    ['minor', 'Minor or cosmetic', 'Kleinigkeit oder Optik']
+  ];
+  var MODES = [['single', 'Singleplayer', 'Einzelspieler'], ['multi', 'Multiplayer (server)', 'Mehrspieler (Server)']];
+  var REPRO = [['always', 'Yes, every time', 'Ja, jedes Mal'], ['sometimes', 'Sometimes', 'Manchmal'], ['once', 'Happened once', 'Nur einmal passiert']];
+
+  var T = {
+    en: {
+      title: "Report a bug in Tinkers' Construct (Fabric)",
+      intro: "Something broken, looks wrong or crashes? Fill this in so it can be reproduced and fixed.",
+      newReport: "New report", fTitle: "Short summary", phTitle: "e.g. Smeltery does not form when the tank is in the corner",
+      version: "Version", modVersion: "Mod version", otherVersion: "Other / dev build", optional: "(optional)",
+      fArea: "Where does the bug happen?", areaPick: "Please choose", fSeverity: "How bad is it?", fMode: "Game mode", fRepro: "Does it always happen?",
+      fDesc: "What happened?", phDesc: "Describe what you saw.", fExp: "What did you expect?", fSteps: "How to reproduce",
+      phSteps: "1. Build a smeltery\n2. Put iron ore in\n3. …", fLog: "Log or crash report", phLog: "Paste from logs/latest.log or crash-reports/…",
+      logHint: "For a crash, please paste the crash report. It is usually the fastest way to the cause.",
+      fMods: "Other mods", phMods: "e.g. JEI, Jade, Sodium", fName: "Your name or contact", phName: "Name, Discord or e-mail, in case we have questions",
+      sendReport: "Send report", sendGithub: "Open as GitHub issue", copyText: "Copy as text",
+      sendHint: "\"Send report\" goes straight to the developer. You do not need an account. If you want to follow the fix, use \"Open as GitHub issue\" instead.",
+      sent: "Thanks, the report was sent.", sendFail: "The report could not be sent. Please try again, or use \"Copy as text\".",
+      noTarget: "Sending is not set up on this page yet. Use \"Copy as text\" for now.",
+      h1: "Check known issues first", p1: "Your problem may already be reported. Adding details there helps more than a duplicate.", openIssues: "Open reported bugs on GitHub",
+      h2: "Where to find the log", p2: "Open the game folder (Launcher > Settings or the \"Open folder\" button) and look in:",
+      h3: "One bug per report", p3: "If you found two separate problems, please send two reports. They are easier to track and fix.",
+      foot: "This is an unofficial community port of Tinkers' Construct by SlimeKnights for Fabric. Please do not report these bugs to the original mod.",
+      eTitle: "Please enter a short summary.", eDesc: "Please describe what happened.", eArea: "Please choose where the bug happens.",
+      noRepo: "The GitHub repository is not set up on this page yet. Use \"Copy as text\" for now.",
+      copied: "Report copied. Paste it wherever you want to send it.", copyFail: "Could not copy. Select the text in the form and copy it by hand.",
+      opened: "The GitHub issue page was opened in a new tab. Check the text and press \"Submit new issue\" there.",
+      cut: "(log shortened, please paste the full log in the issue)"
+    },
+    de: {
+      title: "Fehler in Tinkers' Construct (Fabric) melden",
+      intro: "Etwas funktioniert nicht, sieht falsch aus oder stürzt ab? Hier eintragen, dann lässt es sich nachstellen und beheben.",
+      newReport: "Neuer Bericht", fTitle: "Kurzbeschreibung", phTitle: "z. B. Smeltery bildet sich nicht, wenn der Tank in der Ecke steht",
+      version: "Version", modVersion: "Mod-Version", otherVersion: "Andere / Entwicklungsstand", optional: "(optional)",
+      fArea: "Wo tritt der Fehler auf?", areaPick: "Bitte wählen", fSeverity: "Wie schlimm ist es?", fMode: "Spielmodus", fRepro: "Tritt es immer auf?",
+      fDesc: "Was ist passiert?", phDesc: "Beschreibe, was du gesehen hast.", fExp: "Was hast du erwartet?", fSteps: "So lässt es sich nachstellen",
+      phSteps: "1. Smeltery bauen\n2. Eisenerz einlegen\n3. …", fLog: "Log oder Crash-Report", phLog: "Inhalt aus logs/latest.log oder crash-reports/…",
+      logHint: "Bei einem Absturz bitte den Crash-Report einfügen. Er ist meist der schnellste Weg zur Ursache.",
+      fMods: "Weitere Mods", phMods: "z. B. JEI, Jade, Sodium", fName: "Dein Name oder Kontakt", phName: "Name, Discord oder E-Mail für Rückfragen",
+      sendReport: "Bericht senden", sendGithub: "Als GitHub-Issue öffnen", copyText: "Als Text kopieren",
+      sendHint: "\"Bericht senden\" geht direkt an den Entwickler. Ein Account ist nicht nötig. Wer die Behebung verfolgen möchte, nutzt \"Als GitHub-Issue öffnen\".",
+      sent: "Danke, der Bericht wurde gesendet.", sendFail: "Der Bericht konnte nicht gesendet werden. Versuch es noch einmal oder nutze \"Als Text kopieren\".",
+      noTarget: "Das Senden ist auf dieser Seite noch nicht eingerichtet. Nutze vorerst \"Als Text kopieren\".",
+      h1: "Erst nach bekannten Fehlern schauen", p1: "Vielleicht ist dein Problem schon gemeldet. Details dort helfen mehr als ein Doppelter.", openIssues: "Gemeldete Fehler auf GitHub ansehen",
+      h2: "Wo liegt das Log?", p2: "Spielordner öffnen (Launcher > Einstellungen oder \"Ordner öffnen\") und dort schauen:",
+      h3: "Ein Fehler pro Bericht", p3: "Bei zwei getrennten Problemen bitte zwei Berichte schicken. Das ist leichter zu verfolgen und zu beheben.",
+      foot: "Dies ist ein inoffizieller Community-Port von Tinkers' Construct (SlimeKnights) für Fabric. Bitte melde diese Fehler nicht bei der Original-Mod.",
+      eTitle: "Bitte eine kurze Beschreibung eintragen.", eDesc: "Bitte beschreiben, was passiert ist.", eArea: "Bitte einen Bereich wählen.",
+      noRepo: "Das GitHub-Repository ist auf dieser Seite noch nicht eingerichtet. Nutze vorerst \"Als Text kopieren\".",
+      copied: "Bericht kopiert. Füge ihn dort ein, wo du ihn senden möchtest.", copyFail: "Kopieren nicht möglich. Markiere den Text im Formular und kopiere ihn von Hand.",
+      opened: "Die GitHub-Seite wurde in einem neuen Tab geöffnet. Prüfe den Text und klicke dort auf \"Submit new issue\".",
+      cut: "(Log gekürzt, bitte das ganze Log im Issue einfügen)"
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var lang = 'en';
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  function t(k) { return T[lang][k] || T.en[k] || k; }
+  function lbl(item) { return lang === 'de' ? item[2] : item[1]; }
+
+  function fillSelect(sel, list, placeholder) {
+    var cur = sel.value; sel.textContent = '';
+    if (placeholder) { var p = document.createElement('option'); p.value = ''; p.textContent = t('areaPick'); sel.appendChild(p); }
+    list.forEach(function (it) { var o = document.createElement('option'); o.value = it[0]; o.textContent = lbl(it); sel.appendChild(o); });
+    if (cur) sel.value = cur;
+  }
+  function fillRadios(host, name, list, def) {
+    var cur = (host.querySelector('input:checked') || {}).value || def; host.textContent = '';
+    list.forEach(function (it) {
+      var l = document.createElement('label'); l.className = 'choice';
+      var r = document.createElement('input'); r.type = 'radio'; r.name = name; r.value = it[0]; r.checked = it[0] === cur;
+      var s = document.createElement('span'); s.textContent = lbl(it);
+      l.appendChild(r); l.appendChild(s); host.appendChild(l);
+    });
+  }
+  function applyLang(l) {
+    lang = l; store('tcbug-lang', l);
+    document.documentElement.lang = l;
+    document.title = (l === 'de' ? 'Fehler melden' : 'Report a bug') + " · Tinkers' Construct (Fabric)";
+    document.querySelectorAll('[data-i]').forEach(function (n) { n.textContent = t(n.getAttribute('data-i')); });
+    document.querySelectorAll('[data-ph]').forEach(function (n) { n.placeholder = t(n.getAttribute('data-ph')); });
+    fillSelect($('f-area'), AREAS, true);
+    fillSelect($('f-repro'), REPRO);
+    fillRadios($('f-sev'), 'sev', SEVS, 'normal');
+    fillRadios($('f-mode'), 'mode', MODES, 'single');
+    $('lang-de').setAttribute('aria-pressed', l === 'de'); $('lang-en').setAttribute('aria-pressed', l === 'en');
+    $('issues-link').href = repoOk() ? 'https://github.com/' + REPO + '/issues' : '#';
+    $('issues-link').hidden = !repoOk();
+    $('gh').hidden = !repoOk();
+    ['title', 'area', 'desc'].forEach(function (k) { err(k, ''); });
+  }
+
+  function repoOk() { return /^[\w.-]+\/[\w.-]+$/.test(REPO) && REPO !== 'YOUR-NAME/YOUR-REPO'; }
+  function err(id, text) { var e = $('e-' + id); e.textContent = text || ''; e.hidden = !text; }
+  function banner(text, kind) { var b = $('banner'); if (!text) { b.hidden = true; return; } b.className = 'notice' + (kind ? ' ' + kind : ''); b.textContent = text; b.hidden = false; }
+  function checked(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+  function find(list, key) { for (var i = 0; i < list.length; i++) if (list[i][0] === key) return list[i]; return [key, key, key]; }
+
+  function validate() {
+    var ok = true;
+    if (!$('f-title').value.trim()) { err('title', t('eTitle')); ok = false; } else err('title', '');
+    if (!$('f-desc').value.trim()) { err('desc', t('eDesc')); ok = false; } else err('desc', '');
+    if (!$('f-area').value) { err('area', t('eArea')); ok = false; } else err('area', '');
+    return ok;
+  }
+
+  /* The issue text is always English so the maintainer reads one format, whatever language the form was filled in. */
+  function body(log) {
+    var area = find(AREAS, $('f-area').value)[1], sev = find(SEVS, checked('sev'))[1];
+    var mode = find(MODES, checked('mode'))[1], rep = find(REPRO, $('f-repro').value)[1];
+    var mod = $('f-mod').value === 'other' ? 'other / dev build' : $('f-mod').value;
+    var mc = $('f-mc').value === 'other' ? 'other' : $('f-mc').value;
+    var L = [];
+    L.push('| | |', '|---|---|');
+    L.push('| Area | ' + area + ' |', '| Severity | ' + sev + ' |', '| Mod version | ' + mod + ' |', '| Minecraft | ' + mc + ' |');
+    if ($('f-loader').value.trim()) L.push('| Fabric Loader | ' + $('f-loader').value.trim() + ' |');
+    if ($('f-api').value.trim()) L.push('| Fabric API | ' + $('f-api').value.trim() + ' |');
+    L.push('| Game mode | ' + mode + ' |', '| Happens | ' + rep + ' |');
+    if ($('f-mods').value.trim()) L.push('| Other mods | ' + $('f-mods').value.trim() + ' |');
+    if ($('f-name').value.trim()) L.push('| Reporter | ' + $('f-name').value.trim() + ' |');
+    L.push('', '### What happened', $('f-desc').value.trim());
+    if ($('f-exp').value.trim()) L.push('', '### Expected', $('f-exp').value.trim());
+    if ($('f-steps').value.trim()) L.push('', '### Steps to reproduce', $('f-steps').value.trim());
+    if (log) L.push('', '### Log / crash report', '', '<details><summary>Show log</summary>', '', '````', log, '````', '', '</details>');
+    return L.join('\n');
+  }
+  function labels() {
+    var l = ['bug', 'area: ' + $('f-area').value, 'severity: ' + checked('sev')];
+    if (checked('mode') === 'multi') l.push('multiplayer');
+    return l.join(',');
+  }
+
+  function issueUrl() {
+    var log = $('f-log').value.trim(), cut = false;
+    var title = $('f-title').value.trim();
+    var make = function (lg) { return 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(title) + '&labels=' + encodeURIComponent(labels()) + '&body=' + encodeURIComponent(body(lg)); };
+    var url = make(log);
+    while (url.length > 7500 && log.length > 0) { log = log.slice(0, Math.max(0, Math.floor(log.length * 0.8) - 100)); cut = true; url = make(log + '\n' + '(log shortened, please paste the full log here)'); }
+    return url;
+  }
+
+  function openIssue() {
+    store('tcbug-name', $('f-name').value.trim());
+    var w = window.open(issueUrl(), '_blank', 'noopener');
+    if (!w) { location.href = issueUrl(); return; }
+    banner(t('opened'), 'ok');
+  }
+
+  function subject() { return '[TC Fabric] ' + find(AREAS, $('f-area').value)[1] + ': ' + $('f-title').value.trim(); }
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault(); banner('');
+    if (!validate()) return;
+    if (!MAIL_KEY) { if (repoOk()) openIssue(); else banner(t('noTarget'), 'err'); return; }
+    if ($('f-bot').checked) return;
+    store('tcbug-name', $('f-name').value.trim());
+    var btn = $('send'); btn.disabled = true;
+    var fail = function () { banner(t('sendFail'), 'err'); };
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: MAIL_KEY,
+        subject: subject(),
+        from_name: $('f-name').value.trim() || 'Bug report form',
+        message: '**' + $('f-title').value.trim() + '**\n\n' + body($('f-log').value.trim())
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.success) {
+        ['f-title', 'f-desc', 'f-exp', 'f-steps', 'f-log', 'f-mods'].forEach(function (i) { $(i).value = ''; });
+        $('f-area').value = '';
+        banner(t('sent'), 'ok');
+      } else fail();
+    }).catch(fail).then(function () { btn.disabled = false; });
+  });
+
+  $('gh').addEventListener('click', function () {
+    banner('');
+    if (!validate()) return;
+    if (!repoOk()) { banner(t('noRepo'), 'err'); return; }
+    openIssue();
+  });
+
+  $('copy').addEventListener('click', function () {
+    banner('');
+    if (!validate()) return;
+    store('tcbug-name', $('f-name').value.trim());
+    var text = '**' + $('f-title').value.trim() + '**\n\n' + body($('f-log').value.trim());
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (x) {}
+      document.body.removeChild(ta); banner(ok ? t('copied') : t('copyFail'), ok ? 'ok' : 'err');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { banner(t('copied'), 'ok'); }, fallback);
+    else fallback();
+  });
+
+  $('lang-de').addEventListener('click', function () { applyLang('de'); });
+  $('lang-en').addEventListener('click', function () { applyLang('en'); });
+
+  var n = store('tcbug-name'); if (n) $('f-name').value = n;
+  var start = store('tcbug-lang') || ((navigator.language || 'en').slice(0, 2).toLowerCase() === 'de' ? 'de' : 'en');
+  applyLang(start);
+})();
+</script>
+</body>
+</html>

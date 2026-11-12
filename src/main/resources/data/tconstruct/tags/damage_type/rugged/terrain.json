@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "minecraft:hot_floor",
+      "required": false
+    },
+    {
+      "id": "minecraft:cactus",
+      "required": false
+    },
+    {
+      "id": "minecraft:sweet_berry_bush",
+      "required": false
+    },
+    {
+      "id": "minecraft:stalagmite",
+      "required": false
+    },
+    {
+      "id": "tconstruct:knightmetal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:knightmetal",
+      "required": false
+    },
+    {
+      "id": "twilightforest:fiery",
+      "required": false
+    }
+  ]
+}

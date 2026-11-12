@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "tconstruct:item/slimesling",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 4278307789
+      }
+    ]
+  }
+}

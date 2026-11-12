@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:magma",
+      "required": false
+    },
+    {
+      "id": "#c:ender",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:slime",
+      "required": false
+    }
+  ]
+}

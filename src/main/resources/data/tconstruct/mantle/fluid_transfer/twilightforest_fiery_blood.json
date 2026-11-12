@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "neoforge:registered",
+      "value": "twilightforest:fiery_blood"
+    }
+  ],
+  "type": "mantle:empty_item",
+  "fluid": {
+    "amount": 250,
+    "fluid": "tconstruct:fiery_liquid"
+  },
+  "input": {
+    "names": [
+      "twilightforest:fiery_blood"
+    ],
+    "fabric:type": "mantle:item_name"
+  }
+}

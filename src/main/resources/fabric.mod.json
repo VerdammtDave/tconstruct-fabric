@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "tconstruct",
+	"version": "${version}",
+	"name": "Tinkers' Construct (Fabric Port)",
+	"description": "Unofficial Fabric port of Tinkers' Construct (core), not affiliated with SlimeKnights. Based on Tinker's Continuum (MIT).",
+	"authors": ["SlimeKnights", "justduck25", "Fabric port: VerdammtDave"],
+	"license": "MIT",
+	"icon": "assets/tconstruct/icon.png",
+	"environment": "*",
+	"accessWidener": "tconstruct.accesswidener",
+	"mixins": ["tconstruct.mixins.json"],
+	"entrypoints": {
+		"main": ["slimeknights.tconstruct.TConstruct"],
+		"client": ["slimeknights.tconstruct.client.TConstructClient"],
+		"fabric-datagen": ["slimeknights.tconstruct.data.TConstructDataGenerator"],
+		"jade": ["slimeknights.tconstruct.plugin.jade.TConstructJadePlugin"],
+		"jei_mod_plugin": ["slimeknights.tconstruct.plugin.jei.TConstructJEIPlugin", "slimeknights.mantle.plugin.jei.JEIPlugin"]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

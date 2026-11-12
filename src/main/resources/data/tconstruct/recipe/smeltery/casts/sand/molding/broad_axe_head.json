@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/sand/molding/broad_axe_head",
+  "material": "#tconstruct:casts/sand",
+  "pattern": {
+    "match": "tconstruct:broad_axe_head",
+    "fabric:type": "tconstruct:material"
+  },
+  "result": "tconstruct:broad_axe_head_sand_cast"
+}

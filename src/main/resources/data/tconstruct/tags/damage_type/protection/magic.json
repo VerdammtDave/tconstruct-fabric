@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:witch_resistant_to",
+      "required": false
+    },
+    {
+      "id": "minecraft:wither",
+      "required": false
+    },
+    {
+      "id": "minecraft:wither_skull",
+      "required": false
+    },
+    {
+      "id": "minecraft:dragon_breath",
+      "required": false
+    },
+    {
+      "id": "twilightforest:haunt",
+      "required": false
+    },
+    {
+      "id": "twilightforest:ominous_fire",
+      "required": false
+    },
+    {
+      "id": "twilightforest:twilight_scepter",
+      "required": false
+    }
+  ]
+}

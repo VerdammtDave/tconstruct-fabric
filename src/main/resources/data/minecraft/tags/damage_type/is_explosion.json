@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:self_destruct",
+      "required": false
+    },
+    {
+      "id": "tconstruct:explosion_melee",
+      "required": false
+    },
+    {
+      "id": "tconstruct:explosion_ranged",
+      "required": false
+    },
+    {
+      "id": "tconstruct:mob_explosion_melee",
+      "required": false
+    },
+    {
+      "id": "tconstruct:mob_explosion_ranged",
+      "required": false
+    }
+  ]
+}

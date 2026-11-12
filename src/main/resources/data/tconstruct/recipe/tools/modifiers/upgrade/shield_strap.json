@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/upgrade/shield_strap",
+  "inputs": [
+    {
+      "ingredient": "#c:ingots/slimesteel"
+    }
+  ],
+  "result": "tconstruct:shield_strap",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": "#tconstruct:modifiable/armor/leggings"
+}

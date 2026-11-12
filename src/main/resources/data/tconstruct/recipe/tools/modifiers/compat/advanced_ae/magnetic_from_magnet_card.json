@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "advanced_ae"
+      ]
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/compat/advanced_ae/magnetic_from_magnet_card",
+  "inputs": [
+    {
+      "names": [
+        "advanced_ae:magnet_card"
+      ],
+      "fabric:type": "mantle:item_name"
+    }
+  ],
+  "level": {
+    "max": 5
+  },
+  "result": "tconstruct:magnetic",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:modifiable/melee/weapon",
+      "#tconstruct:modifiable/harvest"
+    ]
+  }
+}

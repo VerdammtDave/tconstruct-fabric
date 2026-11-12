@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ceramics"
+      ]
+    }
+  ],
+  "type": "tconstruct:casting_basin",
+  "cast": "minecraft:brick_stairs",
+  "cast_consumed": true,
+  "cooling_time": 70,
+  "fluid": {
+    "amount": 100,
+    "fluid": "minecraft:lava"
+  },
+  "id": "tconstruct:compat/ceramics/casting/lava_bricks_stairs",
+  "result": "ceramics:lava_bricks_stairs"
+}

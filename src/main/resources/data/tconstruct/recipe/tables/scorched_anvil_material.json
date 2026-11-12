@@ -1,0 +1,24 @@
+{
+  "type": "tconstruct:crafting_shaped_materials",
+  "category": "misc",
+  "key": {
+    "m": {
+      "match": "tconstruct:fake_storage_block",
+      "material": {
+        "type": "mantle:tag",
+        "tag": "tconstruct:compatibility_metals/alloys"
+      },
+      "fabric:type": "tconstruct:material"
+    },
+    "s": "#tconstruct:scorched_blocks"
+  },
+  "parts": "m",
+  "pattern": [
+    "mmm",
+    " s ",
+    "sss"
+  ],
+  "result": {
+    "id": "tconstruct:scorched_anvil"
+  }
+}

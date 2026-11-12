@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:damagable_melting",
+  "id": "tconstruct:smeltery/melting/metal/gold/tools_complement_excavator",
+  "ingredient": {
+    "names": [
+      "tools_complement:gold_excavator"
+    ],
+    "fabric:type": "mantle:item_name"
+  },
+  "result": {
+    "amount": 990,
+    "tag": "c:molten_gold",
+    "unit_size": 10
+  },
+  "temperature": 700,
+  "time": 189
+}

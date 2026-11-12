@@ -1,0 +1,34 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/ability/slurping",
+  "inputs": [
+    {
+      "ingredient": "minecraft:glass_bottle"
+    },
+    {
+      "match": "#tconstruct:tanks",
+      "fabric:type": "tconstruct:no_container"
+    },
+    {
+      "ingredient": "minecraft:glass_bottle"
+    },
+    {
+      "ingredient": "#c:ingots/copper"
+    },
+    {
+      "ingredient": "#c:ingots/copper"
+    }
+  ],
+  "result": "tconstruct:slurping",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:modifiable/armor/helmets",
+      "#tconstruct:modifiable/interactable/charge"
+    ]
+  }
+}

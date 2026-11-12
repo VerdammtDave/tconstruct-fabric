@@ -1,0 +1,33 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "id": "tconstruct:tools/modifiers/upgrade/severing",
+  "inputs": [
+    {
+      "ingredient": "#c:wither_bones"
+    },
+    {
+      "ingredient": "minecraft:lightning_rod"
+    },
+    {
+      "ingredient": "#c:wither_bones"
+    },
+    {
+      "ingredient": "minecraft:tnt"
+    }
+  ],
+  "level": {
+    "max": 3
+  },
+  "result": "tconstruct:severing",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:modifiable/melee",
+      "#tconstruct:modifiable/ranged/launcher"
+    ]
+  }
+}

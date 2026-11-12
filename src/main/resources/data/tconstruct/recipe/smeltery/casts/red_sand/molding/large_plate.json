@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:molding_table",
+  "id": "tconstruct:smeltery/casts/red_sand/molding/large_plate",
+  "material": "#tconstruct:casts/red_sand",
+  "pattern": {
+    "match": "tconstruct:large_plate",
+    "fabric:type": "tconstruct:material"
+  },
+  "result": "tconstruct:large_plate_red_sand_cast"
+}

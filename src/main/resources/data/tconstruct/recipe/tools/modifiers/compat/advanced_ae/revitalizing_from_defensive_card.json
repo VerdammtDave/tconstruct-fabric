@@ -1,0 +1,37 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "advanced_ae"
+      ]
+    }
+  ],
+  "type": "tconstruct:incremental_modifier",
+  "allow_crystal": true,
+  "amount_per_item": 1,
+  "id": "tconstruct:tools/modifiers/compat/advanced_ae/revitalizing_from_defensive_card",
+  "input": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      {
+        "names": [
+          "advanced_ae:hp_buffer_card"
+        ],
+        "fabric:type": "mantle:item_name"
+      },
+      {
+        "names": [
+          "advanced_ae:regeneration_card"
+        ],
+        "fabric:type": "mantle:item_name"
+      }
+    ]
+  },
+  "needed_per_level": 2,
+  "result": "tconstruct:revitalizing",
+  "slots": {
+    "defense": 1
+  },
+  "tools": "#tconstruct:modifiable/armor/worn"
+}

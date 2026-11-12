@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:stones",
+    "#c:cobblestones",
+    "minecraft:tuff",
+    "minecraft:dripstone_block",
+    "minecraft:calcite",
+    "minecraft:blackstone",
+    "minecraft:basalt",
+    "minecraft:deepslate"
+  ]
+}

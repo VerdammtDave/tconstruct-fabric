@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "enderio"
+      ]
+    },
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/pulsating_alloy"
+    },
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "type": "tconstruct:alloy",
+  "id": "tconstruct:smeltery/alloys/molten_pulsating_alloy",
+  "inputs": [
+    {
+      "amount": 90,
+      "tag": "c:molten_iron"
+    },
+    {
+      "amount": 250,
+      "tag": "c:ender"
+    }
+  ],
+  "result": {
+    "amount": 180,
+    "tag": "c:molten_pulsating_alloy"
+  },
+  "temperature": 900
+}

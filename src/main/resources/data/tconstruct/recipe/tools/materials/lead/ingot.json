@@ -1,0 +1,14 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "mantle:tag_filled",
+      "tag": "c:ingots/lead"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/lead/ingot",
+  "ingredient": "#c:ingots/lead",
+  "material": "tconstruct:lead",
+  "needed": 1,
+  "value": 1
+}

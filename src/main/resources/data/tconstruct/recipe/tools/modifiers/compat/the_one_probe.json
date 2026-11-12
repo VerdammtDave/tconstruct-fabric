@@ -1,0 +1,34 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "theoneprobe"
+      ]
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "id": "tconstruct:tools/modifiers/compat/the_one_probe",
+  "inputs": [
+    {
+      "names": [
+        "theoneprobe:probe"
+      ],
+      "fabric:type": "mantle:item_name"
+    }
+  ],
+  "level": 1,
+  "result": "tconstruct:the_one_probe",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "fabric:type": "fabric:any",
+    "ingredients": [
+      "#tconstruct:modifiable/armor/helmets",
+      "#tconstruct:modifiable/held"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:greenheart_wall_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "tconstruct:skyroot_wall_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "tconstruct:bloodshroom_wall_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "tconstruct:enderbark_wall_hanging_sign",
+      "required": false
+    }
+  ]
+}
