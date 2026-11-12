@@ -636,17 +636,24 @@ public final class MpServerTest {
       var stand = slimeknights.tconstruct.gadgets.TinkerGadgets.armorStandEntity.get().create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
       stand.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
       slimeknights.tconstruct.gadgets.entity.FancyArmorStandEntity.StandType.BONE.onPlace(stand);
-      level.addFreshEntity(stand);
+      boolean standAdded = level.addFreshEntity(stand);
       level.setBlockAndUpdate(at.offset(3, 0, 0), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
       var frame = new slimeknights.tconstruct.gadgets.entity.FancyItemFrameEntity(level, at.offset(2, 0, 0), net.minecraft.core.Direction.WEST, slimeknights.tconstruct.gadgets.entity.FrameType.GOLD);
       frame.setItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND), false);
-      level.addFreshEntity(frame);
-      TConstruct.LOG.info("MPTEST: gadgets spawned stand {} frame {}", stand.getStandType(), frame.getFrameType());
+      boolean frameAdded = level.addFreshEntity(frame);
+      TConstruct.LOG.info("MPTEST: gadgets spawned stand {} (added {}) frame {} (added {}) at {} chunk loaded {}", stand.getStandType(), standAdded, frame.getFrameType(), frameAdded, at, level.hasChunkAt(at));
     });
+    at(690, () -> TConstruct.LOG.info("MPTEST: server gadget entities now: stand removed={} alive={} frame removed={} alive={}", gadgetsDbg(level, true), 0, gadgetsDbg(level, false), 0));
     at(215 + 30, () -> logInventory(server, "Bob inventory before the tinker station"));
     at(780, () -> {
       logInventory(server, "RESULT Bob inventory");
     });
+  }
+
+  private static String gadgetsDbg(net.minecraft.server.level.ServerLevel level, boolean stands) {
+    var box = new net.minecraft.world.phys.AABB(DevPlatform.ORIGIN).inflate(200);
+    int n = stands ? level.getEntitiesOfClass(slimeknights.tconstruct.gadgets.entity.FancyArmorStandEntity.class, box).size() : level.getEntitiesOfClass(slimeknights.tconstruct.gadgets.entity.FancyItemFrameEntity.class, box).size();
+    return String.valueOf(n);
   }
 
   private static void logInventory(MinecraftServer server, String label) {
