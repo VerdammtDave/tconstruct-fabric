@@ -27,11 +27,6 @@ accessible method net/minecraft/world/entity/projectile/arrow/AbstractArrow doKn
 accessible method net/minecraft/world/entity/projectile/arrow/AbstractArrow doPostHurtEffects (Lnet/minecraft/world/entity/LivingEntity;)V
 accessible field net/minecraft/world/entity/projectile/arrow/AbstractArrow soundEvent Lnet/minecraft/sounds/SoundEvent;
 accessible method net/minecraft/world/entity/projectile/arrow/AbstractArrow setPierceLevel (B)V
-accessible field net/minecraft/client/renderer/item/ItemModels ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-accessible field net/minecraft/client/renderer/item/properties/numeric/RangeSelectItemModelProperties ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-accessible field net/minecraft/client/renderer/item/properties/conditional/ConditionalItemModelProperties ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-accessible field net/minecraft/client/renderer/item/properties/select/SelectItemModelProperties ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-accessible method net/minecraft/client/gui/screens/MenuScreens register (Lnet/minecraft/world/inventory/MenuType;Lnet/minecraft/client/gui/screens/MenuScreens$ScreenConstructor;)V
 mutable field net/minecraft/world/inventory/Slot x I
 mutable field net/minecraft/world/inventory/Slot y I
 accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen leftPos I
