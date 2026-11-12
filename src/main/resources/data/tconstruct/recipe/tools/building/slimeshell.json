@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:basin_tool_casting",
+  "cast": {
+    "match": "tconstruct:shell",
+    "fabric:type": "tconstruct:material"
+  },
+  "cast_purpose": "first_material",
+  "id": "tconstruct:tools/building/slimeshell",
+  "item_cost": 7,
+  "result": "tconstruct:slime_leggings"
+}

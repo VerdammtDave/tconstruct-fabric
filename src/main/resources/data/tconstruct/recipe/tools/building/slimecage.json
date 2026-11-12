@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:basin_tool_casting",
+  "cast": {
+    "match": "tconstruct:ribcage",
+    "fabric:type": "tconstruct:material"
+  },
+  "cast_purpose": "first_material",
+  "id": "tconstruct:tools/building/slimecage",
+  "item_cost": 8,
+  "result": "tconstruct:slimy_chestplate"
+}
