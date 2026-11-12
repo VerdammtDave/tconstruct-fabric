@@ -75,6 +75,7 @@ final class DevAutoTest {
         boolean broken = player.gameMode.destroyBlock(pos);
         TConstruct.LOG.info("AUTOTEST: destroyed stone {} -> now {}, tool damage {}", broken, level.getBlockState(pos).getBlock(), slimeknights.tconstruct.library.tools.nbt.ToolStack.from(player.getMainHandItem()).getDamage());
         // attack a zombie (26.4 does not create monsters in a peaceful world, and the test world is saved as peaceful)
+        var oldDifficulty = level.getDifficulty();
         level.getServer().setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
         var zombie = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         zombie.setPos(player.getX() + 1.5, player.getY(), player.getZ());
@@ -82,6 +83,9 @@ final class DevAutoTest {
         float before = zombie.getHealth();
         player.attack(zombie);
         TConstruct.LOG.info("AUTOTEST: zombie health {} -> {}, tool damage {}", before, zombie.getHealth(), slimeknights.tconstruct.library.tools.nbt.ToolStack.from(player.getMainHandItem()).getDamage());
+        // back to the saved difficulty, otherwise monsters of later test scenarios kill the player
+        zombie.discard();
+        level.getServer().setDifficulty(oldDifficulty, true);
         // leveling: mine many blocks, the AFTER callback adds experience
         var held = player.getMainHandItem();
         var levelBefore = slimeknights.tconstruct.library.tools.nbt.ToolStack.from(held);

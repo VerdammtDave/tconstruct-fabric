@@ -144,8 +144,8 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
 
   /** Slots are widgets in 26.4, a module that does not want to draw one of its slots hides the widget instead of skipping the draw call */
   private void updateModuleSlotVisibility() {
-    for (net.minecraft.client.gui.components.events.GuiEventListener child : this.children()) {
-      if (child instanceof net.minecraft.client.gui.components.inventory.SlotWidget widget) {
+    for (net.minecraft.client.gui.components.inventory.SlotWidget widget : slotWidgets(this)) {
+      {
         Slot slot = widget.slot();
         ModuleScreen<?,?> module = this.getModuleForSlot(slot.index);
         boolean draw = true;
@@ -156,6 +156,19 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
         widget.setVisible(draw && this.shouldDrawSlotWidget(slot));
       }
     }
+  }
+
+  /** All slot widgets of a container screen. 26.4 keeps them inside slot groups, not as direct children of the screen */
+  public static java.util.List<net.minecraft.client.gui.components.inventory.SlotWidget> slotWidgets(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen) {
+    java.util.List<net.minecraft.client.gui.components.inventory.SlotWidget> widgets = new java.util.ArrayList<>();
+    for (net.minecraft.client.gui.components.events.GuiEventListener child : screen.children()) {
+      if (child instanceof net.minecraft.client.gui.components.inventory.SlotWidget widget) {
+        widgets.add(widget);
+      } else if (child instanceof net.minecraft.client.gui.components.inventory.SlotGroup group) {
+        widgets.addAll(group.children());
+      }
+    }
+    return widgets;
   }
 
   @Override
