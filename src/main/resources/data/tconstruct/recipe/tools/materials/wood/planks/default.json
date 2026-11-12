@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "mantle:tag_combination_filled",
+      "ignore": "tconstruct:wood_variants/planks",
+      "match": [
+        "minecraft:planks"
+      ]
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/wood/planks/default",
+  "ingredient": {
+    "fabric:type": "fabric:difference",
+    "base": "#minecraft:planks",
+    "subtracted": "#tconstruct:wood_variants/planks"
+  },
+  "material": "tconstruct:wood",
+  "needed": 1,
+  "value": 1
+}

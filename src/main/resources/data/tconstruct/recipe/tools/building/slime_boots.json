@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:basin_tool_casting",
+  "cast": {
+    "match": "tconstruct:laces",
+    "fabric:type": "tconstruct:material"
+  },
+  "cast_purpose": "first_material",
+  "id": "tconstruct:tools/building/slime_boots",
+  "item_cost": 4,
+  "result": "tconstruct:slime_boots"
+}

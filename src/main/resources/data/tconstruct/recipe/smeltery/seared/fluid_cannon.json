@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "#c:ingots/copper",
+    "R": "#c:dusts/redstone",
+    "T": {
+      "match": [
+        "tconstruct:seared_fuel_gauge",
+        "tconstruct:seared_ingot_gauge"
+      ],
+      "fabric:type": "tconstruct:no_container"
+    }
+  },
+  "pattern": [
+    " R ",
+    "CTC",
+    "CCC"
+  ],
+  "result": {
+    "id": "tconstruct:seared_fluid_cannon"
+  }
+}

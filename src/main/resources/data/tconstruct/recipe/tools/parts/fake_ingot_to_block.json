@@ -1,0 +1,23 @@
+{
+  "type": "tconstruct:crafting_shaped_materials",
+  "category": "misc",
+  "key": {
+    "#": {
+      "match": "tconstruct:fake_ingot",
+      "material": {
+        "type": "tconstruct:has_part",
+        "part": "tconstruct:fake_storage_block"
+      },
+      "fabric:type": "tconstruct:material"
+    }
+  },
+  "parts": "#",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "id": "tconstruct:fake_storage_block"
+  }
+}
