@@ -623,9 +623,8 @@ public final class RecipeDisplayMapper {
 
   /** Solid fuel duration in heater units, matching SolidFuelModule's item override, event result and integer division. */
   public static int solidFuelDuration(ItemStack stack, Level level) {
-    if (stack.isEmpty() || level == null) return 0;
-    // 26.3 stores the burn time as a data component with a loot style provider, not readable on the client without a level context: shown as zero
-    return 0;
+    // heater units like SolidFuelModule: a quarter of the burn time, the client uses the times the server sent
+    return slimeknights.tconstruct.library.utils.FuelUtil.burnTime(level, stack) / 4;
   }
 
   /**

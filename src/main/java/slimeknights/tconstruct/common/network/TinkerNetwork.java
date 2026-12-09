@@ -69,6 +69,7 @@ public class TinkerNetwork {
     registrar.playToServer(slimeknights.mantle.network.packet.UpdateHeldPagePacket.TYPE, slimeknights.mantle.network.packet.UpdateHeldPagePacket.STREAM_CODEC, (payload, context) -> payload.handle(context));
     registrar.playToServer(slimeknights.mantle.network.packet.UpdateInventoryPagePacket.TYPE, slimeknights.mantle.network.packet.UpdateInventoryPagePacket.STREAM_CODEC, (payload, context) -> payload.handle(context));
     registrar.playToServer(slimeknights.mantle.network.packet.UpdateLecternPagePacket.TYPE, slimeknights.mantle.network.packet.UpdateLecternPagePacket.STREAM_CODEC, (payload, context) -> payload.handle(context));
+    registrar.playToClient(slimeknights.tconstruct.library.recipe.SyncFuelTimesPacket.TYPE, slimeknights.tconstruct.library.recipe.SyncFuelTimesPacket.STREAM_CODEC, (payload, context) -> payload.handle(context));
     registrar.playToClient(slimeknights.tconstruct.library.recipe.SyncBookRecipesPacket.TYPE, slimeknights.tconstruct.library.recipe.SyncBookRecipesPacket.STREAM_CODEC, (payload, context) -> payload.handle(context));
     registrar.playToClient(UpdateMaterialsPacket.TYPE, UpdateMaterialsPacket.STREAM_CODEC, (payload, context) -> payload.handle(context));
     registrar.playToClient(UpdateMaterialStatsPacket.TYPE, UpdateMaterialStatsPacket.STREAM_CODEC, (payload, context) -> payload.handle(context));

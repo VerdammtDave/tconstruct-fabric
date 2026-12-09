@@ -56,9 +56,11 @@ final class FabricHooks {
     // players
     ServerPlayerEvents.JOIN.register(player -> NeoForge.EVENT_BUS.post(new PlayerEvent.PlayerLoggedInEvent(player)));
     ServerPlayerEvents.JOIN.register(player -> slimeknights.tconstruct.library.recipe.SyncBookRecipesPacket.sendTo(player.level().getServer(), player));
+    ServerPlayerEvents.JOIN.register(player -> slimeknights.tconstruct.library.recipe.SyncFuelTimesPacket.sendTo(player.level().getServer(), player));
     ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> {
       if (success) {
         server.getPlayerList().getPlayers().forEach(player -> slimeknights.tconstruct.library.recipe.SyncBookRecipesPacket.sendTo(server, player));
+        server.getPlayerList().getPlayers().forEach(player -> slimeknights.tconstruct.library.recipe.SyncFuelTimesPacket.sendTo(server, player));
       }
     });
     ServerPlayerEvents.LEAVE.register(player -> NeoForge.EVENT_BUS.post(new PlayerEvent.PlayerLoggedOutEvent(player)));
