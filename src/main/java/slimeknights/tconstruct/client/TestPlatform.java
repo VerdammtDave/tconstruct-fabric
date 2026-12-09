@@ -1556,12 +1556,13 @@ final class TestPlatform {
           net.minecraft.world.item.equipment.ArmorType[] types = {net.minecraft.world.item.equipment.ArmorType.HELMET, net.minecraft.world.item.equipment.ArmorType.CHESTPLATE, net.minecraft.world.item.equipment.ArmorType.LEGGINGS, net.minecraft.world.item.equipment.ArmorType.BOOTS};
           for (int i = 0; i < slots.length; i++) {
             ItemStack stack = slimeknights.tconstruct.library.tools.helper.ToolBuildHandler.buildItemFromMaterials(slimeknights.tconstruct.tools.TinkerTools.slimesuit.get(types[i]), mats);
-            if (System.getProperty("tc.trimtest") != null || true) {
-              var reg = p.level().registryAccess();
-              stack.set(net.minecraft.core.component.DataComponents.TRIM, new net.minecraft.world.item.equipment.trim.ArmorTrim(
-                reg.lookupOrThrow(net.minecraft.core.registries.Registries.TRIM_MATERIAL).getOrThrow(net.minecraft.world.item.equipment.trim.TrimMaterials.GOLD),
-                reg.lookupOrThrow(net.minecraft.core.registries.Registries.TRIM_PATTERN).getOrThrow(net.minecraft.world.item.equipment.trim.TrimPatterns.SENTRY)));
-            }
+            // the trim as the Tinkers trim modifier stores it, in the persistent data: the client has to turn it into the vanilla trim layer
+            boolean noTrim = java.nio.file.Files.exists(java.nio.file.Path.of("run/notrim.txt"));
+            var tool = slimeknights.tconstruct.library.tools.nbt.ToolStack.from(stack);
+            var trimId = slimeknights.tconstruct.tools.TinkerModifiers.trim.getId();
+            if (!noTrim) tool.getPersistentData().putString(slimeknights.tconstruct.tools.modules.cosmetic.TrimModule.materialKey(trimId), "minecraft:gold");
+            if (!noTrim) tool.getPersistentData().putString(slimeknights.tconstruct.tools.modules.cosmetic.TrimModule.patternKey(trimId), "minecraft:sentry");
+            tool.updateStack(stack);
             p.setItemSlot(slots[i], stack);
           }
         }));
