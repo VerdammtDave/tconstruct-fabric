@@ -110,7 +110,7 @@ public class TConstructClient implements ClientModInitializer {
     slimeknights.tconstruct.world.WorldClientEvents.init();
     slimeknights.tconstruct.gadgets.GadgetClientEvents.init();
     slimeknights.mantle.client.book.BookRecipes.init();
-    net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> slimeknights.tconstruct.library.client.recipe.ClientRecipeCache.clear());
+    net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { slimeknights.tconstruct.library.client.recipe.ClientRecipeCache.clear(); slimeknights.tconstruct.library.utils.FuelUtil.clearClientTimes(); });
     slimeknights.tconstruct.library.client.book.TinkerBook.initBook();
     // armor texture loaders
     {
