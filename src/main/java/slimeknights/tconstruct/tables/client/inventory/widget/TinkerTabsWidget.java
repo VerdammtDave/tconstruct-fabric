@@ -112,7 +112,7 @@ public class TinkerTabsWidget implements Renderable, GuiEventListener, Narratabl
         TinkerNetwork.getInstance().sendToServer(new StationTabPacket(pos));
 
         // sound!
-        net.minecraft.client.Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        net.minecraft.client.Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
       }
     }
   }
@@ -220,7 +220,7 @@ public class TinkerTabsWidget implements Renderable, GuiEventListener, Narratabl
   }
 
   @Override
-  public NarrationPriority narrationPriority() {
+  public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
     return NarrationPriority.NONE;
   }
 

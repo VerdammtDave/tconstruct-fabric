@@ -13,7 +13,7 @@ import java.util.function.Supplier;
 public final class RegistrationHelper {
   private RegistrationHelper() {}
 
-  public static final Item.Properties BUCKET_PROPS = ItemDeferredRegister.registerSharedProperties(new Item.Properties().stacksTo(1));
+  public static final Item.Properties BUCKET_PROPS = ItemDeferredRegister.registerSharedProperties(new Item.Properties().stacksTo(1).dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.FILLED_BUCKET));
 
   public static <T> Supplier<T> getHolder(DefaultedRegistry<T> registry, T entry) {
     return () -> entry;

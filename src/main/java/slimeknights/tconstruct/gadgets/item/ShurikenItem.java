@@ -8,6 +8,12 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Position;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.projectile.Projectile;
+import slimeknights.tconstruct.gadgets.TinkerGadgets;
 import net.minecraft.world.item.SnowballItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -26,10 +32,12 @@ import java.util.function.Consumer;
 public class ShurikenItem extends SnowballItem {
 
   private final BiFunction<Level, Player, ShurikenEntityBase> entity;
+  private final java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends ShurikenEntityBase>> entityType;
 
-  public ShurikenItem(Properties properties, BiFunction<Level, Player, ShurikenEntityBase> entity) {
+  public ShurikenItem(Properties properties, BiFunction<Level, Player, ShurikenEntityBase> entity, java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends ShurikenEntityBase>> entityType) {
     super(properties);
     this.entity = entity;
+    this.entityType = entityType;
   }
 
   @Override
@@ -49,6 +57,14 @@ public class ShurikenItem extends SnowballItem {
     }
 
     return InteractionResult.SUCCESS;
+  }
+
+  @Override
+  public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
+    ShurikenEntityBase projectile = entityType.get().create((ServerLevel) level, EntitySpawnReason.DISPENSER);
+    projectile.setPos(pos.x(), pos.y(), pos.z());
+    projectile.setItem(stack.copyWithCount(1));
+    return projectile;
   }
 
   @Override

@@ -8,6 +8,12 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Position;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.projectile.Projectile;
+import slimeknights.tconstruct.gadgets.TinkerGadgets;
 import net.minecraft.world.item.SnowballItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -45,6 +51,14 @@ public class EFLNItem extends SnowballItem {
 
     playerIn.awardStat(Stats.ITEM_USED.get(this));
     return InteractionResult.SUCCESS;
+  }
+
+  @Override
+  public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
+    EFLNEntity projectile = (EFLNEntity) TinkerGadgets.eflnEntity.get().create((ServerLevel) level, EntitySpawnReason.DISPENSER);
+    projectile.setPos(pos.x(), pos.y(), pos.z());
+    projectile.setItem(stack.copyWithCount(1));
+    return projectile;
   }
 
   @Override

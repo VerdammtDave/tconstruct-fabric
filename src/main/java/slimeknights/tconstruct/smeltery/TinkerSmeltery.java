@@ -77,7 +77,6 @@ import slimeknights.tconstruct.library.recipe.molding.MoldingRecipe;
 import slimeknights.tconstruct.library.tools.part.PartCastItem;
 import slimeknights.tconstruct.shared.TinkerCommons;
 import slimeknights.tconstruct.shared.block.ClearGlassPaneBlock;
-import slimeknights.tconstruct.shared.block.PlaceBlockDispenserBehavior;
 import slimeknights.tconstruct.shared.block.SoulGlassPaneBlock;
 import slimeknights.tconstruct.smeltery.block.CastingBasinBlock;
 import slimeknights.tconstruct.smeltery.block.CastingTableBlock;
@@ -257,7 +256,7 @@ public final class TinkerSmeltery extends TinkerModule {
   public static final ItemObject<CastingTankBlock> searedCastingTank;
   public static final ItemObject<SearedLanternBlock> searedLantern, scorchedLantern;
   static {
-    Function<Block, BlockItem> tankItem = b -> new TankItem(b, itemProps(), true);
+    Function<Block, BlockItem> tankItem = b -> new TankItem(b, itemProps().dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.SHULKER_BOX), true);
     Function<Block, BlockItem> lanternItem = b -> new TankItem(b, itemProps(), false);
     Function<Block, BlockItem> cannonItem = b -> new TankItem(b, itemProps().equippable(EquipmentSlot.HEAD), true);
     // seared
@@ -478,15 +477,6 @@ public final class TinkerSmeltery extends TinkerModule {
     scorchedTank.forEach((type, item) -> tankItems.add(item));
     java.util.Collections.addAll(tankItems, searedCastingTank.get(), searedLantern.get(), scorchedLantern.get(), searedFluidCannon.get(), scorchedFluidCannon.get(), endFluidCannon.get());
     tankItems.forEach(item -> FluidCapabilities.registerItem(item.asItem(), stack -> new TankItemFluidHandler((TankItem) item.asItem(), stack)));
-  }
-
-  @SubscribeEvent
-  void commonSetup(FMLCommonSetupEvent event) {
-    event.enqueueWork(() -> {
-      Consumer<Block> dispenserBehavior = block -> DispenserBlock.registerBehavior(block.asItem(), PlaceBlockDispenserBehavior.INSTANCE);
-      searedTank.forEach(dispenserBehavior);
-      scorchedTank.forEach(dispenserBehavior);
-    });
   }
 
   @SuppressWarnings("removal")

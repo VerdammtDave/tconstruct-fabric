@@ -36,6 +36,6 @@ public class EntityTypeDeferredRegister extends DeferredRegisterWrapper<EntityTy
   public <T extends Mob> EntityObject<T> registerWithEgg(String name, Supplier<EntityType.Builder<T>> sup, int primary, int secondary) {
     DeferredHolder object = register(name, sup);
     ResourceKey<Item> eggKey = ResourceKey.create(Registries.ITEM, resource(name + "_spawn_egg"));
-    return new EntityObject<>(object, itemRegistry.register(name + "_spawn_egg", () -> ItemDeferredRegister.withCurrentItemKey(eggKey, () -> new SpawnEggItem(ItemDeferredRegister.setIdFromCurrentKey(new Item.Properties().spawnEgg(((EntityType<T>) object.get())))))));
+    return new EntityObject<>(object, itemRegistry.register(name + "_spawn_egg", () -> ItemDeferredRegister.withCurrentItemKey(eggKey, () -> new SpawnEggItem(ItemDeferredRegister.setIdFromCurrentKey(new Item.Properties().spawns(((EntityType<T>) object.get())))))));
   }
 }

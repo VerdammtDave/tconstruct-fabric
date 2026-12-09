@@ -62,6 +62,7 @@ public class TConstruct implements ModInitializer {
     // Mantle subset (conditions, ingredients, recipe types) must be registered first
     Mantle.init();
     slimeknights.mantle.loot.MantleLoot.init();
+    slimeknights.tconstruct.common.TinkerDispenserBehaviors.init();
     TinkerMaterials.registerPredicates();
     slimeknights.tconstruct.world.worldgen.WorldgenRegistry.init();
 

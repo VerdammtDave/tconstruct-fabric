@@ -106,7 +106,7 @@ public class FancyItemFrameRenderer<T extends FancyItemFrameEntity> extends Item
           poseStack.scale(0.0078125F, 0.0078125F, 0.0078125F);
           poseStack.translate(-64.0D, -64.0D, -1.0D);
           int light = fancyState.frameType == FrameType.MANYULLYN ? 0x00F000F0 : state.lightCoords;
-          this.mapRenderer.render(state.mapRenderState, poseStack, submitNodeCollector, true, light);
+          this.mapRenderer.submit(state.mapRenderState, poseStack, submitNodeCollector, true, light);
         }
       } else {
         if (fancyState.frameType.hasMoreRotations()) {

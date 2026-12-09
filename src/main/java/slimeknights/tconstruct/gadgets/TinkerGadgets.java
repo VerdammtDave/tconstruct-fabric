@@ -40,7 +40,7 @@ import slimeknights.tconstruct.gadgets.block.FoodCakeBlock;
 import slimeknights.tconstruct.gadgets.block.FoodCakeBlock.EffectCombination;
 import slimeknights.tconstruct.gadgets.block.InvertedCakeBlock;
 import slimeknights.tconstruct.gadgets.block.PunjiBlock;
-import slimeknights.tconstruct.gadgets.entity.DispenseFancyArmorStand;
+import slimeknights.tconstruct.common.TinkerDispenserBehaviors;
 import slimeknights.tconstruct.gadgets.entity.EFLNEntity;
 import slimeknights.tconstruct.gadgets.entity.FancyArmorStandEntity;
 import slimeknights.tconstruct.gadgets.entity.FancyItemFrameEntity;
@@ -54,7 +54,6 @@ import slimeknights.tconstruct.gadgets.entity.FancyArmorStandEntity.StandType;
 import slimeknights.tconstruct.gadgets.item.FancyItemFrameItem;
 import slimeknights.tconstruct.gadgets.item.GlowBallItem;
 import slimeknights.tconstruct.gadgets.item.PiggyBackPackItem;
-import slimeknights.tconstruct.gadgets.item.ShootProjectileDispenserBehavior;
 import slimeknights.tconstruct.gadgets.item.ShurikenItem;
 import slimeknights.tconstruct.shared.TinkerFood;
 import slimeknights.tconstruct.world.block.FoliageType;
@@ -106,15 +105,15 @@ public final class TinkerGadgets extends TinkerModule {
   /* Items */
   public static final ItemObject<PiggyBackPackItem> piggyBackpack = ITEMS.register("piggy_backpack", () -> new PiggyBackPackItem(itemProps().stacksTo(16).equippable(EquipmentSlot.CHEST)));
   public static final EnumObject<FrameType, FancyItemFrameItem> itemFrame = ITEMS.registerEnum(FrameType.values(), "item_frame", type -> new FancyItemFrameItem(itemProps(), (world, pos, dir) -> new FancyItemFrameEntity(world, pos, dir, type)));
-  public static final EnumObject<StandType, FancyArmorStandItem> armorStand = ITEMS.registerEnum(StandType.values(), "armor_stand", type -> new FancyArmorStandItem(itemProps().stacksTo(16), type));
+  public static final EnumObject<StandType, FancyArmorStandItem> armorStand = ITEMS.registerEnum(StandType.values(), "armor_stand", type -> new FancyArmorStandItem(itemProps().stacksTo(16).dispensed(TinkerDispenserBehaviors.FANCY_ARMOR_STAND), type));
   public static final EnumObject<FrameType, Block> itemFrameModel = BLOCKS.registerEnumNoItem(FrameType.values(), "item_frame_model", type -> new Block(builder(BlockSoundSets.GLASS).noOcclusion()));
   public static final EnumObject<FrameType, Block> itemFrameMapModel = BLOCKS.registerEnumNoItem(FrameType.values(), "item_frame_map_model", type -> new Block(builder(BlockSoundSets.GLASS).noOcclusion()));
 
   // throwballs and shurikens
-  public static final ItemObject<GlowBallItem> glowBall = ITEMS.register("glow_ball", () -> new GlowBallItem(itemProps().stacksTo(16)));
-  public static final ItemObject<EFLNItem> efln = ITEMS.register("efln_ball", () -> new EFLNItem(itemProps().stacksTo(16)));
-  public static final ItemObject<ShurikenItem> quartzShuriken = ITEMS.register("quartz_shuriken", () -> new ShurikenItem(itemProps().stacksTo(16), QuartzShurikenEntity::new));
-  public static final ItemObject<ShurikenItem> flintShuriken = ITEMS.register("flint_shuriken", () -> new ShurikenItem(itemProps().stacksTo(16), FlintShurikenEntity::new));
+  public static final ItemObject<GlowBallItem> glowBall = ITEMS.register("glow_ball", () -> new GlowBallItem(itemProps().stacksTo(16).dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.DEFAULT_PROJECTILE)));
+  public static final ItemObject<EFLNItem> efln = ITEMS.register("efln_ball", () -> new EFLNItem(itemProps().stacksTo(16).dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.DEFAULT_PROJECTILE)));
+  public static final ItemObject<ShurikenItem> quartzShuriken = ITEMS.register("quartz_shuriken", () -> new ShurikenItem(itemProps().stacksTo(16).dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.DEFAULT_PROJECTILE), QuartzShurikenEntity::new, () -> TinkerGadgets.quartzShurikenEntity.get()));
+  public static final ItemObject<ShurikenItem> flintShuriken = ITEMS.register("flint_shuriken", () -> new ShurikenItem(itemProps().stacksTo(16).dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.DEFAULT_PROJECTILE), FlintShurikenEntity::new, () -> TinkerGadgets.flintShurikenEntity.get()));
 
   private static java.util.List<FoodCakeBlock.FoodEffect> getCakeEffects(FoliageType type) {
     return switch (type) {
@@ -173,11 +172,6 @@ public final class TinkerGadgets extends TinkerModule {
       cake.forEach(block -> compost.accept(block.asItem()));
       compost.accept(magmaCake.get().asItem());
     });
-    DispenserBlock.registerBehavior(glowBall, new ShootProjectileDispenserBehavior(glowBallEntity.get()));
-    DispenserBlock.registerBehavior(efln, new ShootProjectileDispenserBehavior(eflnEntity.get()));
-    DispenserBlock.registerBehavior(flintShuriken, new ShootProjectileDispenserBehavior(flintShurikenEntity.get()));
-    DispenserBlock.registerBehavior(quartzShuriken, new ShootProjectileDispenserBehavior(quartzShurikenEntity.get()));
-    armorStand.forEach((type, item) -> DispenserBlock.registerBehavior(item, new DispenseFancyArmorStand(type)));
     net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(armorStandEntity.get(), LivingEntity.createLivingAttributes());
   }
 

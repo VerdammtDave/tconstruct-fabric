@@ -34,6 +34,12 @@ import java.util.function.Consumer;
 /** Item to place {@link FancyArmorStandEntity} */
 public class FancyArmorStandItem extends Item {
   private final StandType type;
+
+  /** Stand type of this item, used by the dispenser behavior */
+  public StandType getStandType() {
+    return type;
+  }
+
   public FancyArmorStandItem(Properties properties, StandType type) {
     super(properties);
     this.type = type;
