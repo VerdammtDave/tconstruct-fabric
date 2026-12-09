@@ -110,7 +110,8 @@ public class IslandStructure extends Structure {
         var column = generator.getBaseColumn(center.getX() + dx, center.getZ() + dz, context.heightAccessor(), context.randomState());
         for (int y = height + 1; y <= height + 16 && y < generator.getMinY() + generator.getGenDepth(); y++) {
           var state = column.getBlock(y);
-          if (!state.isAir() && state.getFluidState().isEmpty()) {
+          // 26.4: the column returns null above its top, that is open space
+          if (state != null && !state.isAir() && state.getFluidState().isEmpty()) {
             return false;
           }
         }
