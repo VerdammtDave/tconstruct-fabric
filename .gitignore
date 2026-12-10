@@ -53,3 +53,4 @@ crash-reports/
 # third-party jars used for the optional integrations, not redistributed here (see README)
 libs/
 libs-test/
+PLAN.md
