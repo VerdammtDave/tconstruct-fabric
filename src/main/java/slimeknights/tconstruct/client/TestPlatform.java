@@ -985,6 +985,58 @@ final class TestPlatform {
           TConstruct.LOG.info("AUTOTEST: lava fuel duration {} temp {}", lava.getDuration(), lava.getTemperature());
         });
       }
+      case "dispensers" -> {
+        // 26.4 data driven dispense behaviors: fire a dispenser per item with a redstone block and log what appears
+        at(5, mc -> server(mc, (srv, p) -> {
+          var lvl = p.level();
+          BlockPos base = ORIGIN.offset(60, 0, 130);
+          net.minecraft.world.item.Item[] items = {
+            slimeknights.tconstruct.tools.TinkerTools.arrow.get(), slimeknights.tconstruct.tools.TinkerTools.shuriken.get(), slimeknights.tconstruct.tools.TinkerTools.throwingAxe.get(),
+            slimeknights.tconstruct.gadgets.TinkerGadgets.armorStand.get(slimeknights.tconstruct.gadgets.entity.FancyArmorStandEntity.StandType.BONE),
+            slimeknights.tconstruct.gadgets.TinkerGadgets.glowBall.get(), slimeknights.tconstruct.gadgets.TinkerGadgets.efln.get(),
+            slimeknights.tconstruct.gadgets.TinkerGadgets.quartzShuriken.get(), slimeknights.tconstruct.gadgets.TinkerGadgets.flintShuriken.get(),
+            slimeknights.tconstruct.smeltery.TinkerSmeltery.searedTank.get(slimeknights.tconstruct.smeltery.block.component.SearedTankBlock.TankType.FUEL_TANK).asItem(),
+            slimeknights.tconstruct.fluids.TinkerFluids.moltenIron.asItem()
+          };
+          for (int i = 0; i < items.length; i++) {
+            BlockPos d = base.offset(0, 1, i * 4);
+            for (int dx = -1; dx <= 6; dx++) for (int dz = -1; dz <= 1; dz++) {
+              lvl.setBlockAndUpdate(d.offset(dx, -1, dz), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+              for (int dy = 0; dy <= 3; dy++) lvl.setBlockAndUpdate(d.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            }
+            lvl.setBlockAndUpdate(d, net.minecraft.world.level.block.Blocks.DISPENSER.defaultBlockState().setValue(net.minecraft.world.level.block.DispenserBlock.FACING, net.minecraft.core.Direction.EAST));
+            if (lvl.getBlockEntity(d) instanceof net.minecraft.world.level.block.entity.DispenserBlockEntity be) {
+              ItemStack st = items[i] instanceof slimeknights.tconstruct.library.tools.item.IModifiable mod
+                ? slimeknights.tconstruct.library.tools.helper.ToolBuildHandler.createSingleMaterial(mod, slimeknights.tconstruct.library.materials.definition.MaterialVariant.of((slimeknights.tconstruct.library.materials.definition.MaterialVariantId) slimeknights.tconstruct.tools.data.material.MaterialIds.iron))
+                : new ItemStack(items[i]);
+              st.setCount(4);
+              be.setItem(0, st);
+            }
+            lvl.setBlockAndUpdate(d.north(), net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK.defaultBlockState());
+          }
+          TConstruct.LOG.info("AUTOTEST: dispensers built, {} items", items.length);
+          p.getAbilities().flying = true;
+          p.teleportTo(base.getX() - 6.5, base.getY() + 8, base.getZ() + 18.5);
+          p.setYRot(-90);
+          p.setXRot(35);
+        }));
+        for (int chk : new int[] {11, 40}) at(chk, mc -> server(mc, (srv, p) -> {
+          var lvl = p.level();
+          BlockPos base = ORIGIN.offset(60, 1, 130);
+          for (int i = 0; i < 10; i++) {
+            BlockPos d = base.offset(0, 0, i * 4);
+            int left = lvl.getBlockEntity(d) instanceof net.minecraft.world.level.block.entity.DispenserBlockEntity be ? be.getItem(0).getCount() : -1;
+            var box = new net.minecraft.world.phys.AABB(d).inflate(12, 6, 2);
+            var ents = lvl.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, box, e -> !(e instanceof net.minecraft.world.entity.player.Player) && !(e instanceof net.minecraft.world.entity.animal.cow.Cow));
+            StringBuilder sb = new StringBuilder();
+            for (var e : ents) sb.append(e instanceof net.minecraft.world.entity.item.ItemEntity ie ? "item(" + ie.getItem().getItem().builtInRegistryHolder().key().identifier() + "@" + (int) (ie.getX() - d.getX()) + "," + (int) (ie.getZ() - d.getZ()) + ")" : e.getType().builtInRegistryHolder().key().identifier().toString()).append(" ");
+            StringBuilder bl = new StringBuilder();
+            for (int dx = 1; dx <= 6; dx++) { var st = lvl.getBlockState(d.offset(dx, 0, 0)); if (!st.isAir()) bl.append(dx).append(':').append(st.getBlock().builtInRegistryHolder().key().identifier()).append(' '); }
+            TConstruct.LOG.info("AUTOTEST: dispenser #{} stack left {} entities [{}] blocks [{}]", i, left, sb, bl);
+          }
+        }));
+        at(50, mc -> shot(mc, "dispensers"));
+      }
       case "gadgetlogic" -> {
         at(5, mc -> server(mc, (srv, p) -> {
           var lvl = p.level();
