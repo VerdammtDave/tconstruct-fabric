@@ -20,7 +20,7 @@ public class EFLNEntity extends ThrowableProjectile implements net.minecraft.wor
   }
 
   public EFLNEntity(Level level, LivingEntity thrower) {
-    super(TinkerGadgets.eflnEntity.get(), thrower.getX(), thrower.getY(), thrower.getZ(), level);
+    super(TinkerGadgets.eflnEntity.get(), thrower.getX(), thrower.getEyeY() - 0.1, thrower.getZ(), level);
   }
 
   public EFLNEntity(Level worldIn, double x, double y, double z) {

@@ -24,7 +24,7 @@ public class GlowballEntity extends ThrowableProjectile implements net.minecraft
   }
 
   public GlowballEntity(Level worldIn, LivingEntity throwerIn) {
-    super(TinkerGadgets.glowBallEntity.get(), throwerIn.getX(), throwerIn.getY(), throwerIn.getZ(), worldIn);
+    super(TinkerGadgets.glowBallEntity.get(), throwerIn.getX(), throwerIn.getEyeY() - 0.1, throwerIn.getZ(), worldIn);
   }
 
   public GlowballEntity(Level worldIn, double x, double y, double z) {
