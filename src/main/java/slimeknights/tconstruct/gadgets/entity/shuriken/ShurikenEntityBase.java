@@ -26,7 +26,7 @@ public abstract class ShurikenEntityBase extends ThrowableProjectile implements 
   }
 
   public ShurikenEntityBase(EntityType<? extends ShurikenEntityBase> type, LivingEntity livingEntityIn, Level worldIn) {
-    super(type, livingEntityIn.getX(), livingEntityIn.getY(), livingEntityIn.getZ(), worldIn);
+    super(type, livingEntityIn.getX(), livingEntityIn.getEyeY() - 0.1, livingEntityIn.getZ(), worldIn);
   }
 
   public abstract float getDamage();
