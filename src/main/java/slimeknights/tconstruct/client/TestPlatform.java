@@ -372,6 +372,8 @@ final class TestPlatform {
       }
       case "tour" -> {
         // close ups of the islands and of the nether ores and geodes
+        // search far away, in chunks this world never generated, so the generation is the natural one
+        final int far = 40000 + (int) (System.currentTimeMillis() % 1000) * 160;
         String[] names = {"earth_slime_island", "sky_slime_island", "ocean_skyslime_island"};
         for (int i = 0; i < names.length; i++) {
           final String islandName = names[i];
@@ -380,7 +382,7 @@ final class TestPlatform {
             var level = srv.overworld();
             var structures = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
             var holder = structures.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, TConstruct.getResource(islandName)));
-            BlockPos center = level.getChunkSource().getGenerator().findNearestMapStructure(level, net.minecraft.core.HolderSet.direct(holder.get()), BlockPos.ZERO, 100, false).getFirst();
+            BlockPos center = level.getChunkSource().getGenerator().findNearestMapStructure(level, net.minecraft.core.HolderSet.direct(holder.get()), new BlockPos(far, 0, far), 100, false).getFirst();
             for (int cx = -4; cx <= 4; cx++) {
               for (int cz = -4; cz <= 4; cz++) {
                 level.getChunk((center.getX() >> 4) + cx, (center.getZ() >> 4) + cz, net.minecraft.world.level.chunk.status.ChunkStatus.FULL, true);
@@ -400,6 +402,11 @@ final class TestPlatform {
                 break;
               }
             }
+            int ourBlocks = 0;
+            for (int dx = -24; dx <= 24; dx++) for (int dz = -24; dz <= 24; dz++) for (int y = level.getMinY(); y < level.getMaxY(); y++) {
+              if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(new BlockPos(center.getX() + dx, y, center.getZ() + dz)).getBlock()).getNamespace().equals("tconstruct")) ourBlocks++;
+            }
+            TConstruct.LOG.info("AUTOTEST: natural {} at {} topY {} tconstruct blocks {}", islandName, center, islandY, ourBlocks);
             p.getAbilities().flying = true;
             p.teleportTo(level, center.getX() - 12, islandY + 6, center.getZ() - 12, java.util.Set.of(), 0, 0, true);
             p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, new net.minecraft.world.phys.Vec3(center.getX(), islandY - 1, center.getZ()));
@@ -423,11 +430,11 @@ final class TestPlatform {
             search:
             for (int cx = -8; cx <= 8; cx++) {
               for (int cz = -8; cz <= 8; cz++) {
-                var chunk = nether.getChunk(cx, cz, net.minecraft.world.level.chunk.status.ChunkStatus.FULL, true);
+                var chunk = nether.getChunk((far >> 7) + cx, (far >> 7) + cz, net.minecraft.world.level.chunk.status.ChunkStatus.FULL, true);
                 for (int x = 0; x < 16; x++) {
                   for (int z = 0; z < 16; z++) {
                     for (int y = 40; y < 120; y++) {
-                      BlockPos pos = new BlockPos(cx * 16 + x, y, cz * 16 + z);
+                      BlockPos pos = new BlockPos(chunk.getPos().getMinBlockX() + x, y, chunk.getPos().getMinBlockZ() + z);
                       if (chunk.getBlockState(pos).getBlock() != wanted) {
                         continue;
                       }
@@ -966,6 +973,143 @@ final class TestPlatform {
           var lava = slimeknights.tconstruct.library.recipe.fuel.MeltingFuelLookup.findFuel(net.minecraft.world.level.material.Fluids.LAVA);
           TConstruct.LOG.info("AUTOTEST: lava fuel duration {} temp {}", lava.getDuration(), lava.getTemperature());
         });
+      }
+      case "dispensers" -> {
+        // 26.4 data driven dispense behaviors: fire a dispenser per item with a redstone block and log what appears
+        at(5, mc -> server(mc, (srv, p) -> {
+          var lvl = p.level();
+          BlockPos base = ORIGIN.offset(60, 0, 130);
+          net.minecraft.world.item.Item[] items = {
+            slimeknights.tconstruct.tools.TinkerTools.arrow.get(), slimeknights.tconstruct.tools.TinkerTools.shuriken.get(), slimeknights.tconstruct.tools.TinkerTools.throwingAxe.get(),
+            slimeknights.tconstruct.gadgets.TinkerGadgets.armorStand.get(slimeknights.tconstruct.gadgets.entity.FancyArmorStandEntity.StandType.BONE),
+            slimeknights.tconstruct.gadgets.TinkerGadgets.glowBall.get(), slimeknights.tconstruct.gadgets.TinkerGadgets.efln.get(),
+            slimeknights.tconstruct.gadgets.TinkerGadgets.quartzShuriken.get(), slimeknights.tconstruct.gadgets.TinkerGadgets.flintShuriken.get(),
+            slimeknights.tconstruct.smeltery.TinkerSmeltery.searedTank.get(slimeknights.tconstruct.smeltery.block.component.SearedTankBlock.TankType.FUEL_TANK).asItem(),
+            slimeknights.tconstruct.fluids.TinkerFluids.moltenIron.asItem()
+          };
+          for (int i = 0; i < items.length; i++) {
+            BlockPos d = base.offset(0, 1, i * 4);
+            for (int dx = -1; dx <= 6; dx++) for (int dz = -1; dz <= 1; dz++) {
+              lvl.setBlockAndUpdate(d.offset(dx, -1, dz), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+              for (int dy = 0; dy <= 3; dy++) lvl.setBlockAndUpdate(d.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            }
+            lvl.setBlockAndUpdate(d, net.minecraft.world.level.block.Blocks.DISPENSER.defaultBlockState().setValue(net.minecraft.world.level.block.DispenserBlock.FACING, net.minecraft.core.Direction.EAST));
+            if (lvl.getBlockEntity(d) instanceof net.minecraft.world.level.block.entity.DispenserBlockEntity be) {
+              ItemStack st = items[i] instanceof slimeknights.tconstruct.library.tools.item.IModifiable mod
+                ? slimeknights.tconstruct.library.tools.helper.ToolBuildHandler.buildItemRandomMaterials(mod, net.minecraft.util.RandomSource.create(1))
+                : new ItemStack(items[i]);
+              st.setCount(4);
+              be.setItem(0, st);
+            }
+            lvl.setBlockAndUpdate(d.north(), net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK.defaultBlockState());
+          }
+          TConstruct.LOG.info("AUTOTEST: dispensers built, {} items", items.length);
+          p.getAbilities().flying = true;
+          p.teleportTo(base.getX() - 6.5, base.getY() + 8, base.getZ() + 18.5);
+          p.setYRot(-90);
+          p.setXRot(35);
+        }));
+        for (int chk : new int[] {11, 40}) at(chk, mc -> server(mc, (srv, p) -> {
+          var lvl = p.level();
+          BlockPos base = ORIGIN.offset(60, 1, 130);
+          for (int i = 0; i < 10; i++) {
+            BlockPos d = base.offset(0, 0, i * 4);
+            int left = lvl.getBlockEntity(d) instanceof net.minecraft.world.level.block.entity.DispenserBlockEntity be ? be.getItem(0).getCount() : -1;
+            var box = new net.minecraft.world.phys.AABB(d).inflate(12, 6, 2);
+            var ents = lvl.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, box, e -> !(e instanceof net.minecraft.world.entity.player.Player) && !(e instanceof net.minecraft.world.entity.animal.cow.Cow));
+            StringBuilder sb = new StringBuilder();
+            for (var e : ents) sb.append(e instanceof net.minecraft.world.entity.item.ItemEntity ie ? "item(" + ie.getItem().getItem().builtInRegistryHolder().key().identifier() + "@" + (int) (ie.getX() - d.getX()) + "," + (int) (ie.getZ() - d.getZ()) + ")" : e.getType().builtInRegistryHolder().key().identifier().toString()).append(" ");
+            StringBuilder bl = new StringBuilder();
+            for (int dx = 1; dx <= 6; dx++) { var st = lvl.getBlockState(d.offset(dx, 0, 0)); if (!st.isAir()) bl.append(dx).append(':').append(st.getBlock().builtInRegistryHolder().key().identifier()).append(' '); }
+            TConstruct.LOG.info("AUTOTEST: dispenser #{} stack left {} entities [{}] blocks [{}]", i, left, sb, bl);
+          }
+        }));
+        at(50, mc -> shot(mc, "dispensers"));
+      }
+      case "impact" -> {
+        // throw each projectile at a cow and log what the hit did
+        net.minecraft.world.item.Item[] items = {
+          slimeknights.tconstruct.gadgets.TinkerGadgets.glowBall.get(), slimeknights.tconstruct.gadgets.TinkerGadgets.efln.get(),
+          slimeknights.tconstruct.gadgets.TinkerGadgets.quartzShuriken.get(), slimeknights.tconstruct.gadgets.TinkerGadgets.flintShuriken.get(),
+          slimeknights.tconstruct.tools.TinkerTools.shuriken.get(), slimeknights.tconstruct.tools.TinkerTools.throwingAxe.get()
+        };
+        for (int i = 0; i < items.length; i++) {
+          final int idx = i;
+          final int start = 5 + i * 60;
+          at(start, mc -> server(mc, (srv, p) -> {
+            var lvl = (net.minecraft.server.level.ServerLevel) p.level();
+            BlockPos base = ORIGIN.offset(60, 0, 190 + idx * 12);
+            for (var e : lvl.getEntitiesOfClass(net.minecraft.world.entity.Entity.class, new net.minecraft.world.phys.AABB(base).inflate(10), e -> !(e instanceof net.minecraft.world.entity.player.Player))) e.discard();
+            for (int dx = -2; dx <= 9; dx++) for (int dz = -3; dz <= 3; dz++) {
+              lvl.setBlockAndUpdate(base.offset(dx, 0, dz), net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState());
+              for (int dy = 1; dy <= 4; dy++) lvl.setBlockAndUpdate(base.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            }
+            var cow = net.minecraft.world.entity.EntityTypes.COW.create(lvl, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            cow.setPos(base.getX() + 3.5, base.getY() + 1, base.getZ() + 0.5);
+            cow.setNoAi(true);
+            cow.setCustomName(net.minecraft.network.chat.Component.literal("target"));
+            lvl.addFreshEntity(cow);
+            p.getAbilities().flying = false;
+            p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            p.teleportTo(lvl, base.getX() + 0.5, base.getY() + 1, base.getZ() + 0.5, java.util.Set.of(), -90, 14, true);
+            ItemStack st = items[idx] instanceof slimeknights.tconstruct.library.tools.item.IModifiable mod
+              ? slimeknights.tconstruct.library.tools.helper.ToolBuildHandler.buildItemRandomMaterials(mod, net.minecraft.util.RandomSource.create(1))
+              : new ItemStack(items[idx], 4);
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, st);
+          }));
+          at(start + 20, mc -> server(mc, (srv, p) -> {
+            var st = p.getItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND);
+            p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, new net.minecraft.world.phys.Vec3(ORIGIN.getX() + 63.5, ORIGIN.getY() + 2.1, ORIGIN.getZ() + 190.5 + idx * 12));
+            TConstruct.LOG.info("AUTOTEST: holding {}", st);
+            var res = st.use(p.level(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+            // modifiable tools throw on release
+            if (p.isUsingItem()) {
+              st.releaseUsing(p.level(), p, st.getUseDuration(p) - 40);
+              p.stopUsingItem();
+            }
+            TConstruct.LOG.info("AUTOTEST: threw {} -> {} held after {} cooldown {}", items[idx], res.getClass().getSimpleName(), p.getItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND), p.getCooldowns().isOnCooldown(st));
+          }));
+          at(start + 55, mc -> server(mc, (srv, p) -> {
+            var lvl = p.level();
+            BlockPos base = ORIGIN.offset(60, 0, 190 + idx * 12);
+            var cows = lvl.getEntitiesOfClass(net.minecraft.world.entity.animal.cow.Cow.class, new net.minecraft.world.phys.AABB(base).inflate(10), c -> c.hasCustomName());
+            int holes = 0, glow = 0;
+            for (int dx = -2; dx <= 9; dx++) for (int dz = -3; dz <= 3; dz++) {
+              if (lvl.getBlockState(base.offset(dx, 0, dz)).isAir()) holes++;
+              for (int dy = 1; dy <= 4; dy++) if (lvl.getBlockState(base.offset(dx, dy, dz)).is(slimeknights.tconstruct.shared.TinkerCommons.glow.get())) glow++;
+            }
+            TConstruct.LOG.info("AUTOTEST: impact {} cow health {} holes {} glow {}", items[idx], cows.isEmpty() ? -1 : cows.get(0).getHealth(), holes, glow);
+          }));
+        }
+      }
+      case "wings" -> {
+        // slime wings: rendering and real gliding
+        at(5, mc -> server(mc, (srv, p) -> {
+          var bone = slimeknights.tconstruct.library.materials.definition.MaterialVariant.of((slimeknights.tconstruct.library.materials.definition.MaterialVariantId) slimeknights.tconstruct.tools.data.material.MaterialIds.bone);
+          var slime = slimeknights.tconstruct.library.materials.definition.MaterialVariant.of((slimeknights.tconstruct.library.materials.definition.MaterialVariantId) slimeknights.tconstruct.tools.data.material.MaterialIds.skyslime);
+          var mats = slimeknights.tconstruct.library.tools.nbt.MaterialNBT.of(slime, bone);
+          p.getInventory().clearContent();
+          p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY);
+          p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS, ItemStack.EMPTY);
+          p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, ItemStack.EMPTY);
+          p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, slimeknights.tconstruct.library.tools.helper.ToolBuildHandler.buildItemFromMaterials(slimeknights.tconstruct.tools.TinkerTools.slimeWings.get(), mats));
+          p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+          p.teleportTo(srv.overworld(), ORIGIN.getX() + 10.5, ORIGIN.getY() + 4, ORIGIN.getZ() + 8.5, java.util.Set.of(), 180, 0, true);
+        }));
+        at(30, mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+        at(60, mc -> shot(mc, "wings_standing"));
+        at(70, mc -> server(mc, (srv, p) -> p.teleportTo(srv.overworld(), ORIGIN.getX() + 10.5, ORIGIN.getY() + 80, ORIGIN.getZ() + 8.5, java.util.Set.of(), 180, 20, true)));
+        at(80, mc -> server(mc, (srv, p) -> TConstruct.LOG.info("AUTOTEST: start gliding {}", p.tryToStartFallFlying())));
+        at(100, mc -> {
+          TConstruct.LOG.info("AUTOTEST: client gliding {} vy {}", mc.player.isFallFlying(), mc.player.getDeltaMovement().y);
+          shot(mc, "wings_gliding");
+        });
+        at(110, mc -> server(mc, (srv, p) -> {
+          TConstruct.LOG.info("AUTOTEST: server gliding {} y {}", p.isFallFlying(), p.getY());
+          p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+          p.getAbilities().flying = true;
+          p.onUpdateAbilities();
+        }));
       }
       case "gadgetlogic" -> {
         at(5, mc -> server(mc, (srv, p) -> {
@@ -1523,12 +1667,13 @@ final class TestPlatform {
           net.minecraft.world.item.equipment.ArmorType[] types = {net.minecraft.world.item.equipment.ArmorType.HELMET, net.minecraft.world.item.equipment.ArmorType.CHESTPLATE, net.minecraft.world.item.equipment.ArmorType.LEGGINGS, net.minecraft.world.item.equipment.ArmorType.BOOTS};
           for (int i = 0; i < slots.length; i++) {
             ItemStack stack = slimeknights.tconstruct.library.tools.helper.ToolBuildHandler.buildItemFromMaterials(slimeknights.tconstruct.tools.TinkerTools.slimesuit.get(types[i]), mats);
-            if (System.getProperty("tc.trimtest") != null || true) {
-              var reg = p.level().registryAccess();
-              stack.set(net.minecraft.core.component.DataComponents.TRIM, new net.minecraft.world.item.equipment.trim.ArmorTrim(
-                reg.lookupOrThrow(net.minecraft.core.registries.Registries.TRIM_MATERIAL).getOrThrow(net.minecraft.world.item.equipment.trim.TrimMaterials.GOLD),
-                reg.lookupOrThrow(net.minecraft.core.registries.Registries.TRIM_PATTERN).getOrThrow(net.minecraft.world.item.equipment.trim.TrimPatterns.SENTRY)));
-            }
+            // the trim as the Tinkers trim modifier stores it, in the persistent data: the client has to turn it into the vanilla trim layer
+            boolean noTrim = java.nio.file.Files.exists(java.nio.file.Path.of("run/notrim.txt"));
+            var tool = slimeknights.tconstruct.library.tools.nbt.ToolStack.from(stack);
+            var trimId = slimeknights.tconstruct.tools.TinkerModifiers.trim.getId();
+            if (!noTrim) tool.getPersistentData().putString(slimeknights.tconstruct.tools.modules.cosmetic.TrimModule.materialKey(trimId), "minecraft:gold");
+            if (!noTrim) tool.getPersistentData().putString(slimeknights.tconstruct.tools.modules.cosmetic.TrimModule.patternKey(trimId), "minecraft:sentry");
+            tool.updateStack(stack);
             p.setItemSlot(slots[i], stack);
           }
         }));
