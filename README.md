@@ -1,6 +1,6 @@
 # Tinkers' Construct (Fabric Port)
 
-Unofficial port of [Tinkers' Construct](https://modrinth.com/mod/tinkers-construct) to **Fabric for Minecraft 26.3**.
+Unofficial port of [Tinkers' Construct](https://modrinth.com/mod/tinkers-construct) to **Fabric for Minecraft 26.4**.
 Build modular tools from parts and materials, upgrade them with modifiers, and melt and cast metals in the smeltery.
 
 This project is not affiliated with or endorsed by SlimeKnights. Please do not report its bugs to the original mod.
@@ -19,7 +19,7 @@ Not ported: Apotheosis and JSON Things support (no Fabric versions exist). Some 
 
 ## Requirements
 
-- Minecraft 26.3
+- Minecraft 26.4
 - Fabric Loader 0.19.5 or newer
 - Fabric API
 - Java 25
@@ -35,9 +35,9 @@ The mod must be installed on the client and on the server.
 The jar ends up in `build/libs/`. The optional integrations are compiled against jars that are not part of this repository.
 Put them into a `libs/` folder before building (download them from Modrinth):
 
-- `Jade-mc26.3-Fabric-26.3.5.jar`
-- `balm-fabric-26.3-26.3.0.3.jar`
-- `craftingtweaks-fabric-26.3-26.3.0.2.jar`
+- `Jade-mc26.4-Fabric-26.4.1.jar`
+- `balm-fabric-26.4-26.4.0.3.jar`
+- `craftingtweaks-fabric-26.4-26.4.0.1.jar`
 
 JEI comes from a Maven repository and needs no manual step.
 
