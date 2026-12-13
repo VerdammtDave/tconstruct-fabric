@@ -31,7 +31,7 @@ public enum SlotIngredientRenderer implements IIngredientRenderer<SlotCount> {
   /** Shows a slot in the ingredients view */
   INGREDIENT {
     @Override
-    public List<Component> getTooltip(SlotCount slots, TooltipFlag tooltipFlag) {
+    public List<Component> getTooltip(SlotCount slots, net.minecraft.world.item.Item.TooltipContext context, @javax.annotation.Nullable net.minecraft.world.entity.player.Player player, TooltipFlag tooltipFlag) {
       SlotType type = slots.type();
       return appendId(type, Component.translatable(KEY_INGREDIENT, type.getDisplayName()), tooltipFlag);
     }
@@ -39,7 +39,7 @@ public enum SlotIngredientRenderer implements IIngredientRenderer<SlotCount> {
   /** Shows a slot as an input. Tooltip will discuss required slots. */
   INPUT {
     @Override
-    public List<Component> getTooltip(@Nullable SlotCount slots, TooltipFlag tooltipFlag) {
+    public List<Component> getTooltip(@Nullable SlotCount slots, net.minecraft.world.item.Item.TooltipContext context, @javax.annotation.Nullable net.minecraft.world.entity.player.Player player, TooltipFlag tooltipFlag) {
       if (slots != null) {
         int count = slots.count();
         if (count > 0) {
@@ -59,7 +59,7 @@ public enum SlotIngredientRenderer implements IIngredientRenderer<SlotCount> {
   /** Shows a slot as an output. Tooltip will discuss gained slots. */
   OUTPUT {
     @Override
-    public List<Component> getTooltip(SlotCount slots, TooltipFlag tooltipFlag) {
+    public List<Component> getTooltip(SlotCount slots, net.minecraft.world.item.Item.TooltipContext context, @javax.annotation.Nullable net.minecraft.world.entity.player.Player player, TooltipFlag tooltipFlag) {
       SlotType type = slots.type();
       return appendId(type, type.format(slots.count()), tooltipFlag);
     }

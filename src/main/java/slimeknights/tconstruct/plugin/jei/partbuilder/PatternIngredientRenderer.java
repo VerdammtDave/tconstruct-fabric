@@ -26,7 +26,7 @@ public class PatternIngredientRenderer implements IIngredientRenderer<Pattern> {
   }
 
   @Override
-  public List<Component> getTooltip(Pattern pattern, TooltipFlag flag) {
+  public List<Component> getTooltip(Pattern pattern, net.minecraft.world.item.Item.TooltipContext context, @javax.annotation.Nullable net.minecraft.world.entity.player.Player player, TooltipFlag flag) {
     if (flag.isAdvanced()) {
       return Arrays.asList(pattern.getDisplayName(), Component.literal(pattern.toString()).withStyle(ChatFormatting.DARK_GRAY));
     } else {

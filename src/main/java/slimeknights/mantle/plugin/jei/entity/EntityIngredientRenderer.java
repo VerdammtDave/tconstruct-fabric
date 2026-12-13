@@ -98,7 +98,7 @@ public class EntityIngredientRenderer implements IIngredientRenderer<EntityIngre
   }
 
   @Override
-  public List<Component> getTooltip(EntityIngredient.EntityInput type, TooltipFlag flag) {
+  public List<Component> getTooltip(EntityIngredient.EntityInput type, net.minecraft.world.item.Item.TooltipContext context, @javax.annotation.Nullable net.minecraft.world.entity.player.Player player, TooltipFlag flag) {
     List<Component> tooltip = new ArrayList<>();
     tooltip.add(type.type().getDescription());
     if (flag.isAdvanced()) {

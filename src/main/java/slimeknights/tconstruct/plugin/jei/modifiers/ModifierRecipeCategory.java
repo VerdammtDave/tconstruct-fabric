@@ -180,7 +180,7 @@ public class ModifierRecipeCategory implements IRecipeCategory<IDisplayModifierR
     }
     SlotCount slots = recipe.getSlots();
     if (slots == null && GuiUtil.isHovered(checkX, checkY, 102, 58, 24, 16)) {
-      tooltip.addAll(SlotIngredientRenderer.INPUT.getTooltip(null, TooltipFlag.NORMAL));
+      tooltip.addAll(SlotIngredientRenderer.INPUT.getTooltip(null, net.minecraft.world.item.Item.TooltipContext.EMPTY, null, TooltipFlag.NORMAL));
     }
   }
 
