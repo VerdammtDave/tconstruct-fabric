@@ -5,6 +5,10 @@ Build modular tools from parts and materials, upgrade them with modifiers, and m
 
 This project is not affiliated with or endorsed by SlimeKnights. Please do not report its bugs to the original mod.
 
+## Download
+
+Download the latest `.jar` from the [Releases](https://github.com/VerdammtDave/tconstruct-fabric/releases) page and put it into your `mods` folder together with Fabric API. You do **not** need to build the mod yourself, the instructions under "Building" are only for developers.
+
 ## What is included
 
 - Modular tools, Part Builder, Tinker Station, Crafting Station and modifiers
